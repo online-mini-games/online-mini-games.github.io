@@ -247,7 +247,19 @@
     });
   }
 
-  function init() { initConsent(); initMenus(); initSearch(); initRecentRecording(); initRecentStrip(); initGameReload(); }
+  function initSurprise() {
+    var btn = document.querySelector('[data-nb-surprise]');
+    if (!btn) { return; }
+    btn.addEventListener('click', function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-nb-card] a'));
+      if (!links.length) { return; }
+      var pick = links[Math.floor(Math.random() * links.length)];
+      var href = pick.getAttribute('href');
+      if (href) { window.location.href = href; }
+    });
+  }
+
+  function init() { initConsent(); initMenus(); initSearch(); initSurprise(); initRecentRecording(); initRecentStrip(); initGameReload(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

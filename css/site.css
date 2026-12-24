@@ -94,9 +94,15 @@ ul,ol{padding-left:1.25em}
 .nb-feature-title{font-family:var(--nb-display);font-size:1.06rem;line-height:1.1;text-transform:uppercase;color:#fff;letter-spacing:.02em}
 .nb-feature-go{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:var(--nb-cyan);color:#0B0F14;box-shadow:0 0 18px rgba(37,244,228,.45)}
 
+.nb-surprise{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border:1px solid var(--nb-cyan);border-radius:8px;background:transparent;color:var(--nb-cyan);font-family:var(--nb-mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.nb-surprise:hover{background:var(--nb-cyan);color:#0B0F14}
+.nb-homefaq{padding:26px 12px 0;max-width:760px;margin:0 auto}
+.nb-homefaq-title{font-family:var(--nb-display);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.nb-homefaq-list{display:grid;gap:10px}
+
 /* Arcade grid — full-bleed tiles with tiny caption, asymmetric wide tiles */
 .nb-hall{padding:14px 12px 0}
-.nb-hall-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.nb-hall-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .nb-hall-title{font-family:var(--nb-display);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin:0}
 .nb-hall-count{font-family:var(--nb-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--nb-dim-2);white-space:nowrap}
 .nb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;grid-auto-flow:dense}
@@ -139,7 +145,7 @@ body.nb-home-searching .nb-hall{padding-top:16px}
 .game-stage{margin-top:0;margin-bottom:24px;margin-left:12px;margin-right:12px;background:var(--nb-panel);border:1px solid var(--nb-line);border-radius:14px;padding:10px}
 .nb-stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .nb-stage-tag{font-family:var(--nb-mono);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nb-pink);margin-right:auto}
-.nb-key{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 12px;border:1px solid var(--nb-cyan);border-radius:8px;color:var(--nb-cyan);background:transparent;font-family:var(--nb-mono);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;line-height:1.2}
+.nb-key{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:0 12px;border:1px solid var(--nb-cyan);border-radius:8px;color:var(--nb-cyan);background:transparent;font-family:var(--nb-mono);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;line-height:1.2}
 .nb-key:hover{background:var(--nb-cyan);color:#0B0F14}
 .nb-key-cyan{background:var(--nb-cyan);color:#0B0F14}
 .game-frame{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:4/3;max-height:72vh;background:#05070A;border:1px solid var(--nb-line);border-radius:12px;overflow:hidden}
@@ -205,13 +211,13 @@ body.nb-home-searching .nb-hall{padding-top:16px}
   .nb-consent-in{padding:10px 12px}
 }
 @media (min-width:620px){
-  .nb-recent,.nb-hall,.nb-other,.nb-more{padding-left:18px;padding-right:18px}
+  .nb-recent,.nb-hall,.nb-other,.nb-more,.nb-homefaq{padding-left:18px;padding-right:18px}
   .nb-feature{margin-left:18px;margin-right:18px}
   .nb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
 }
 @media (min-width:960px){
   .nb-top-in{padding:0 20px}
-  .nb-recent,.nb-hall,.nb-other,.nb-more{padding-left:26px;padding-right:26px}
+  .nb-recent,.nb-hall,.nb-other,.nb-more,.nb-homefaq{padding-left:26px;padding-right:26px}
   .nb-feature{margin-left:26px;margin-right:26px}
   .nb-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
   .nb-feature-link{aspect-ratio:16/6.2;max-height:420px}
