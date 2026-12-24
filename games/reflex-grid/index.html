@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reflex Grid — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#070d12;color:#e8fffb;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;box-sizing:border-box;touch-action:manipulation}
+  .head{text-align:center}
+  .head h1{margin:0 0 2px;font-size:1.1rem;font-family:ui-monospace,Consolas,monospace;color:#25f4e4;letter-spacing:.04em;text-transform:uppercase}
+  .head p{margin:0;font-size:.78rem;color:#8fb6c4}
+  .stats{display:flex;gap:18px;font-size:.84rem;color:#8fb6c4;font-family:ui-monospace,Consolas,monospace}
+  .stats b{color:#e8fffb}
+  .grid{width:min(88vw,380px);max-height:56vh;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
+  .cell{position:relative;border:1px solid #1d3a48;border-radius:10px;background:#0e1a24;cursor:pointer;padding:0;transition:background .08s, box-shadow .08s, transform .05s;font-family:inherit;color:transparent;font-size:.7rem}
+  .cell::after{content:attr(data-key);position:absolute;right:6px;bottom:4px;font-size:.62rem;color:#2c5364;font-family:ui-monospace,Consolas,monospace}
+  .cell:active{transform:scale(.98)}
+  .cell.lit{background:#25f4e4;border-color:#7dfbf1;box-shadow:0 0 26px rgba(37,244,228,.75)}
+  .cell.hit{background:#3ef2a0;border-color:#a8ffd8}
+  .cell.miss{background:#ff3d9a;border-color:#ff8dc0;box-shadow:0 0 20px rgba(255,61,154,.6)}
+  .msg{min-height:20px;font-size:.84rem;font-weight:700;color:#25f4e4;text-align:center;max-width:92vw}
+  .msg.bad{color:#ff7ab8}
+  .msg.ok{color:#7dfbf1}
+  #start{border:0;border-radius:8px;padding:10px 24px;font-weight:800;cursor:pointer;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;background:#25f4e4;color:#031417;letter-spacing:.04em}
+  #start:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="head">
+    <h1>Reflex Grid</h1>
+    <p>Tap the lit cell before its light goes out. Keys 1–9 work too.</p>
+  </div>
+  <div class="stats"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span><span>LIVES <b id="lives">3</b></span></div>
+  <div class="grid" id="grid" role="group" aria-label="3 by 3 reaction grid"></div>
+  <div class="msg" id="msg">Press Start when you are ready.</div>
+  <button type="button" id="start">START</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  var gridEl = document.getElementById('grid');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var livesEl = document.getElementById('lives');
+  var msgEl = document.getElementById('msg');
+  var startBtn = document.getElementById('start');
+  var score = 0, lives = 3, best = 0, target = -1, running = false;
+  var timeoutId = null, nextId = null;
+  var currentWindow = 900;
+
+  try { best = parseInt(window.localStorage.getItem('neonbyte_reflex_best') || '0', 10) || 0; } catch (e) { best = 0; }
+  bestEl.textContent = String(best);
+
+  function buildGrid() {
+    var html = '';
+    for (var i = 0; i < 9; i++) {
+      html += '<button type="button" class="cell" data-i="' + i + '" data-key="' + (i + 1) + '" aria-label="Cell ' + (i + 1) + '"></button>';
+    }
+    gridEl.innerHTML = html;
+  }
+  function cellEl(i) { return gridEl.querySelector('[data-i="' + i + '"]'); }
+  function clearAll() {
+    var els = gridEl.querySelectorAll('.cell');
+    for (var i = 0; i < els.length; i++) { els[i].className = 'cell'; }
+  }
+  function updateHud() {
+    scoreEl.textContent = String(score);
+    livesEl.textContent = String(lives);
+    bestEl.textContent = String(best);
+  }
+  function stopTimer() {
+    if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
+    if (nextId) { clearTimeout(nextId); nextId = null; }
+  }
+  function scheduleNext(delay) {
+    if (nextId) { clearTimeout(nextId); }
+    nextId = setTimeout(function () { if (running) { showTarget(); } }, delay);
+  }
+  function showTarget() {
+    if (!running) { return; }
+    clearAll();
+    var next = Math.floor(Math.random() * 9);
+    if (next === target) { next = (next + 3 + Math.floor(Math.random() * 3)) % 9; }
+    target = next;
+    var el = cellEl(target);
+    if (el) { el.classList.add('lit'); }
+    currentWindow = Math.max(380, 920 - score * 14);
+    timeoutId = setTimeout(function () {
+      if (!running) { return; }
+      miss('Too slow!');
+    }, currentWindow);
+  }
+  function miss(text) {
+    stopTimer();
+    var el = cellEl(target);
+    if (el) { el.className = 'cell miss'; }
+    target = -1;
+    lives--;
+    updateHud();
+    msgEl.className = 'msg bad';
+    msgEl.textContent = text + ' Lives left: ' + lives;
+    if (lives <= 0) {
+      endGame();
+    } else {
+      scheduleNext(420);
+    }
+  }
+  function hit(i, el) {
+    stopTimer();
+    score++;
+    if (score > best) {
+      best = score;
+      try { window.localStorage.setItem('neonbyte_reflex_best', String(best)); } catch (e) {}
+    }
+    updateHud();
+    el.className = 'cell hit';
+    msgEl.className = 'msg ok';
+    msgEl.textContent = 'Nice — keep going.';
+    target = -1;
+    scheduleNext(110);
+  }
+  function startGame() {
+    stopTimer();
+    buildGrid();
+    score = 0; lives = 3; target = -1; running = true;
+    updateHud();
+    msgEl.className = 'msg';
+    msgEl.textContent = 'Watch for the lit cell…';
+    startBtn.textContent = 'RESTART';
+    scheduleNext(550);
+  }
+  function endGame() {
+    running = false;
+    stopTimer();
+    msgEl.className = 'msg bad';
+    msgEl.textContent = 'Game over — score ' + score + '. Press Start to try again.';
+    startBtn.textContent = 'START AGAIN';
+  }
+  function choose(i) {
+    if (!running || target === -1) { return; }
+    var el = cellEl(i);
+    if (i === target && el && el.classList.contains('lit')) { hit(i, el); }
+    else { miss('Wrong cell!'); }
+  }
+  gridEl.addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    var btn = t.closest('.cell');
+    if (btn) { ev.preventDefault(); choose(parseInt(btn.getAttribute('data-i'), 10)); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key >= '1' && ev.key <= '9') { choose(parseInt(ev.key, 10) - 1); }
+    if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); if (!running) { startGame(); } }
+  });
+  startBtn.addEventListener('click', startGame);
+  buildGrid();
+})();
+</script>
+</body>
+</html>

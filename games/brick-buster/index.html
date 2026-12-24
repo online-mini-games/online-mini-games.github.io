@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brick Buster — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05090c;overflow:hidden;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #stage{position:fixed;inset:0}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 480, H = 360;
+  var view = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+  var COLS = 8, ROWS = 5, MARGIN = 22, GAP = 4, TOP = 46;
+  var BRICK_W = (W - MARGIN * 2 - GAP * (COLS - 1)) / COLS;
+  var BRICK_H = 17;
+  var ROW_COLORS = ['#ff3d9a', '#ff7ab8', '#ffd166', '#7dfbf1', '#25f4e4'];
+  var paddle = { x: W / 2, y: H - 26, w: 84, h: 12 };
+  var ball = { x: W / 2, y: H - 40, vx: 0, vy: 0, r: 6 };
+  var bricks = [];
+  var lives = 3, score = 0, level = 1;
+  var state = 'ready';
+  var keys = {};
+  var message = 'Tap or press Space to launch';
+  var last = 0;
+  var stuck = true;
+
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * dpr));
+    cv.height = Math.max(1, Math.round(rect.height * dpr));
+    var s = Math.min(cv.width / W, cv.height / H);
+    view.scale = s; view.ox = (cv.width - W * s) / 2; view.oy = (cv.height - H * s) / 2; view.dpr = dpr;
+  }
+  function toLogical(clientX, clientY) {
+    var rect = cv.getBoundingClientRect();
+    var x = (clientX - rect.left) * view.dpr, y = (clientY - rect.top) * view.dpr;
+    return { x: (x - view.ox) / view.scale, y: (y - view.oy) / view.scale };
+  }
+  function makeBricks() {
+    bricks = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        bricks.push({
+          x: MARGIN + c * (BRICK_W + GAP),
+          y: TOP + r * (BRICK_H + GAP),
+          w: BRICK_W, h: BRICK_H, alive: true,
+          color: ROW_COLORS[r % ROW_COLORS.length],
+          points: (ROWS - r) * 10
+        });
+      }
+    }
+  }
+  function resetBall() {
+    stuck = true;
+    ball.vx = 0; ball.vy = 0;
+    ball.x = paddle.x; ball.y = paddle.y - paddle.h / 2 - ball.r - 1;
+  }
+  function launch() {
+    if (state === 'ready') { state = 'play'; message = ''; }
+    if (state !== 'play' || !stuck) { return; }
+    stuck = false;
+    var angle = (Math.random() * 0.6 - 0.3);
+    var speed = 250 + (level - 1) * 14;
+    ball.vx = Math.sin(angle) * speed;
+    ball.vy = -Math.cos(angle) * speed;
+  }
+  function fullReset() {
+    lives = 3; score = 0; level = 1;
+    paddle.x = W / 2;
+    makeBricks(); resetBall(); state = 'ready';
+    message = 'Tap or press Space to launch';
+  }
+  function hitBrick(b) {
+    var bx = ball.x, by = ball.y;
+    var overL = bx + ball.r - b.x;
+    var overR = b.x + b.w - (bx - ball.r);
+    var overT = by + ball.r - b.y;
+    var overB = b.y + b.h - (by - ball.r);
+    var minX = Math.min(overL, overR), minY = Math.min(overT, overB);
+    if (minX < minY) { ball.vx = -ball.vx; }
+    else { ball.vy = -ball.vy; }
+    b.alive = false;
+    score += b.points;
+  }
+  function update(dt) {
+    var keySpeed = 420;
+    if (keys.ArrowLeft || keys.a || keys.A) { paddle.x -= keySpeed * dt; }
+    if (keys.ArrowRight || keys.d || keys.D) { paddle.x += keySpeed * dt; }
+    paddle.x = Math.max(paddle.w / 2, Math.min(W - paddle.w / 2, paddle.x));
+    if (stuck) {
+      ball.x = paddle.x; ball.y = paddle.y - paddle.h / 2 - ball.r - 1;
+      if (state === 'play') { /* waiting for tap */ }
+      return;
+    }
+    if (state !== 'play') { return; }
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+    if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
+    if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); }
+    if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy); }
+    if (ball.vy > 0 && ball.y + ball.r >= paddle.y - paddle.h / 2 &&
+        ball.y - ball.r <= paddle.y + paddle.h / 2 &&
+        ball.x >= paddle.x - paddle.w / 2 - 4 && ball.x <= paddle.x + paddle.w / 2 + 4) {
+      var off = (ball.x - paddle.x) / (paddle.w / 2);
+      off = Math.max(-1, Math.min(1, off));
+      var speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy) + 7;
+      speed = Math.min(speed, 440);
+      var angle = off * 1.05;
+      ball.vx = Math.sin(angle) * speed;
+      ball.vy = -Math.cos(angle) * speed;
+      ball.y = paddle.y - paddle.h / 2 - ball.r;
+    }
+    var i, aliveCount = 0;
+    for (i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (!b.alive) { continue; }
+      aliveCount++;
+      if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w &&
+          ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+        hitBrick(b);
+        aliveCount--;
+      }
+    }
+    if (aliveCount === 0) {
+      level++;
+      score += 50;
+      makeBricks();
+      paddle.x = W / 2;
+      resetBall();
+      state = 'play';
+      message = 'Level ' + level + ' — tap or press Space to launch';
+      return;
+    }
+    if (ball.y - ball.r > H) {
+      lives--;
+      if (lives <= 0) {
+        state = 'over';
+        message = 'Game over — score ' + score + '. Tap or Space to play again.';
+      } else {
+        resetBall();
+        message = 'Lives left: ' + lives + ' — tap or press Space to launch';
+      }
+    }
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.ox, view.oy);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#08131d'); g.addColorStop(1, '#0b1f2b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var i;
+    for (i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (!b.alive) { continue; }
+      ctx.fillStyle = b.color; ctx.shadowColor = b.color; ctx.shadowBlur = 8;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+    }
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#25f4e4'; ctx.shadowColor = '#25f4e4'; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(paddle.x - paddle.w / 2, paddle.y - paddle.h / 2, paddle.w, paddle.h, 6); }
+    else { ctx.rect(paddle.x - paddle.w / 2, paddle.y - paddle.h / 2, paddle.w, paddle.h); }
+    ctx.fill();
+    ctx.fillStyle = '#f4fffd'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.font = '700 15px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#25f4e4';
+    ctx.fillText('SCORE ' + score, MARGIN, 28);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#8fb6c4';
+    ctx.fillText('LEVEL ' + level, W / 2, 28);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ff3d9a';
+    ctx.fillText('LIVES ' + lives, W - MARGIN, 28);
+    if (message) {
+      ctx.textAlign = 'center';
+      ctx.font = '700 14px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#e8fffb';
+      ctx.fillText(message, W / 2, H - 8);
+    }
+  }
+  function loop(ts) {
+    if (!last) { last = ts; }
+    var dt = Math.min(0.033, (ts - last) / 1000);
+    last = ts;
+    update(dt); draw();
+    window.requestAnimationFrame(loop);
+  }
+  function action() {
+    if (state === 'over') { fullReset(); state = 'play'; message = ''; launch(); return; }
+    launch();
+  }
+  cv.addEventListener('pointermove', function (ev) {
+    var p = toLogical(ev.clientX, ev.clientY);
+    if (state === 'play' || state === 'ready') { paddle.x = Math.max(paddle.w / 2, Math.min(W - paddle.w / 2, p.x)); }
+  });
+  cv.addEventListener('pointerdown', function (ev) {
+    var p = toLogical(ev.clientX, ev.clientY);
+    paddle.x = Math.max(paddle.w / 2, Math.min(W - paddle.w / 2, p.x));
+    action();
+  });
+  document.addEventListener('keydown', function (ev) {
+    keys[ev.key] = true;
+    if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); action(); }
+    if (ev.key.indexOf('Arrow') === 0) { ev.preventDefault(); }
+  });
+  document.addEventListener('keyup', function (ev) { keys[ev.key] = false; });
+  window.addEventListener('resize', resize);
+  resize();
+  fullReset();
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

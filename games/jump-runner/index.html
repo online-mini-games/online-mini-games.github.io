@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jump Runner — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05090c;overflow:hidden;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column}
+  #stage{flex:1;position:relative;min-height:0}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  #bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 8px 10px;flex-wrap:wrap;background:#05090c}
+  #bar button{border:1px solid #1d3a48;background:#12242f;color:#e8fffb;border-radius:8px;padding:10px 20px;font-size:.9rem;font-weight:700;font-family:ui-monospace,Consolas,monospace;cursor:pointer;min-width:78px}
+  #bar button:active{background:#25f4e4;color:#031417}
+  #bar .jump{background:#25f4e4;border-color:#25f4e4;color:#031417}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="bar" aria-label="Runner controls">
+    <button type="button" class="jump" data-k="jump">JUMP</button>
+    <button type="button" data-k="duck">DUCK</button>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 480, H = 300;
+  var view = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+  var GROUND = H - 44;
+  var GRAVITY = 2300, JUMP_V = -780;
+  var STAND_H = 40, DUCK_H = 24, RUN_W = 26;
+  var runner, obstacles, keys, distance, speed, score, best, state, message, last, nextSpawn, duckHeld, legPhase;
+
+  try { best = parseInt(window.localStorage.getItem('neonbyte_runner_best') || '0', 10) || 0; } catch (e) { best = 0; }
+
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * dpr));
+    cv.height = Math.max(1, Math.round(rect.height * dpr));
+    var s = Math.min(cv.width / W, cv.height / H);
+    view.scale = s; view.ox = (cv.width - W * s) / 2; view.oy = (cv.height - H * s) / 2; view.dpr = dpr;
+  }
+  function newGame() {
+    runner = { x: 74, y: GROUND, vy: 0, onGround: true, ducking: false };
+    obstacles = []; distance = 0; speed = 300; score = 0; state = 'ready';
+    nextSpawn = 460; duckHeld = false; legPhase = 0;
+    message = 'Tap JUMP or press Space to start';
+  }
+  function startIfNeeded() {
+    if (state === 'ready') { state = 'play'; message = ''; }
+  }
+  function jump() {
+    if (state === 'over') { newGame(); state = 'play'; message = ''; return; }
+    startIfNeeded();
+    if (state === 'play' && runner.onGround) {
+      runner.vy = JUMP_V;
+      runner.onGround = false;
+      runner.ducking = false;
+    }
+  }
+  function spawnObstacle() {
+    var bird = Math.random() < 0.28 && score > 4;
+    if (bird) {
+      obstacles.push({ type: 'bird', x: W + 30, y: GROUND - 46, w: 32, h: 20 });
+    } else {
+      var h = 34 + Math.random() * 24;
+      var w = 18 + Math.random() * 14;
+      obstacles.push({ type: 'cactus', x: W + 30, y: GROUND - h, w: w, h: h });
+    }
+    nextSpawn = 280 + Math.random() * 240;
+  }
+  function runnerRect() {
+    var h = runner.ducking ? DUCK_H : STAND_H;
+    return { x: runner.x - RUN_W / 2 + 4, y: runner.y - h + 2, w: RUN_W - 8, h: h - 3 };
+  }
+  function gameOver() {
+    if (state !== 'play') { return; }
+    state = 'over';
+    if (score > best) { best = score; try { window.localStorage.setItem('neonbyte_runner_best', String(best)); } catch (e) {} }
+    message = 'Game over — score ' + score + '. Tap JUMP or press Space to try again.';
+  }
+  function update(dt) {
+    if (state === 'ready') { legPhase += dt * 6; return; }
+    if (state === 'over') { return; }
+    speed = Math.min(540, 300 + distance * 0.012);
+    distance += speed * dt;
+    score = Math.floor(distance / 14);
+    runner.ducking = duckHeld && runner.onGround;
+    if (duckHeld && !runner.onGround) { runner.vy += GRAVITY * 0.85 * dt; }
+    runner.vy += GRAVITY * dt;
+    runner.y += runner.vy * dt;
+    if (runner.y >= GROUND) {
+      runner.y = GROUND; runner.vy = 0; runner.onGround = true;
+    } else {
+      runner.onGround = false;
+    }
+    legPhase += dt * (6 + speed * 0.02);
+    nextSpawn -= speed * dt;
+    if (nextSpawn <= 0) { spawnObstacle(); }
+    var i, o;
+    for (i = obstacles.length - 1; i >= 0; i--) {
+      o = obstacles[i];
+      o.x -= speed * dt;
+      if (o.x + o.w < -20) { obstacles.splice(i, 1); continue; }
+      var rr = runnerRect();
+      if (rr.x < o.x + o.w - 3 && rr.x + rr.w > o.x + 3 && rr.y < o.y + o.h - 2 && rr.y + rr.h > o.y + 2) {
+        gameOver();
+        return;
+      }
+    }
+  }
+  function drawRunner() {
+    var x = runner.x, y = runner.y;
+    var h = runner.ducking ? DUCK_H : STAND_H;
+    var bob = runner.onGround ? Math.sin(legPhase) * 1.5 : 0;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = '#25f4e4'; ctx.shadowColor = '#25f4e4'; ctx.shadowBlur = 12;
+    if (runner.ducking) {
+      ctx.fillRect(-14, -h, 28, 13);
+      ctx.fillRect(8, -h + 2, 12, 9);
+    } else {
+      ctx.fillRect(-11, -h + bob, 22, h - 12);
+      ctx.fillRect(-9, -h - 9 + bob, 18, 12);
+      ctx.fillStyle = '#031417';
+      ctx.fillRect(2, -h - 5 + bob, 4, 4);
+    }
+    ctx.fillStyle = '#25f4e4';
+    var legA = runner.onGround ? Math.sin(legPhase) * 7 : 5;
+    var legB = runner.onGround ? -Math.sin(legPhase) * 7 : -3;
+    ctx.fillRect(-8 + legA, -10, 6, 10);
+    ctx.fillRect(2 + legB, -10, 6, 10);
+    ctx.restore();
+    ctx.shadowBlur = 0;
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.ox, view.oy);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#071521'); g.addColorStop(1, '#0c2a3a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(125,251,241,.12)';
+    ctx.beginPath(); ctx.arc(400, 62, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(180,240,250,.22)';
+    for (var s = 0; s < 26; s++) {
+      var sx = (s * 89 + 13) % W, sy = (s * 47 + 9) % 150;
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+    var i;
+    for (i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i];
+      if (o.type === 'cactus') {
+        ctx.fillStyle = '#3ef2a0'; ctx.shadowColor = '#3ef2a0'; ctx.shadowBlur = 10;
+        ctx.fillRect(o.x + o.w / 2 - 5, o.y, 10, o.h);
+        ctx.fillRect(o.x, o.y + o.h * 0.35, 6, o.h * 0.28);
+        ctx.fillRect(o.x + o.w - 6, o.y + o.h * 0.22, 6, o.h * 0.3);
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.fillStyle = '#ff3d9a'; ctx.shadowColor = '#ff3d9a'; ctx.shadowBlur = 10;
+        var wing = Math.sin(performance.now() / 90) * 5;
+        ctx.beginPath();
+        ctx.moveTo(o.x, o.y + o.h / 2);
+        ctx.lineTo(o.x + o.w * 0.55, o.y + wing);
+        ctx.lineTo(o.x + o.w, o.y + o.h * 0.35);
+        ctx.lineTo(o.x + o.w * 0.6, o.y + o.h);
+        ctx.closePath(); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+    ctx.fillStyle = '#0a1b25'; ctx.fillRect(0, GROUND, W, H - GROUND);
+    ctx.fillStyle = '#25f4e4'; ctx.fillRect(0, GROUND, W, 2);
+    ctx.strokeStyle = 'rgba(37,244,228,.22)'; ctx.lineWidth = 2;
+    var offset = (distance * 1.1) % 40;
+    for (i = 0; i < 14; i++) {
+      var gx = i * 40 - offset;
+      ctx.beginPath(); ctx.moveTo(gx, GROUND + 16); ctx.lineTo(gx + 16, GROUND + 16); ctx.stroke();
+    }
+    drawRunner();
+    ctx.font = '700 15px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#25f4e4'; ctx.fillText('SCORE ' + score, 12, 24);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#8fb6c4'; ctx.fillText('BEST ' + best, W - 12, 24);
+    if (message) {
+      ctx.textAlign = 'center';
+      ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#e8fffb';
+      ctx.fillText(message, W / 2, H / 2 - 30);
+      if (state === 'ready') {
+        ctx.font = '600 12px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = '#8fb6c4';
+        ctx.fillText('Jump over cacti and duck under birds.', W / 2, H / 2 - 8);
+      }
+    }
+  }
+  function loop(ts) {
+    if (!last) { last = ts; }
+    var dt = Math.min(0.033, (ts - last) / 1000);
+    last = ts;
+    update(dt); draw();
+    window.requestAnimationFrame(loop);
+  }
+  document.getElementById('bar').addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var k = t.getAttribute('data-k');
+    if (!k) { return; }
+    ev.preventDefault();
+    if (k === 'jump') { jump(); }
+    if (k === 'duck') { duckHeld = true; startIfNeeded(); }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+    document.getElementById('bar').addEventListener(type, function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-k') === 'duck') { duckHeld = false; }
+    });
+  });
+  cv.addEventListener('pointerdown', function (ev) { ev.preventDefault(); jump(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === ' ' || ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W' || ev.key === 'Enter') {
+      ev.preventDefault();
+      if (!ev.repeat) { jump(); }
+    }
+    if (ev.key === 'ArrowDown' || ev.key === 's' || ev.key === 'S') {
+      ev.preventDefault(); duckHeld = true; startIfNeeded();
+    }
+  });
+  document.addEventListener('keyup', function (ev) {
+    if (ev.key === 'ArrowDown' || ev.key === 's' || ev.key === 'S') { duckHeld = false; }
+  });
+  window.addEventListener('resize', resize);
+  resize();
+  newGame();
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

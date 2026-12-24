@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Neon Invaders — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05090c;overflow:hidden;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column}
+  #stage{flex:1;position:relative;min-height:0}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  #bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 8px 10px;flex-wrap:wrap;background:#05090c}
+  #bar button{border:1px solid #1d3a48;background:#12242f;color:#e8fffb;border-radius:8px;padding:10px 17px;font-size:.9rem;font-weight:700;font-family:ui-monospace,Consolas,monospace;cursor:pointer;min-width:56px}
+  #bar button:active{background:#25f4e4;color:#031417}
+  #bar .fire{background:#ff3d9a;border-color:#ff3d9a;color:#fff}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="bar" aria-label="Invaders controls">
+    <button type="button" data-k="left" aria-label="Move left">◀</button>
+    <button type="button" data-k="right" aria-label="Move right">▶</button>
+    <button type="button" class="fire" data-k="fire">FIRE</button>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 480, H = 360;
+  var view = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+  var COLS = 8, ROWS = 5, CELL_W = 36, CELL_H = 24, ALIEN_W = 24, ALIEN_H = 18;
+  var ROW_COLORS = ['#ff3d9a', '#ff7ab8', '#ffd166', '#7dfbf1', '#25f4e4'];
+  var PATTERN = ['00111100', '01111110', '11011011', '11111111', '00100100', '01011010'];
+  var player, bullets, bombs, aliens, keys, lives, score, best, wave, state, cooldown, bombTimer, stepTimer, formX, formY, dir, message, last, invuln;
+  var stepDist = 8;
+
+  try { best = parseInt(window.localStorage.getItem('neonbyte_invaders_best') || '0', 10) || 0; } catch (e) { best = 0; }
+
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * dpr));
+    cv.height = Math.max(1, Math.round(rect.height * dpr));
+    var s = Math.min(cv.width / W, cv.height / H);
+    view.scale = s; view.ox = (cv.width - W * s) / 2; view.oy = (cv.height - H * s) / 2; view.dpr = dpr;
+  }
+  function toLogical(clientX, clientY) {
+    var rect = cv.getBoundingClientRect();
+    var x = (clientX - rect.left) * view.dpr, y = (clientY - rect.top) * view.dpr;
+    return { x: (x - view.ox) / view.scale, y: (y - view.oy) / view.scale };
+  }
+  function buildAliens() {
+    aliens = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) { aliens.push({ c: c, r: r, alive: true }); }
+    }
+  }
+  function aliveCount() {
+    var n = 0;
+    for (var i = 0; i < aliens.length; i++) { if (aliens[i].alive) { n++; } }
+    return n;
+  }
+  function alienX(a) { return formX + a.c * CELL_W; }
+  function alienY(a) { return formY + a.r * CELL_H; }
+  function newGame() {
+    player = { x: W / 2, y: H - 34, w: 30, h: 16 };
+    bullets = []; bombs = []; lives = 3; score = 0; wave = 1; state = 'ready';
+    cooldown = 0; bombTimer = 0.9; stepTimer = 0.6; formX = 56; formY = 46; dir = 1; invuln = 0;
+    buildAliens(); message = 'Press FIRE or Space to start';
+  }
+  function fire() {
+    if (cooldown > 0 || bullets.length >= 3) { return; }
+    cooldown = 0.28;
+    bullets.push({ x: player.x, y: player.y - player.h / 2 - 4, vy: -380 });
+  }
+  function dropBomb() {
+    var columns = {};
+    var i;
+    for (i = 0; i < aliens.length; i++) {
+      var a = aliens[i];
+      if (a.alive && (columns[a.c] === undefined || a.r > columns[a.c].r)) { columns[a.c] = a; }
+    }
+    var keysCol = Object.keys(columns);
+    if (!keysCol.length) { return; }
+    var pick = columns[keysCol[Math.floor(Math.random() * keysCol.length)]];
+    bombs.push({ x: alienX(pick) + ALIEN_W / 2, y: alienY(pick) + ALIEN_H, vy: 150 + wave * 12 });
+  }
+  function loseLife() {
+    lives--;
+    if (lives <= 0) {
+      state = 'over';
+      message = 'Game over — score ' + score + '. Press FIRE or Space to play again.';
+      return;
+    }
+    invuln = 1.8;
+    player.x = W / 2;
+  }
+  function stepFormation() {
+    var i, a, minX = 9999, maxX = -9999;
+    for (i = 0; i < aliens.length; i++) {
+      a = aliens[i];
+      if (!a.alive) { continue; }
+      var x = alienX(a);
+      if (x < minX) { minX = x; }
+      if (x + ALIEN_W > maxX) { maxX = x + ALIEN_W; }
+    }
+    if (minX === 9999) { return; }
+    if (minX + dir * stepDist < 14 || maxX + dir * stepDist > W - 14) {
+      dir = -dir;
+      formY += 13;
+    } else {
+      formX += dir * stepDist;
+    }
+    var alive = aliveCount();
+    var total = COLS * ROWS;
+    stepTimer = Math.max(0.11, 0.6 - wave * 0.055 - (1 - alive / total) * 0.34);
+    if (formY + ROWS * CELL_H >= player.y - 14) {
+      lives = 0;
+      state = 'over';
+      message = 'The invaders landed! Score ' + score + '. Press FIRE or Space to try again.';
+    }
+  }
+  function update(dt) {
+    if (state !== 'play') { return; }
+    var i, j;
+    cooldown -= dt;
+    if (invuln > 0) { invuln -= dt; }
+    if (keys.left) { player.x -= 250 * dt; }
+    if (keys.right) { player.x += 250 * dt; }
+    player.x = Math.max(player.w / 2 + 8, Math.min(W - player.w / 2 - 8, player.x));
+    if (keys.fire) { fire(); }
+    stepTimer -= dt;
+    if (stepTimer <= 0) { stepFormation(); }
+    if (state !== 'play') { return; }
+    bombTimer -= dt;
+    if (bombTimer <= 0) {
+      dropBomb();
+      bombTimer = Math.max(0.32, (1.05 - wave * 0.07) * (0.6 + Math.random() * 0.8));
+    }
+    for (i = bullets.length - 1; i >= 0; i--) {
+      var b = bullets[i];
+      b.y += b.vy * dt;
+      if (b.y < -10) { bullets.splice(i, 1); continue; }
+      for (j = 0; j < aliens.length; j++) {
+        var a = aliens[j];
+        if (!a.alive) { continue; }
+        if (b.x > alienX(a) && b.x < alienX(a) + ALIEN_W && b.y > alienY(a) && b.y < alienY(a) + ALIEN_H) {
+          a.alive = false;
+          bullets.splice(i, 1);
+          score += (ROWS - a.r) * 10;
+          if (score > best) { best = score; try { window.localStorage.setItem('neonbyte_invaders_best', String(best)); } catch (e) {} }
+          break;
+        }
+      }
+    }
+    for (i = bombs.length - 1; i >= 0; i--) {
+      var bm = bombs[i];
+      bm.y += bm.vy * dt;
+      if (bm.y > H - 12) { bombs.splice(i, 1); continue; }
+      if (invuln <= 0 && bm.x > player.x - player.w / 2 && bm.x < player.x + player.w / 2 && bm.y > player.y - player.h / 2 - 4 && bm.y < player.y + player.h / 2) {
+        bombs.splice(i, 1);
+        loseLife();
+        if (state === 'over') { return; }
+      }
+    }
+    if (aliveCount() === 0) {
+      wave++;
+      score += 100;
+      formX = 56; formY = Math.min(72, 46 + wave * 4); dir = 1; stepTimer = 0.5;
+      bombs = [];
+      buildAliens();
+    }
+  }
+  function drawAlien(x, y, color, scale) {
+    var px = (ALIEN_W / 8) * scale;
+    ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 8;
+    for (var r = 0; r < PATTERN.length; r++) {
+      for (var c = 0; c < 8; c++) {
+        if (PATTERN[r].charAt(c) === '1') { ctx.fillRect(x + c * px, y + r * px, px + 0.5, px + 0.5); }
+      }
+    }
+    ctx.shadowBlur = 0;
+  }
+  function drawPlayer() {
+    var x = player.x, y = player.y, w = player.w, h = player.h;
+    ctx.fillStyle = '#25f4e4'; ctx.shadowColor = '#25f4e4'; ctx.shadowBlur = 12;
+    ctx.fillRect(x - 3, y - h / 2, 6, h);
+    ctx.fillRect(x - w / 2, y + h / 2 - 6, w, 6);
+    ctx.fillRect(x - w / 2, y - 1, 4, 5);
+    ctx.fillRect(x + w / 2 - 4, y - 1, 4, 5);
+    ctx.shadowBlur = 0;
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.ox, view.oy);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#071521'); g.addColorStop(1, '#0a1f2c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var i;
+    for (i = 0; i < 34; i++) {
+      var sx = (i * 97) % W, sy = (i * 53) % (H - 60);
+      ctx.fillStyle = 'rgba(180,240,250,.25)';
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+    for (i = 0; i < aliens.length; i++) {
+      var a = aliens[i];
+      if (!a.alive) { continue; }
+      drawAlien(alienX(a), alienY(a), ROW_COLORS[a.r % ROW_COLORS.length], 1);
+    }
+    for (i = 0; i < bullets.length; i++) {
+      ctx.fillStyle = '#7dfbf1'; ctx.shadowColor = '#25f4e4'; ctx.shadowBlur = 12;
+      ctx.fillRect(bullets[i].x - 1.5, bullets[i].y - 9, 3, 12);
+    }
+    ctx.shadowBlur = 0;
+    for (i = 0; i < bombs.length; i++) {
+      var bm = bombs[i];
+      ctx.fillStyle = '#ff3d9a'; ctx.shadowColor = '#ff3d9a'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(bm.x, bm.y); ctx.lineTo(bm.x - 4, bm.y + 10); ctx.lineTo(bm.x + 4, bm.y + 10); ctx.closePath(); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(37,244,228,.22)'; ctx.fillRect(0, H - 16, W, 2);
+    if (!(invuln > 0 && Math.floor(invuln * 12) % 2 === 0)) { drawPlayer(); }
+    ctx.font = '700 15px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#25f4e4'; ctx.fillText('SCORE ' + score, 12, 22);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#8fb6c4'; ctx.fillText('WAVE ' + wave, W / 2, 22);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ff7ab8'; ctx.fillText('LIVES ' + Math.max(0, lives), W - 12, 22);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#8fb6c4'; ctx.font = '600 12px ui-monospace, Consolas, monospace';
+    ctx.fillText('BEST ' + best, 12, 40);
+    if (message) {
+      ctx.textAlign = 'center';
+      ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#e8fffb';
+      ctx.fillText(message, W / 2, H / 2 + 30);
+    }
+  }
+  function loop(ts) {
+    if (!last) { last = ts; }
+    var dt = Math.min(0.033, (ts - last) / 1000);
+    last = ts;
+    update(dt); draw();
+    window.requestAnimationFrame(loop);
+  }
+  function action() {
+    if (state === 'ready') { state = 'play'; message = ''; }
+    else if (state === 'over') { newGame(); state = 'play'; message = ''; }
+    else if (keys.fire) { fire(); }
+  }
+  document.getElementById('bar').addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var k = t.getAttribute('data-k');
+    if (!k) { return; }
+    ev.preventDefault();
+    keys[k] = true;
+    if (k === 'fire' && (state === 'ready' || state === 'over')) { action(); }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+    document.getElementById('bar').addEventListener(type, function (ev) {
+      var t = ev.target;
+      var k = t && t.getAttribute ? t.getAttribute('data-k') : null;
+      if (k) { keys[k] = false; }
+    });
+  });
+  cv.addEventListener('pointermove', function (ev) {
+    if (state !== 'play') { return; }
+    var p = toLogical(ev.clientX, ev.clientY);
+    player.x = Math.max(player.w / 2 + 8, Math.min(W - player.w / 2 - 8, p.x));
+  });
+  cv.addEventListener('pointerdown', function (ev) {
+    if (state === 'ready' || state === 'over') { action(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { ev.preventDefault(); keys.left = true; }
+    if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { ev.preventDefault(); keys.right = true; }
+    if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); keys.fire = true; action(); }
+  });
+  document.addEventListener('keyup', function (ev) {
+    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { keys.left = false; }
+    if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { keys.right = false; }
+    if (ev.key === ' ' || ev.key === 'Enter') { keys.fire = false; }
+  });
+  window.addEventListener('resize', resize);
+  keys = { left: false, right: false, fire: false };
+  resize();
+  newGame();
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

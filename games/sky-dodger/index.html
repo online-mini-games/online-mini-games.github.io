@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sky Dodger — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05090c;overflow:hidden;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #stage{position:fixed;inset:0}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 360, H = 480;
+  var view = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+  var player = { x: W / 2, y: H - 62, w: 30, h: 38 };
+  var obstacles = [];
+  var stars = [];
+  var lives = 3, score = 0, best = 0, elapsed = 0, spawnTimer = 0, invuln = 0;
+  var state = 'ready';
+  var keys = {};
+  var drag = null;
+  var message = 'Tap or press Space to fly';
+  var last = 0;
+
+  try { best = parseInt(window.localStorage.getItem('neonbyte_sky_best') || '0', 10) || 0; } catch (e) { best = 0; }
+  for (var si = 0; si < 46; si++) {
+    stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.4, s: Math.random() * 22 + 8 });
+  }
+
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * dpr));
+    cv.height = Math.max(1, Math.round(rect.height * dpr));
+    var s = Math.min(cv.width / W, cv.height / H);
+    view.scale = s; view.ox = (cv.width - W * s) / 2; view.oy = (cv.height - H * s) / 2; view.dpr = dpr;
+  }
+  function toLogical(clientX, clientY) {
+    var rect = cv.getBoundingClientRect();
+    var x = (clientX - rect.left) * view.dpr, y = (clientY - rect.top) * view.dpr;
+    return { x: (x - view.ox) / view.scale, y: (y - view.oy) / view.scale };
+  }
+  function newGame() {
+    player.x = W / 2; obstacles = []; lives = 3; score = 0; elapsed = 0; spawnTimer = 0.3; invuln = 0;
+    state = 'ready'; message = 'Tap or press Space to fly';
+  }
+  function spawn() {
+    var w = 26 + Math.random() * 46;
+    var x = Math.random() * (W - w - 16) + 8;
+    var h = 18 + Math.random() * 30;
+    var speed = 140 + Math.min(250, elapsed * 6.5);
+    obstacles.push({ x: x, y: -h - 10, w: w, h: h, speed: speed, passed: false });
+  }
+  function update(dt) {
+    var i, o;
+    if (state === 'ready') { return; }
+    if (state === 'over') {
+      for (i = 0; i < obstacles.length; i++) { obstacles[i].y += obstacles[i].speed * dt; }
+      return;
+    }
+    elapsed += dt;
+    if (invuln > 0) { invuln -= dt; }
+    var move = 280;
+    if (keys.ArrowLeft || keys.a || keys.A) { player.x -= move * dt; }
+    if (keys.ArrowRight || keys.d || keys.D) { player.x += move * dt; }
+    if (drag !== null) {
+      var dx = drag - player.x;
+      player.x += dx * Math.min(1, dt * 14);
+    }
+    player.x = Math.max(player.w / 2 + 6, Math.min(W - player.w / 2 - 6, player.x));
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawn();
+      var gap = Math.max(0.34, 0.62 - elapsed * 0.006);
+      spawnTimer = gap + Math.random() * 0.16;
+    }
+    for (i = obstacles.length - 1; i >= 0; i--) {
+      o = obstacles[i];
+      o.y += o.speed * dt;
+      if (!o.passed && o.y > player.y + player.h / 2) {
+        o.passed = true; score++;
+        if (score > best) { best = score; try { window.localStorage.setItem('neonbyte_sky_best', String(best)); } catch (e) {} }
+      }
+      if (o.y > H + 40) { obstacles.splice(i, 1); continue; }
+      if (invuln <= 0 &&
+          player.x + player.w / 2 - 4 > o.x && player.x - player.w / 2 + 4 < o.x + o.w &&
+          player.y + player.h / 2 - 4 > o.y && player.y - player.h / 2 + 4 < o.y + o.h) {
+        lives--;
+        invuln = 1.4;
+        o.y = H + 80;
+        if (lives <= 0) {
+          state = 'over';
+          message = 'Game over — score ' + score + '. Tap or Space to try again.';
+        }
+      }
+    }
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.ox, view.oy);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#071521'); g.addColorStop(0.6, '#0b2433'); g.addColorStop(1, '#0e2f40');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var i;
+    for (i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.y += s.s * 0.012;
+      if (s.y > H) { s.y = -2; s.x = Math.random() * W; }
+      ctx.fillStyle = 'rgba(180,240,250,' + (0.25 + s.r * 0.35) + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    for (i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i];
+      ctx.fillStyle = '#ff3d9a'; ctx.shadowColor = '#ff3d9a'; ctx.shadowBlur = 12;
+      ctx.fillRect(o.x, o.y, o.w, o.h);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,.25)';
+      ctx.fillRect(o.x, o.y, o.w, 4);
+    }
+    var flash = invuln > 0 && Math.floor(invuln * 14) % 2 === 0;
+    if (!flash) {
+      ctx.save();
+      ctx.translate(player.x, player.y);
+      ctx.fillStyle = '#25f4e4'; ctx.shadowColor = '#25f4e4'; ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.moveTo(0, -player.h / 2);
+      ctx.lineTo(player.w / 2, player.h / 2);
+      ctx.lineTo(0, player.h / 2 - 9);
+      ctx.lineTo(-player.w / 2, player.h / 2);
+      ctx.closePath(); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#031417';
+      ctx.beginPath(); ctx.arc(0, -2, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,61,154,.9)';
+      ctx.beginPath(); ctx.moveTo(-6, player.h / 2 - 5); ctx.lineTo(0, player.h / 2 + 9 + Math.random() * 4); ctx.lineTo(6, player.h / 2 - 5); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.shadowBlur = 0;
+    ctx.font = '700 15px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#25f4e4';
+    ctx.fillText('SCORE ' + score, 12, 24);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#8fb6c4';
+    ctx.fillText('BEST ' + best, W - 12, 24);
+    ctx.textAlign = 'left';
+    for (i = 0; i < 3; i++) {
+      ctx.fillStyle = i < lives ? '#ff3d9a' : 'rgba(255,61,154,.22)';
+      ctx.beginPath(); ctx.arc(18 + i * 18, 42, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (message) {
+      ctx.textAlign = 'center';
+      ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#e8fffb';
+      ctx.fillText(message, W / 2, H / 2);
+    }
+  }
+  function loop(ts) {
+    if (!last) { last = ts; }
+    var dt = Math.min(0.033, (ts - last) / 1000);
+    last = ts;
+    update(dt); draw();
+    window.requestAnimationFrame(loop);
+  }
+  function action() {
+    if (state === 'ready') { state = 'play'; message = ''; elapsed = 0; spawnTimer = 0.35; }
+    else if (state === 'over') { newGame(); state = 'play'; message = ''; }
+  }
+  cv.addEventListener('pointerdown', function (ev) {
+    var p = toLogical(ev.clientX, ev.clientY);
+    drag = p.x; action();
+  });
+  cv.addEventListener('pointermove', function (ev) {
+    var p = toLogical(ev.clientX, ev.clientY);
+    if (drag !== null) { drag = p.x; }
+  });
+  cv.addEventListener('pointerup', function () { drag = null; });
+  cv.addEventListener('pointercancel', function () { drag = null; });
+  document.addEventListener('keydown', function (ev) {
+    keys[ev.key] = true;
+    if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); action(); }
+    if (ev.key.indexOf('Arrow') === 0) { ev.preventDefault(); }
+  });
+  document.addEventListener('keyup', function (ev) { keys[ev.key] = false; });
+  window.addEventListener('resize', resize);
+  resize();
+  newGame();
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

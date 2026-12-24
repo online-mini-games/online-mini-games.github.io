@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flap Glide — playable game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05090c;overflow:hidden;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #stage{position:fixed;inset:0}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 360, H = 520;
+  var view = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+  var GROUND = 46;
+  var GRAVITY = 1500, FLAP = -395;
+  var PIPE_W = 58, SPACING = 205;
+  var bird = { x: 92, y: H / 2, vy: 0, r: 13, wing: 0 };
+  var pipes = [];
+  var score = 0, best = 0, state = 'ready', last = 0, overTime = 0, spawnX = 0;
+  var message = 'Tap or press Space to flap';
+
+  try { best = parseInt(window.localStorage.getItem('neonbyte_flap_best') || '0', 10) || 0; } catch (e) { best = 0; }
+
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * dpr));
+    cv.height = Math.max(1, Math.round(rect.height * dpr));
+    var s = Math.min(cv.width / W, cv.height / H);
+    view.scale = s; view.ox = (cv.width - W * s) / 2; view.oy = (cv.height - H * s) / 2; view.dpr = dpr;
+  }
+  function gapHeight() { return Math.max(120, 162 - score * 2); }
+  function newGame() {
+    bird.y = H / 2; bird.vy = 0; bird.wing = 0;
+    pipes = []; score = 0; state = 'ready'; overTime = 0;
+    message = 'Tap or press Space to flap';
+    spawnX = W + 60;
+  }
+  function addPipe(x) {
+    var gap = gapHeight();
+    var margin = 60;
+    var gapY = margin + gap / 2 + Math.random() * (H - GROUND - margin * 2 - gap);
+    pipes.push({ x: x, gapY: gapY, gap: gap, scored: false });
+  }
+  function flap() {
+    if (state === 'ready') { state = 'play'; message = ''; }
+    if (state === 'play') { bird.vy = FLAP; bird.wing = 1; }
+    else if (state === 'over' && performance.now() - overTime > 450) { newGame(); state = 'play'; message = ''; bird.vy = FLAP; }
+  }
+  function crash() {
+    if (state !== 'play') { return; }
+    state = 'over'; overTime = performance.now();
+    if (score > best) { best = score; try { window.localStorage.setItem('neonbyte_flap_best', String(best)); } catch (e) {} }
+    message = 'Game over — score ' + score + '. Tap to try again.';
+  }
+  function update(dt) {
+    if (state === 'ready') {
+      bird.y = H / 2 + Math.sin(performance.now() / 300) * 7;
+      return;
+    }
+    if (state === 'over') {
+      bird.vy += GRAVITY * dt;
+      bird.y = Math.min(H - GROUND - bird.r, bird.y + bird.vy * dt);
+      return;
+    }
+    bird.vy += GRAVITY * dt;
+    bird.y += bird.vy * dt;
+    if (bird.wing > 0) { bird.wing = Math.max(0, bird.wing - dt * 5); }
+    var speed = 150 + Math.min(95, score * 4);
+    var i, p;
+    for (i = 0; i < pipes.length; i++) { pipes[i].x -= speed * dt; }
+    spawnX -= speed * dt;
+    if (spawnX <= W) {
+      addPipe(W + 20);
+      spawnX += SPACING;
+    }
+    for (i = pipes.length - 1; i >= 0; i--) {
+      p = pipes[i];
+      if (p.x + PIPE_W < -10) { pipes.splice(i, 1); continue; }
+      if (!p.scored && p.x + PIPE_W < bird.x - bird.r) {
+        p.scored = true; score++;
+        if (score > best) { best = score; try { window.localStorage.setItem('neonbyte_flap_best', String(best)); } catch (e) {} }
+      }
+      var topH = p.gapY - p.gap / 2;
+      var botY = p.gapY + p.gap / 2;
+      if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + PIPE_W) {
+        if (bird.y - bird.r < topH || bird.y + bird.r > botY) { crash(); return; }
+      }
+    }
+    if (bird.y + bird.r >= H - GROUND) { bird.y = H - GROUND - bird.r; crash(); }
+    if (bird.y - bird.r < 0) { bird.y = bird.r; bird.vy = 0; }
+  }
+  function drawPipe(p) {
+    var topH = p.gapY - p.gap / 2;
+    var botY = p.gapY + p.gap / 2;
+    ctx.fillStyle = '#3ef2a0';
+    ctx.shadowColor = '#3ef2a0'; ctx.shadowBlur = 10;
+    ctx.fillRect(p.x, 0, PIPE_W, topH);
+    ctx.fillRect(p.x, botY, PIPE_W, H - GROUND - botY);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#25f4e4';
+    ctx.fillRect(p.x - 4, topH - 16, PIPE_W + 8, 16);
+    ctx.fillRect(p.x - 4, botY, PIPE_W + 8, 16);
+    ctx.fillStyle = 'rgba(3,20,23,.25)';
+    ctx.fillRect(p.x + PIPE_W - 10, 0, 10, topH);
+    ctx.fillRect(p.x + PIPE_W - 10, botY, 10, H - GROUND - botY);
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.ox, view.oy);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#071521'); g.addColorStop(0.55, '#0c2a3a'); g.addColorStop(1, '#10394b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(37,244,228,.06)';
+    for (var c = 0; c < 4; c++) {
+      var cy = 80 + c * 100;
+      var cx = ((c * 137 + performance.now() / 90) % (W + 120)) - 60;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+      ctx.arc(cx + 26, cy + 4, 20, 0, Math.PI * 2);
+      ctx.arc(cx - 24, cy + 6, 16, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    var i;
+    for (i = 0; i < pipes.length; i++) { drawPipe(pipes[i]); }
+    ctx.fillStyle = '#0a1b25'; ctx.fillRect(0, H - GROUND, W, GROUND);
+    ctx.fillStyle = '#1d3a48'; ctx.fillRect(0, H - GROUND, W, 3);
+    ctx.strokeStyle = 'rgba(37,244,228,.18)'; ctx.lineWidth = 2;
+    for (i = 0; i < 8; i++) {
+      var lx = ((i * 52 - performance.now() / (state === 'play' ? 22 : 90)) % (W + 52) + W + 52) % (W + 52) - 26;
+      ctx.beginPath(); ctx.moveTo(lx, H - GROUND + 14); ctx.lineTo(lx + 18, H - GROUND + 14); ctx.stroke();
+    }
+    ctx.save();
+    ctx.translate(bird.x, bird.y);
+    var tilt = Math.max(-0.5, Math.min(1.1, bird.vy / 520));
+    ctx.rotate(tilt);
+    ctx.fillStyle = '#ffd166'; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(0, 0, bird.r, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ff8a3d';
+    ctx.beginPath();
+    ctx.ellipse(-4, 3 + bird.wing * -6, 8, 4.5, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#031417';
+    ctx.beginPath(); ctx.arc(5, -4, 2.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff3d9a';
+    ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(21, 3); ctx.lineTo(11, 6); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.font = '800 32px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'center'; ctx.fillStyle = '#e8fffb';
+    if (state !== 'ready') { ctx.fillText(String(score), W / 2, 62); }
+    ctx.font = '700 13px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#8fb6c4';
+    ctx.fillText('BEST ' + best, 12, 24);
+    if (message) {
+      ctx.textAlign = 'center';
+      ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#e8fffb';
+      if (state === 'ready') { ctx.fillText(message, W / 2, H / 2 + 90); }
+      else { ctx.fillText(message, W / 2, H / 2); }
+      if (state === 'ready') {
+        ctx.font = '600 12px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = '#8fb6c4';
+        ctx.fillText('Keep the bird inside the glowing gaps.', W / 2, H / 2 + 114);
+      }
+    }
+  }
+  function loop(ts) {
+    if (!last) { last = ts; }
+    var dt = Math.min(0.033, (ts - last) / 1000);
+    last = ts;
+    update(dt); draw();
+    window.requestAnimationFrame(loop);
+  }
+  cv.addEventListener('pointerdown', function (ev) { ev.preventDefault(); flap(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === ' ' || ev.key === 'ArrowUp' || ev.key === 'Enter' || ev.key === 'w' || ev.key === 'W') {
+      ev.preventDefault(); flap();
+    }
+  });
+  window.addEventListener('resize', resize);
+  resize();
+  newGame();
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
