@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://online-mini-games.github.io/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0e2230">
+<meta name="theme-color" content="#0B0F14">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <link rel="stylesheet" href="/css/site.css">
 <script>
@@ -33,69 +33,186 @@ gtag('consent', 'default', {
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/", "description": "Play 10 original free arcade games: snake, breakout, pong, invaders, asteroids, flappy-style flyer and reflex challenges. No download needed.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}}</script>
 </head>
 <body class="page-home">
-<a class="skip-link" href="#main">Skip to main content</a>
-<div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie choices" hidden>
-  <div class="wrap consent-inner">
-    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free games running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
-    <div class="consent-actions">
-      <button type="button" class="btn btn-ghost" data-consent-choice="essential">Essential only</button>
-      <button type="button" class="btn btn-primary" data-consent-choice="all">Accept all</button>
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
     </div>
   </div>
 </div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-link" href="/" aria-label="NeonByte Arcade home">
-      <img class="brand-logo" src="/img/logo.svg" alt="" width="44" height="44">
-      <span class="brand-text">
-        <span class="brand-name">NeonByte Arcade</span>
-        <span class="brand-tag">Tiny arcade bursts, pure reflex</span>
-      </span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/#games">All Games</a>
-      <a href="/category/classic-arcade/">Classic Arcade</a><a href="/category/ball-and-brick/">Ball &amp; Brick</a><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-  </div>
-</header>
+<header class="nb-hud">
+  <a class="nb-hud-brand" href="/" aria-label="NeonByte Arcade home">
+    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="32" height="32">
+    <span class="nb-hud-name">NeonByte Arcade</span>
+  </a>
+  <span class="nb-hud-hot">HOT</span>
+  <span class="nb-hud-slot">CAB 01–10</span>
+  <nav class="nb-strip" aria-label="Arcade categories">
+    <a class="nb-strip-link" href="/#games">ALL</a>
+    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
+<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
 
-<main id="main" class="wrap">
-<section class="hero">
-  <p class="eyebrow">Retro neon · Original HTML5 arcade · Zero downloads</p>
-  <h1>Classic arcade thrills in one tiny browser tab</h1>
-  <p class="lede">Ten fast, self-contained arcade and reflex games built for keyboard, mouse and thumb. Every game loads instantly, restarts in one tap, and comes with a short guide on how to survive longer.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="#games">Browse all 10 games</a>
-    <a class="btn btn-ghost" href="/about/">How our games are made</a>
+    <a class="nb-strip-link" href="/about/">ABOUT</a>
+    <a class="nb-strip-link" href="/contact/">CONTACT</a>
+  </nav>
+</header>
+<aside class="nb-rail" aria-label="Arcade hall navigation">
+  <a class="nb-rail-brand" href="/">
+    <img class="nb-rail-logo" src="/img/logo.svg" alt="" width="40" height="40">
+    <span class="nb-rail-name">NeonByte Arcade</span>
+  </a>
+  <p class="nb-rail-label">ARCADE LANES</p>
+  <nav class="nb-rail-nav" aria-label="Main navigation">
+    <a class="nb-rail-link" href="/#games"><span class="nb-rail-num">00</span>ALL CABINETS</a>
+    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
+<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
+
+    <a class="nb-rail-link" href="/about/"><span class="nb-rail-num">A1</span>ABOUT</a>
+    <a class="nb-rail-link" href="/contact/"><span class="nb-rail-num">A2</span>CONTACT</a>
+  </nav>
+  <p class="nb-rail-foot">FREE PLAY<br>ZERO DOWNLOAD</p>
+</aside>
+
+<main id="main" class="nb-main">
+<section class="nb-marquee">
+  <p class="nb-marquee-kicker">Retro neon · Original HTML5 arcade · Zero downloads</p>
+  <h1 class="nb-marquee-title">Classic arcade thrills in one tiny browser tab</h1>
+  <p class="nb-marquee-lede">Ten fast, self-contained arcade and reflex games built for keyboard, mouse and thumb. Every game loads instantly, restarts in one tap, and comes with a short guide on how to survive longer.</p>
+  <div class="nb-marquee-cta">
+    <a class="nb-joystick" href="#games">▶ INSERT COIN — ALL 10 CABINETS</a>
+    <span class="nb-hiscore">HI-SCORE · FREE PLAY</span>
   </div>
-  <ul class="hero-stats">
-    <li><strong>10</strong><span>original HTML5 games</span></li>
-    <li><strong>0</strong><span>downloads or sign-ups</span></li>
-    <li><strong>100%</strong><span>free to play</span></li>
+  <ul class="nb-ledger">
+    <li><span class="nb-ledger-num">10</span><span class="nb-ledger-label">CABINETS</span></li>
+    <li><span class="nb-ledger-num">0</span><span class="nb-ledger-label">DOWNLOADS</span></li>
+    <li><span class="nb-ledger-num">100%</span><span class="nb-ledger-label">FREE PLAY</span></li>
   </ul>
 </section>
 
-<section class="category-strip" aria-label="Game categories">
-  <a class="category-card" href="/category/classic-arcade/"><span class="category-card-name">Classic Arcade</span><span class="category-card-count">4 games</span></a><a class="category-card" href="/category/ball-and-brick/"><span class="category-card-name">Ball &amp; Brick</span><span class="category-card-count">2 games</span></a><a class="category-card" href="/category/shoot-and-reflex/"><span class="category-card-name">Shoot &amp; Reflex</span><span class="category-card-count">4 games</span></a>
+<section class="nb-lanes" aria-label="Arcade lanes">
+  <a class="nb-lane" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">4 CABS</span></a>
+<a class="nb-lane" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">2 CABS</span></a>
+<a class="nb-lane" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">4 CABS</span></a>
+
 </section>
 
-<section id="games" class="games-section">
-  <div class="section-head">
-    <h2>All NeonByte Arcade Games</h2>
-    <p>Scan the grid, pick a game and start playing immediately. Every title runs entirely in your browser with canvas graphics, sound-free feedback and saved local high scores.</p>
+<section id="games" class="nb-hall">
+  <header class="nb-hall-head">
+    <h2 class="nb-hall-title">SELECT YOUR CABINET</h2>
+    <p class="nb-hall-intro">Scan the grid, pick a game and start playing immediately. Every title runs entirely in your browser with canvas graphics, sound-free feedback and saved local high scores.</p>
+  </header>
+  <div class="nb-cabinets">
+    <article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/paddle-pulse/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#01</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/paddle-pulse.svg" width="640" height="400" alt="Paddle Pulse cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Paddle Pulse</span>
+      <span class="nb-cabinet-lane">Ball &amp; Brick</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/brick-buster/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#02</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/brick-buster.svg" width="640" height="400" alt="Brick Buster cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Brick Buster</span>
+      <span class="nb-cabinet-lane">Ball &amp; Brick</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/neon-snake/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#03</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/neon-snake.svg" width="640" height="400" alt="Neon Snake cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Neon Snake</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/sky-dodger/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#04</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/sky-dodger.svg" width="640" height="400" alt="Sky Dodger cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Sky Dodger</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/reflex-grid/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#05</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/reflex-grid.svg" width="640" height="400" alt="Reflex Grid cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Reflex Grid</span>
+      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/flap-glide/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#06</span><span class="nb-cabinet-hot">Medium</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/flap-glide.svg" width="640" height="400" alt="Flap Glide cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Flap Glide</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/asteroid-drift/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#07</span><span class="nb-cabinet-hot">Medium</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/asteroid-drift.svg" width="640" height="400" alt="Asteroid Drift cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Asteroid Drift</span>
+      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/neon-invaders/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#08</span><span class="nb-cabinet-hot">Medium</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/neon-invaders.svg" width="640" height="400" alt="Neon Invaders cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Neon Invaders</span>
+      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/jump-runner/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#09</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/jump-runner.svg" width="640" height="400" alt="Jump Runner cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Jump Runner</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/beat-tap/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#10</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/beat-tap.svg" width="640" height="400" alt="Beat Tap cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Beat Tap</span>
+      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    </span>
+  </a>
+</article>
+
   </div>
-  <div class="game-grid">
-    <article class="game-card"><a class="game-card-link" href="/game/paddle-pulse/"><img class="game-card-cover" src="/img/covers/paddle-pulse.svg" width="640" height="400" loading="lazy" alt="Paddle Pulse cover"><div class="game-card-body"><h3 class="game-card-title">Paddle Pulse</h3><p class="game-card-blurb">A neon paddle duel versus the CPU — first to seven points wins the match.</p><p class="game-card-meta"><span>Ball &amp; Brick</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/brick-buster/"><img class="game-card-cover" src="/img/covers/brick-buster.svg" width="640" height="400" loading="lazy" alt="Brick Buster cover"><div class="game-card-body"><h3 class="game-card-title">Brick Buster</h3><p class="game-card-blurb">Clear five rows of neon bricks with a bouncing ball and keep all three lives.</p><p class="game-card-meta"><span>Ball &amp; Brick</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/neon-snake/"><img class="game-card-cover" src="/img/covers/neon-snake.svg" width="640" height="400" loading="lazy" alt="Neon Snake cover"><div class="game-card-body"><h3 class="game-card-title">Neon Snake</h3><p class="game-card-blurb">Grow a glowing snake, eat the pink food and never bite your own tail.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/sky-dodger/"><img class="game-card-cover" src="/img/covers/sky-dodger.svg" width="640" height="400" loading="lazy" alt="Sky Dodger cover"><div class="game-card-body"><h3 class="game-card-title">Sky Dodger</h3><p class="game-card-blurb">Thread a tiny ship through falling magenta debris as the speed keeps climbing.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/reflex-grid/"><img class="game-card-cover" src="/img/covers/reflex-grid.svg" width="640" height="400" loading="lazy" alt="Reflex Grid cover"><div class="game-card-body"><h3 class="game-card-title">Reflex Grid</h3><p class="game-card-blurb">Tap the lit cell before its light fades — and get faster with every hit.</p><p class="game-card-meta"><span>Shoot &amp; Reflex</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/flap-glide/"><img class="game-card-cover" src="/img/covers/flap-glide.svg" width="640" height="400" loading="lazy" alt="Flap Glide cover"><div class="game-card-body"><h3 class="game-card-title">Flap Glide</h3><p class="game-card-blurb">Tap to flap a small bird through glowing gaps between scrolling neon pipes.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Medium</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/asteroid-drift/"><img class="game-card-cover" src="/img/covers/asteroid-drift.svg" width="640" height="400" loading="lazy" alt="Asteroid Drift cover"><div class="game-card-body"><h3 class="game-card-title">Asteroid Drift</h3><p class="game-card-blurb">Rotate, thrust and fire in a vector-style asteroid field that splits as you shoot.</p><p class="game-card-meta"><span>Shoot &amp; Reflex</span><span>Medium</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/neon-invaders/"><img class="game-card-cover" src="/img/covers/neon-invaders.svg" width="640" height="400" loading="lazy" alt="Neon Invaders cover"><div class="game-card-body"><h3 class="game-card-title">Neon Invaders</h3><p class="game-card-blurb">Defend the line against a marching pixel formation that speeds up as you clear it.</p><p class="game-card-meta"><span>Shoot &amp; Reflex</span><span>Medium</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/jump-runner/"><img class="game-card-cover" src="/img/covers/jump-runner.svg" width="640" height="400" loading="lazy" alt="Jump Runner cover"><div class="game-card-body"><h3 class="game-card-title">Jump Runner</h3><p class="game-card-blurb">Jump over cacti and duck under birds in a neon endless runner that keeps speeding up.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/beat-tap/"><img class="game-card-cover" src="/img/covers/beat-tap.svg" width="640" height="400" loading="lazy" alt="Beat Tap cover"><div class="game-card-body"><h3 class="game-card-title">Beat Tap</h3><p class="game-card-blurb">Tap when the pink marker crosses the glowing target zone as it speeds up.</p><p class="game-card-meta"><span>Shoot &amp; Reflex</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article>
-  </div>
 </section>
 
-<section class="home-copy prose">
-  <h2>Old-school arcade, rebuilt for the browser</h2><p>NeonByte Arcade is a compact collection of ten original arcade and reflex games, each one running on a single HTML5 canvas with no plugins, no downloads and no sign-up. The rule of the house is simple: one screen, one clear objective, and an instant restart when a run ends badly. That is the rhythm of the arcade cabinet — and it works just as well on a phone at 390 pixels wide as it does on a 1440-pixel desktop.</p><p>The catalogue covers three lanes. <strong>Classic Arcade</strong> brings back the clean satisfaction of a snake that grows too long, an endless runner that speeds up, a falling-obstacle dodger and a one-button gap flyer. <strong>Ball &amp; Brick</strong> is pure paddle physics: a duel against a CPU paddle and a brick wall that keeps getting faster. <strong>Shoot &amp; Reflex</strong> mixes rotating-ship asteroid shooting and formation space invaders with a reaction grid and a timing-bar rhythm game that tests how quickly your hands answer your eyes.</p><h2>Built for touch and keyboard</h2><p>Every game supports both desktop keys and on-screen touch controls — directional buttons for the snake, drag-to-move for the paddles and keystroke-free tap areas for the jumpers. Your high scores are saved in your own browser, so a personal best survives a page refresh without an account or a cookie banner. Games are deliberately short: most runs last between twenty seconds and three minutes, which makes them perfect for a quick mental reset.</p><h2>Fair, original and safe to play</h2><p>All ten games are original code written for NeonByte Arcade. There are no ROMs, no emulated consoles, no re-uploaded Flash files and no advertising inside the game frame. Every page includes our own written guide — what the game is, a full controls table, practical tips and common questions — so you can improve at the game instead of just replaying it. NeonByte Arcade is free to play and may carry clearly labelled ads on content pages only; our Privacy Policy explains how consent and cookies work.</p>
-</section>
-
+<section class="nb-manual"><h2>Old-school arcade, rebuilt for the browser</h2><p>NeonByte Arcade is a compact collection of ten original arcade and reflex games, each one running on a single HTML5 canvas with no plugins, no downloads and no sign-up. The rule of the house is simple: one screen, one clear objective, and an instant restart when a run ends badly. That is the rhythm of the arcade cabinet — and it works just as well on a phone at 390 pixels wide as it does on a 1440-pixel desktop.</p><p>The catalogue covers three lanes. <strong>Classic Arcade</strong> brings back the clean satisfaction of a snake that grows too long, an endless runner that speeds up, a falling-obstacle dodger and a one-button gap flyer. <strong>Ball &amp; Brick</strong> is pure paddle physics: a duel against a CPU paddle and a brick wall that keeps getting faster. <strong>Shoot &amp; Reflex</strong> mixes rotating-ship asteroid shooting and formation space invaders with a reaction grid and a timing-bar rhythm game that tests how quickly your hands answer your eyes.</p><h2>Built for touch and keyboard</h2><p>Every game supports both desktop keys and on-screen touch controls — directional buttons for the snake, drag-to-move for the paddles and keystroke-free tap areas for the jumpers. Your high scores are saved in your own browser, so a personal best survives a page refresh without an account or a cookie banner. Games are deliberately short: most runs last between twenty seconds and three minutes, which makes them perfect for a quick mental reset.</p><h2>Fair, original and safe to play</h2><p>All ten games are original code written for NeonByte Arcade. There are no ROMs, no emulated consoles, no re-uploaded Flash files and no advertising inside the game frame. Every page includes our own written guide — what the game is, a full controls table, practical tips and common questions — so you can improve at the game instead of just replaying it. NeonByte Arcade is free to play and may carry clearly labelled ads on content pages only; our Privacy Policy explains how consent and cookies work.</p></section>
 <div class="ad-gap" aria-hidden="true"></div>
 <aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
   <span class="ad-label">Advertisement</span>
@@ -103,34 +220,37 @@ gtag('consent', 'default', {
 </aside>
 
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-about">
-      <p class="footer-brand">NeonByte Arcade</p>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
       <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
     </div>
-    <nav aria-label="Footer explore">
-      <p class="footer-title">Explore</p>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/#games">All Games</a></li>
-        <li><a href="/category/classic-arcade/">Classic Arcade</a></li><li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li><li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
       </ul>
     </nav>
-    <nav aria-label="Footer legal">
-      <p class="footer-title">Legal &amp; info</p>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
       <ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms of Use</a></li>
         <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
-        <li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
       </ul>
     </nav>
   </div>
-  <div class="wrap footer-bottom">
-    <p>© 2026 NeonByte Arcade. All original games and written guides on this site are our own work. <a href="/ads.txt">ads.txt</a></p>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
   </div>
 </footer>
 

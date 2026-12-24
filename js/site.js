@@ -5,8 +5,7 @@
   function store(v) { try { window.localStorage.setItem(KEY, v); } catch (e) {} }
   function applyConsent(choice) {
     if (typeof window.gtag !== 'function') { return; }
-    var granted = choice === 'all';
-    var value = granted ? 'granted' : 'denied';
+    var value = choice === 'all' ? 'granted' : 'denied';
     window.gtag('consent', 'update', {
       ad_storage: value,
       ad_user_data: value,
@@ -15,7 +14,7 @@
     });
   }
   function initConsent() {
-    var banner = document.getElementById('consent-banner');
+    var banner = document.getElementById('nb-consent');
     var stored = getStored();
     if (stored === 'all' || stored === 'essential') { applyConsent(stored); }
     if (banner && !stored) { banner.hidden = false; }
@@ -34,6 +33,19 @@
       if (openBtn && banner) { banner.hidden = false; }
     });
   }
+  function initActiveLane() {
+    var path = window.location.pathname;
+    var links = document.querySelectorAll('.nb-rail-link, .nb-strip-link');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (href !== '/' && href.charAt(0) === '/' && path.indexOf(href.replace(/\/$/, '')) === 0) {
+        links[i].setAttribute('aria-current', 'true');
+        if (links[i].scrollIntoView && links[i].closest('.nb-strip')) {
+          links[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+    }
+  }
   function initGameReload() {
     document.addEventListener('click', function (ev) {
       var target = ev.target;
@@ -46,7 +58,7 @@
       if (frame) { frame.src = frame.src; }
     });
   }
-  function init() { initConsent(); initGameReload(); }
+  function init() { initConsent(); initActiveLane(); initGameReload(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

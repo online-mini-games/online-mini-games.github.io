@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://online-mini-games.github.io/game/neon-snake/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0e2230">
+<meta name="theme-color" content="#0B0F14">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <link rel="stylesheet" href="/css/site.css">
 <script>
@@ -32,56 +32,77 @@ gtag('consent', 'default', {
 <meta property="og:image" content="https://online-mini-games.github.io/img/covers/neon-snake.svg">
 </head>
 <body class="page-game">
-<a class="skip-link" href="#main">Skip to main content</a>
-<div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie choices" hidden>
-  <div class="wrap consent-inner">
-    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free games running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
-    <div class="consent-actions">
-      <button type="button" class="btn btn-ghost" data-consent-choice="essential">Essential only</button>
-      <button type="button" class="btn btn-primary" data-consent-choice="all">Accept all</button>
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
     </div>
   </div>
 </div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-link" href="/" aria-label="NeonByte Arcade home">
-      <img class="brand-logo" src="/img/logo.svg" alt="" width="44" height="44">
-      <span class="brand-text">
-        <span class="brand-name">NeonByte Arcade</span>
-        <span class="brand-tag">Tiny arcade bursts, pure reflex</span>
-      </span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/#games">All Games</a>
-      <a href="/category/classic-arcade/">Classic Arcade</a><a href="/category/ball-and-brick/">Ball &amp; Brick</a><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-  </div>
+<header class="nb-hud">
+  <a class="nb-hud-brand" href="/" aria-label="NeonByte Arcade home">
+    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="32" height="32">
+    <span class="nb-hud-name">NeonByte Arcade</span>
+  </a>
+  <span class="nb-hud-hot">HOT</span>
+  <span class="nb-hud-slot">CAB 01–10</span>
+  <nav class="nb-strip" aria-label="Arcade categories">
+    <a class="nb-strip-link" href="/#games">ALL</a>
+    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
+<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
+
+    <a class="nb-strip-link" href="/about/">ABOUT</a>
+    <a class="nb-strip-link" href="/contact/">CONTACT</a>
+  </nav>
+</header>
+<aside class="nb-rail" aria-label="Arcade hall navigation">
+  <a class="nb-rail-brand" href="/">
+    <img class="nb-rail-logo" src="/img/logo.svg" alt="" width="40" height="40">
+    <span class="nb-rail-name">NeonByte Arcade</span>
+  </a>
+  <p class="nb-rail-label">ARCADE LANES</p>
+  <nav class="nb-rail-nav" aria-label="Main navigation">
+    <a class="nb-rail-link" href="/#games"><span class="nb-rail-num">00</span>ALL CABINETS</a>
+    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
+<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
+
+    <a class="nb-rail-link" href="/about/"><span class="nb-rail-num">A1</span>ABOUT</a>
+    <a class="nb-rail-link" href="/contact/"><span class="nb-rail-num">A2</span>CONTACT</a>
+  </nav>
+  <p class="nb-rail-foot">FREE PLAY<br>ZERO DOWNLOAD</p>
+</aside>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/classic-arcade/">Classic Arcade</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Neon Snake</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">CABINET 03 / 10 · Classic Arcade · Easy to learn</p>
+  <h1 class="nb-cabhead-title">Neon Snake</h1>
+  <p class="nb-cabhead-lede">Grow a glowing snake, eat the pink food and never bite your own tail.</p>
 </header>
 
-<main id="main" class="wrap">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/category/classic-arcade/">Classic Arcade</a></li><li aria-current="page">Neon Snake</li></ol></nav>
-<header class="game-head">
-  <p class="eyebrow">Classic Arcade · Easy to learn · Updated 24 December 2026</p>
-  <h1>Neon Snake — Play Free Online</h1>
-  <p class="lede">Grow a glowing snake, eat the pink food and never bite your own tail.</p>
-</header>
-
-<section class="game-stage" aria-label="Play Neon Snake">
-  <div class="stage-toolbar">
-    <span class="stage-badge">Free · No download</span>
-    <button type="button" class="btn btn-small" data-game-reload>Reload game</button>
-    <a class="btn btn-small" href="/games/neon-snake/index.html" target="_blank" rel="noopener">Open full screen</a>
+<section class="game-stage nb-cabinet-stage" aria-label="Play Neon Snake">
+  <div class="nb-cabinet-top">
+    <span class="nb-cabinet-coin">CREDIT 01</span>
+    <button type="button" class="nb-key" data-game-reload>RELOAD</button>
+    <a class="nb-key" href="/games/neon-snake/index.html" target="_blank" rel="noopener">FULL SCREEN</a>
   </div>
   <div class="game-frame">
     <iframe src="/games/neon-snake/index.html" title="Play Neon Snake online" loading="eager" allowfullscreen></iframe>
   </div>
-  <p class="stage-note">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+  <p class="nb-cabinet-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
 </section>
 
-<article id="game-article" class="article">
+<article id="game-article" class="nb-article">
 <section>
 <h2>What Is Neon Snake?</h2>
 <p>Neon Snake brings the classic grid-chasing snake game to your browser with a glowing retro look. You steer a cyan snake around a 21×21 grid, eating pink food orbs that make your tail grow by one segment. Hitting a wall or biting your own body ends the run immediately. The longer you survive, the faster the snake moves and the tighter the spaces get, which is exactly the tension that made the original so addictive.</p>
@@ -108,16 +129,21 @@ gtag('consent', 'default', {
 </section>
 <section>
 <h2>Frequently Asked Questions</h2>
-<div class="faq-list"><div class="faq-item"><h3>Why did my snake not turn when I pressed a key?</h3><p>The snake cannot reverse into itself, so a turn that points exactly opposite your current direction is ignored. The game also queues at most two turns ahead.</p></div><div class="faq-item"><h3>How does the snake speed up?</h3><p>Every food orb you eat reduces the time between steps slightly. The pace is capped so it stays playable even on a long run.</p></div><div class="faq-item"><h3>What happens if I hit a wall?</h3><p>The run ends immediately. There is no wrap-around in Neon Snake — the grid edges are solid walls.</p></div><div class="faq-item"><h3>Where is my best score kept?</h3><p>It is saved in your browser&#x27;s local storage on your own device. Clearing site data resets it.</p></div></div>
+<div class="nb-faq"><div class="faq-item"><h3>Why did my snake not turn when I pressed a key?</h3><p>The snake cannot reverse into itself, so a turn that points exactly opposite your current direction is ignored. The game also queues at most two turns ahead.</p></div><div class="faq-item"><h3>How does the snake speed up?</h3><p>Every food orb you eat reduces the time between steps slightly. The pace is capped so it stays playable even on a long run.</p></div><div class="faq-item"><h3>What happens if I hit a wall?</h3><p>The run ends immediately. There is no wrap-around in Neon Snake — the grid edges are solid walls.</p></div><div class="faq-item"><h3>Where is my best score kept?</h3><p>It is saved in your browser&#x27;s local storage on your own device. Clearing site data resets it.</p></div></div>
+
 </section>
 <section>
 <h2>License &amp; Attribution</h2>
-<p class="attribution">Neon Snake is an original NeonByte Arcade game. The grid movement, growing snake logic, input handling and neon canvas rendering were written in-house. No third-party libraries, images or sound files are used; the game is an own work published by NeonByte Arcade.</p>
-<p class="attribution-meta"><strong>License:</strong> Own · <strong>Developer:</strong> NeonByte Studio · <strong>Source:</strong> Original single-file HTML5 canvas game written in-house for NeonByte Arcade (no external libraries, sprites or audio files). · <strong>Released:</strong> 2026</p>
-<p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+<div class="nb-credit">
+  <p class="attribution">Neon Snake is an original NeonByte Arcade game. The grid movement, growing snake logic, input handling and neon canvas rendering were written in-house. No third-party libraries, images or sound files are used; the game is an own work published by NeonByte Arcade.</p>
+  <p class="attribution-meta"><strong>License:</strong> Own · <strong>Developer:</strong> NeonByte Studio · <strong>Source:</strong> Original single-file HTML5 canvas game written in-house for NeonByte Arcade (no external libraries, sprites or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
 </section>
 
 <p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
 </article>
 
 <div class="ad-gap" aria-hidden="true"></div>
@@ -126,10 +152,50 @@ gtag('consent', 'default', {
   <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
 </aside>
 
-<section class="related" aria-label="Related games">
-  <h2>More Classic Arcade games</h2>
-  <div class="game-grid game-grid-small">
-    <article class="game-card"><a class="game-card-link" href="/game/sky-dodger/"><img class="game-card-cover" src="/img/covers/sky-dodger.svg" width="640" height="400" loading="lazy" alt="Sky Dodger cover"><div class="game-card-body"><h3 class="game-card-title">Sky Dodger</h3><p class="game-card-blurb">Thread a tiny ship through falling magenta debris as the speed keeps climbing.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/flap-glide/"><img class="game-card-cover" src="/img/covers/flap-glide.svg" width="640" height="400" loading="lazy" alt="Flap Glide cover"><div class="game-card-body"><h3 class="game-card-title">Flap Glide</h3><p class="game-card-blurb">Tap to flap a small bird through glowing gaps between scrolling neon pipes.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Medium</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/jump-runner/"><img class="game-card-cover" src="/img/covers/jump-runner.svg" width="640" height="400" loading="lazy" alt="Jump Runner cover"><div class="game-card-body"><h3 class="game-card-title">Jump Runner</h3><p class="game-card-blurb">Jump over cacti and duck under birds in a neon endless runner that keeps speeding up.</p><p class="game-card-meta"><span>Classic Arcade</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article><article class="game-card"><a class="game-card-link" href="/game/paddle-pulse/"><img class="game-card-cover" src="/img/covers/paddle-pulse.svg" width="640" height="400" loading="lazy" alt="Paddle Pulse cover"><div class="game-card-body"><h3 class="game-card-title">Paddle Pulse</h3><p class="game-card-blurb">A neon paddle duel versus the CPU — first to seven points wins the match.</p><p class="game-card-meta"><span>Ball &amp; Brick</span><span>Easy to learn</span></p><span class="game-card-cta">Play free →</span></div></a></article>
+<section class="nb-more">
+  <h2 class="nb-hall-title">MORE CABINETS IN Classic Arcade</h2>
+  <div class="nb-cabinets nb-cabinets-dense">
+    <article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/sky-dodger/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#01</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/sky-dodger.svg" width="640" height="400" alt="Sky Dodger cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Sky Dodger</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/flap-glide/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#02</span><span class="nb-cabinet-hot">Medium</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/flap-glide.svg" width="640" height="400" alt="Flap Glide cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Flap Glide</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/jump-runner/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#03</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/jump-runner.svg" width="640" height="400" alt="Jump Runner cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Jump Runner</span>
+      <span class="nb-cabinet-lane">Classic Arcade</span>
+    </span>
+  </a>
+</article>
+<article class="nb-cabinet">
+  <a class="nb-cabinet-link" href="/game/paddle-pulse/">
+    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#04</span><span class="nb-cabinet-hot">Easy to learn</span></span>
+    <img class="nb-cabinet-screen" src="/img/covers/paddle-pulse.svg" width="640" height="400" alt="Paddle Pulse cover">
+    <span class="nb-cabinet-body">
+      <span class="nb-cabinet-name">Paddle Pulse</span>
+      <span class="nb-cabinet-lane">Ball &amp; Brick</span>
+    </span>
+  </a>
+</article>
+
   </div>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Snake", "description": "Grow a glowing snake, eat the pink food and avoid walls and your own tail. Free classic snake with swipe, keys and on-screen controls.", "url": "https://online-mini-games.github.io/game/neon-snake/", "image": "https://online-mini-games.github.io/img/covers/neon-snake.svg", "genre": "Classic Arcade", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
@@ -137,34 +203,37 @@ gtag('consent', 'default', {
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Classic Arcade", "item": "https://online-mini-games.github.io/category/classic-arcade/"}, {"@type": "ListItem", "position": 3, "name": "Neon Snake", "item": "https://online-mini-games.github.io/game/neon-snake/"}]}</script>
 
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-about">
-      <p class="footer-brand">NeonByte Arcade</p>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
       <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
     </div>
-    <nav aria-label="Footer explore">
-      <p class="footer-title">Explore</p>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/#games">All Games</a></li>
-        <li><a href="/category/classic-arcade/">Classic Arcade</a></li><li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li><li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
       </ul>
     </nav>
-    <nav aria-label="Footer legal">
-      <p class="footer-title">Legal &amp; info</p>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
       <ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms of Use</a></li>
         <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
-        <li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
       </ul>
     </nav>
   </div>
-  <div class="wrap footer-bottom">
-    <p>© 2026 NeonByte Arcade. All original games and written guides on this site are our own work. <a href="/ads.txt">ads.txt</a></p>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
   </div>
 </footer>
 
