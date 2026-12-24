@@ -29,6 +29,17 @@ gtag('consent', 'default', {
   wait_for_update: 500
 });
 </script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
 
 </head>
 <body class="page-privacy">
@@ -45,21 +56,21 @@ gtag('consent', 'default', {
 
 <header class="nb-hud">
   <a class="nb-hud-brand" href="/" aria-label="NeonByte Arcade home">
-    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="32" height="32">
+    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="28" height="28">
     <span class="nb-hud-name">NeonByte Arcade</span>
   </a>
   <span class="nb-hud-hot">HOT</span>
   <span class="nb-hud-slot">CAB 01–10</span>
-  <nav class="nb-strip" aria-label="Arcade categories">
-    <a class="nb-strip-link" href="/#games">ALL</a>
-    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+</header>
+<nav class="nb-strip" aria-label="Arcade categories">
+  <a class="nb-strip-link" href="/#games">ALL</a>
+  <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
 <a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
 <a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
 
-    <a class="nb-strip-link" href="/about/">ABOUT</a>
-    <a class="nb-strip-link" href="/contact/">CONTACT</a>
-  </nav>
-</header>
+  <a class="nb-strip-link" href="/about/">ABOUT</a>
+  <a class="nb-strip-link" href="/contact/">CONTACT</a>
+</nav>
 <aside class="nb-rail" aria-label="Arcade hall navigation">
   <a class="nb-rail-brand" href="/">
     <img class="nb-rail-logo" src="/img/logo.svg" alt="" width="40" height="40">

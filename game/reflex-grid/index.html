@@ -29,7 +29,18 @@ gtag('consent', 'default', {
   wait_for_update: 500
 });
 </script>
-<meta property="og:image" content="https://online-mini-games.github.io/img/covers/reflex-grid.svg">
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/reflex-grid.webp">
 </head>
 <body class="page-game">
 <a class="nb-skip" href="#main">Skip to main content</a>
@@ -45,21 +56,21 @@ gtag('consent', 'default', {
 
 <header class="nb-hud">
   <a class="nb-hud-brand" href="/" aria-label="NeonByte Arcade home">
-    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="32" height="32">
+    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="28" height="28">
     <span class="nb-hud-name">NeonByte Arcade</span>
   </a>
   <span class="nb-hud-hot">HOT</span>
   <span class="nb-hud-slot">CAB 01–10</span>
-  <nav class="nb-strip" aria-label="Arcade categories">
-    <a class="nb-strip-link" href="/#games">ALL</a>
-    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
+</header>
+<nav class="nb-strip" aria-label="Arcade categories">
+  <a class="nb-strip-link" href="/#games">ALL</a>
+  <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
 <a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
 <a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
 
-    <a class="nb-strip-link" href="/about/">ABOUT</a>
-    <a class="nb-strip-link" href="/contact/">CONTACT</a>
-  </nav>
-</header>
+  <a class="nb-strip-link" href="/about/">ABOUT</a>
+  <a class="nb-strip-link" href="/contact/">CONTACT</a>
+</nav>
 <aside class="nb-rail" aria-label="Arcade hall navigation">
   <a class="nb-rail-brand" href="/">
     <img class="nb-rail-logo" src="/img/logo.svg" alt="" width="40" height="40">
@@ -157,48 +168,48 @@ gtag('consent', 'default', {
   <div class="nb-cabinets nb-cabinets-dense">
     <article class="nb-cabinet">
   <a class="nb-cabinet-link" href="/game/asteroid-drift/">
-    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#01</span><span class="nb-cabinet-hot">Medium</span></span>
-    <img class="nb-cabinet-screen" src="/img/covers/asteroid-drift.svg" width="640" height="400" alt="Asteroid Drift cover">
-    <span class="nb-cabinet-body">
-      <span class="nb-cabinet-name">Asteroid Drift</span>
-      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    <span class="nb-cabinet-media">
+      <img class="nb-cabinet-screen" src="/img/covers/asteroid-drift.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+      <span class="nb-cabinet-no">#01</span>
+      <span class="nb-cabinet-hot">HOT</span>
     </span>
+    <span class="nb-cabinet-name">Asteroid Drift</span>
   </a>
 </article>
 <article class="nb-cabinet">
   <a class="nb-cabinet-link" href="/game/neon-invaders/">
-    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#02</span><span class="nb-cabinet-hot">Medium</span></span>
-    <img class="nb-cabinet-screen" src="/img/covers/neon-invaders.svg" width="640" height="400" alt="Neon Invaders cover">
-    <span class="nb-cabinet-body">
-      <span class="nb-cabinet-name">Neon Invaders</span>
-      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    <span class="nb-cabinet-media">
+      <img class="nb-cabinet-screen" src="/img/covers/neon-invaders.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+      <span class="nb-cabinet-no">#02</span>
+      <span class="nb-cabinet-hot">HOT</span>
     </span>
+    <span class="nb-cabinet-name">Neon Invaders</span>
   </a>
 </article>
 <article class="nb-cabinet">
   <a class="nb-cabinet-link" href="/game/beat-tap/">
-    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#03</span><span class="nb-cabinet-hot">Easy to learn</span></span>
-    <img class="nb-cabinet-screen" src="/img/covers/beat-tap.svg" width="640" height="400" alt="Beat Tap cover">
-    <span class="nb-cabinet-body">
-      <span class="nb-cabinet-name">Beat Tap</span>
-      <span class="nb-cabinet-lane">Shoot &amp; Reflex</span>
+    <span class="nb-cabinet-media">
+      <img class="nb-cabinet-screen" src="/img/covers/beat-tap.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+      <span class="nb-cabinet-no">#03</span>
+      <span class="nb-cabinet-hot">HOT</span>
     </span>
+    <span class="nb-cabinet-name">Beat Tap</span>
   </a>
 </article>
 <article class="nb-cabinet">
   <a class="nb-cabinet-link" href="/game/paddle-pulse/">
-    <span class="nb-cabinet-bar"><span class="nb-cabinet-no">#04</span><span class="nb-cabinet-hot">Easy to learn</span></span>
-    <img class="nb-cabinet-screen" src="/img/covers/paddle-pulse.svg" width="640" height="400" alt="Paddle Pulse cover">
-    <span class="nb-cabinet-body">
-      <span class="nb-cabinet-name">Paddle Pulse</span>
-      <span class="nb-cabinet-lane">Ball &amp; Brick</span>
+    <span class="nb-cabinet-media">
+      <img class="nb-cabinet-screen" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+      <span class="nb-cabinet-no">#04</span>
+      <span class="nb-cabinet-hot"></span>
     </span>
+    <span class="nb-cabinet-name">Paddle Pulse</span>
   </a>
 </article>
 
   </div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Reflex Grid", "description": "Tap the lit cell before the light goes out. A 3x3 reaction challenge that gets faster with every hit. Free, keyboard friendly, mobile ready.", "url": "https://online-mini-games.github.io/game/reflex-grid/", "image": "https://online-mini-games.github.io/img/covers/reflex-grid.svg", "genre": "Shoot & Reflex", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Reflex Grid", "description": "Tap the lit cell before the light goes out. A 3x3 reaction challenge that gets faster with every hit. Free, keyboard friendly, mobile ready.", "url": "https://online-mini-games.github.io/game/reflex-grid/", "image": "https://online-mini-games.github.io/img/covers/reflex-grid.webp", "genre": "Shoot & Reflex", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the time window change?", "acceptedAnswer": {"@type": "Answer", "text": "It starts at 920 milliseconds and shrinks by 14 milliseconds per point down to a floor of 380 milliseconds. The score, best and lives counters update instantly."}}, {"@type": "Question", "name": "What counts as a miss?", "acceptedAnswer": {"@type": "Answer", "text": "Letting the lit cell time out, or tapping any cell that is not currently lit. Each miss costs one of your three lives."}}, {"@type": "Question", "name": "Can I play without a mouse?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Start, then use keys 1 to 9. The cells are numbered left to right, top to bottom, and the small number in each corner shows its key."}}, {"@type": "Question", "name": "Where is my best score saved?", "acceptedAnswer": {"@type": "Answer", "text": "It is stored in your browser's local storage on your own device. Clearing site data resets it."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Shoot & Reflex", "item": "https://online-mini-games.github.io/category/shoot-and-reflex/"}, {"@type": "ListItem", "position": 3, "name": "Reflex Grid", "item": "https://online-mini-games.github.io/game/reflex-grid/"}]}</script>
 
