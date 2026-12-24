@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickdraw Duel — Free Reaction Game | NeonByte Arcade</title>
+<meta name="description" content="Play Quickdraw Duel free: wait for the DRAW signal, then tap or press Space as fast as you can to beat the CPU. First to five rounds takes the duel.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/quickdraw-duel/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Quickdraw Duel — Free Reaction Game | NeonByte Arcade">
+<meta property="og:description" content="Play Quickdraw Duel free: wait for the DRAW signal, then tap or press Space as fast as you can to beat the CPU. First to five rounds takes the duel.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/quickdraw-duel/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/quickdraw-duel.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Quickdraw Duel</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Shoot &amp; Reflex · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Quickdraw Duel</h1>
+  <p class="nb-cabhead-lede">A neon reaction-time showdown: hold your nerve while the screen reads Wait, then fire the instant it flashes DRAW and beat the CPU.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Quickdraw Duel" data-nb-slug="quickdraw-duel">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/quickdraw-duel/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/quickdraw-duel/index.html" title="Play Quickdraw Duel online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Quickdraw Duel?</h2>
+<p>Quickdraw Duel is a pure reaction-time game staged as a neon western showdown. Two blocky, hat-wearing duelists face each other across a sunset plain — you in cyan on the left, the CPU in pink on the right. Between them the screen shows a single message: Wait. After a random delay of one to three seconds it changes to a huge red DRAW, and at that instant both duelists reach for their guns. Whoever reacts first takes the round. The first side to win five rounds wins the match.</p>
+<p>There is no aim, no movement and no second button — the whole game is your reflexes and your nerve. Press too early and the screen announces a foul, handing the round to the CPU. Press too slowly and the CPU draws first. A big amber sun sits behind the duelists, bunting hangs from the top edge, and the score pips light up cyan and pink as the match progresses. It is as much a test of patience as of speed, and the best-of-nine match structure makes every round feel like it matters.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>When a round begins, the centre of the screen shows Wait with the sub-heading Do not tap yet. Keep your finger poised but still. The moment the word DRAW flashes in large red letters, tap anywhere on the canvas or press Space or Enter. Your reaction time is measured in milliseconds and compared with the CPU's hidden draw time. If your time is shorter, you win the round; the bar of five round pips at the top fills in your colour and your score rises.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Tap or click the canvas</td><td>Draw when the signal appears</td></tr><tr><td>Space or Enter key</td><td>Same draw input from a keyboard</td></tr><tr><td>Pause button</td><td>Freeze the duel and resume the round</td></tr><tr><td>Restart button</td><td>Start a new first-to-five match</td></tr></tbody>
+</table>
+<p>If you tap during the Wait phase, the round is called as a foul and goes to the CPU. After each round the result panel shows both times for a moment before the next Wait phase begins. Winning the match adds a two-hundred-point victory bonus. The header tracks your best score and offers Pause and Restart at any time.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Breathe and stay loose.</strong> The biggest enemy in a reaction game is tension. Relax your hand and focus your eyes on the centre of the screen while waiting.</li>
+<li><strong>Don't anticipate the signal.</strong> The delay is random every round, so guessing when DRAW will appear is the fastest way to commit a foul. Let the word appear and react to it.</li>
+<li><strong>Use one dedicated finger.</strong> On touch screens, rest one thumb over the tap area rather than moving between buttons. It shaves precious milliseconds off every round.</li>
+<li><strong>Watch for the flash.</strong> DRAW arrives on a single frame, so keep your eyes fixed on the centre message rather than on the duelists or the sun.</li>
+<li><strong>Use the score display to gauge CPU pace.</strong> Later rounds tighten the CPU's reaction window slightly, so focus hardest once the match reaches four rounds each.</li>
+<li><strong>Shake off a foul.</strong> A premature tap can make you over-correct into hesitating on the next round. Take a breath and start fresh.</li>
+</ul>
+<p>Quickdraw Duel is about as simple as a game gets, and that is exactly why it is so addictive. The best players consistently react in around a quarter of a second while never firing early. Try to win a match without committing a single foul, then see how low you can push your winning reaction time on the result screen.</p>
+<p>During the pause between rounds, look away from the centre message for a moment to reset your focus. Blinking deliberately and keeping your shoulders relaxed helps you stay accurate over a long match, and remember the CPU never benefits from a panic tap — only the first one to commit early loses.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>What happens if I tap before DRAW?</h3><p>That is a foul — the CPU is awarded the round. Wait for the screen to flash the big red DRAW message.</p></div><div class="faq-item"><h3>How fast is the CPU?</h3><p>The CPU&#x27;s draw time is randomised between roughly 185 and 405 milliseconds, with a small speed-up as the match progresses, so occasionally it makes a mistake.</p></div><div class="faq-item"><h3>How is my score calculated?</h3><p>Winning a round earns forty points plus up to 320 bonus points based on your reaction speed. Winning the match adds a two-hundred-point bonus.</p></div><div class="faq-item"><h3>How long does a match take?</h3><p>First to five round wins, so a match lasts between five and nine rounds and usually takes under a minute.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Quickdraw Duel is an original NeonByte Arcade game. The reaction timer, round state machine, CPU timing model, match scoring and sunset duel artwork were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are included, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Shoot &amp; Reflex games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Reflex Grid Shoot &amp; Reflex Reflex Tap the lit cell before its light fades — and get faster with every hit. Easy to learn">
+  <a class="nb-tile-link" href="/game/reflex-grid/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/reflex-grid.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Reflex Grid</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Asteroid Drift Shoot &amp; Reflex Reflex Rotate, thrust and fire in a vector-style asteroid field that splits as you shoot. Medium">
+  <a class="nb-tile-link" href="/game/asteroid-drift/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/asteroid-drift.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Asteroid Drift</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Neon Invaders Shoot &amp; Reflex Reflex Defend the line against a marching pixel formation that speeds up as you clear it. Medium">
+  <a class="nb-tile-link" href="/game/neon-invaders/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-invaders.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Neon Invaders</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Beat Tap Shoot &amp; Reflex Reflex Tap when the pink marker crosses the glowing target zone as it speeds up. Easy to learn">
+  <a class="nb-tile-link" href="/game/beat-tap/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/beat-tap.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Beat Tap</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Quickdraw Duel", "description": "Play Quickdraw Duel free: wait for the DRAW signal, then tap or press Space as fast as you can to beat the CPU. First to five rounds takes the duel.", "url": "https://online-mini-games.github.io/game/quickdraw-duel/", "image": "https://online-mini-games.github.io/img/covers/quickdraw-duel.webp", "genre": "Shoot & Reflex", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if I tap before DRAW?", "acceptedAnswer": {"@type": "Answer", "text": "That is a foul — the CPU is awarded the round. Wait for the screen to flash the big red DRAW message."}}, {"@type": "Question", "name": "How fast is the CPU?", "acceptedAnswer": {"@type": "Answer", "text": "The CPU's draw time is randomised between roughly 185 and 405 milliseconds, with a small speed-up as the match progresses, so occasionally it makes a mistake."}}, {"@type": "Question", "name": "How is my score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Winning a round earns forty points plus up to 320 bonus points based on your reaction speed. Winning the match adds a two-hundred-point bonus."}}, {"@type": "Question", "name": "How long does a match take?", "acceptedAnswer": {"@type": "Answer", "text": "First to five round wins, so a match lasts between five and nine rounds and usually takes under a minute."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Shoot & Reflex", "item": "https://online-mini-games.github.io/category/shoot-and-reflex/"}, {"@type": "ListItem", "position": 3, "name": "Quickdraw Duel", "item": "https://online-mini-games.github.io/game/quickdraw-duel/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

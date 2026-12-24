@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrap Snake — Free No-Walls Snake Game | NeonByte Arcade</title>
+<meta name="description" content="Play Wrap Snake free: a neon snake with no walls where every pink orb makes you longer and faster. Swipe or use arrow keys to play on any device.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/wrap-snake/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Wrap Snake — Free No-Walls Snake Game | NeonByte Arcade">
+<meta property="og:description" content="Play Wrap Snake free: a neon snake with no walls where every pink orb makes you longer and faster. Swipe or use arrow keys to play on any device.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/wrap-snake/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/wrap-snake.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/classic-arcade/">Classic Arcade</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Wrap Snake</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Classic Arcade · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Wrap Snake</h1>
+  <p class="nb-cabhead-lede">A fast, wall-free snake arcade game: wrap around the edges, collect pink orbs and survive the speed-up as your tail grows longer.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Wrap Snake" data-nb-slug="wrap-snake">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/wrap-snake/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/wrap-snake/index.html" title="Play Wrap Snake online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Wrap Snake?</h2>
+<p>Wrap Snake is a neon take on the timeless snake arcade game with one big twist: there are no walls. Instead, the board wraps around at every edge, so steering off the top sends the snake slithering back in from the bottom, and the left edge reappears on the right. A glowing yellow head leads a long tail that fades from cyan to electric blue, chasing a pulsing pink orb across a twenty-four by fifteen grid.</p>
+<p>The wrap-around rule changes the game completely. Those old instincts to avoid the borders vanish, and you can use the edges as shortcuts to reach an orb that would otherwise be a long detour. But removing the walls also removes your safest hiding place: the only thing left that can end a run is your own growing body. Every orb makes the snake longer by two segments and a little quicker, so runs grow tense fast. The board glows softly against a deep purple-to-magenta gradient, with a clear counter for length and current speed.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Direct the snake with the arrow keys or W A S D. On touch screens, swipe in the direction you want to turn. The snake never stops moving on a straight line, so you need to plan your turns ahead of time. Pressing the opposite direction to the one you are travelling is ignored, which prevents instant self-crashes; everything else turns the snake on its very next step.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Arrow keys or W A S D</td><td>Steer the snake up, down, left or right</td></tr><tr><td>Swipe on the canvas</td><td>Turn the snake on touch screens</td></tr><tr><td>Pause button</td><td>Freeze the action and resume at the same position</td></tr><tr><td>Restart button</td><td>Reset the snake, score and speed</td></tr></tbody>
+</table>
+<p>Guide the head into a glowing pink orb to eat it: your score rises by ten, the snake grows, and the step timer drops so the pace increases. Snaking into any part of your own tail ends the run and shows a result panel with your final score and length. The Pause button freezes the action at any moment, and the Restart button starts a fresh run from the opening four-segment position.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Use the wrap to turn corners.</strong> Dashing across an edge is often the fastest way to reach an orb on the opposite side. Treat the perimeter as a loop rather than a boundary.</li>
+<li><strong>Keep your tail out of the way.</strong> Avoid tight spiral shapes. Long straight sweeps with gentle bends leave far more room for the tail to trail behind without being trapped.</li>
+<li><strong>Plan a loop around each orb.</strong> Before grabbing the orb, decide which direction you will leave it. Most crashes happen in the second after eating, when the snake is suddenly longer.</li>
+<li><strong>Steer into open space.</strong> When your body is long, prefer corridors of the board that have fewer of your segments. Glance at where your tail is, not just your head.</li>
+<li><strong>Slow down by turning more.</strong> Each turn costs you a tiny bit of forward progress relative to a straight line, so deliberate zig-zagging can soften the speed increase when the board is getting crowded.</li>
+<li><strong>Respect the speed cap.</strong> The step time bottoms out after enough orbs, so the very late game is about maintaining clean loops rather than reacting to ever faster inputs.</li>
+</ul>
+<p>Wrap Snake rewards visual planning over frantic fingers. Beginners should aim to reach a length of fifteen or twenty, while veterans will enjoy the challenge of keeping a fifty-segment snake looping cleanly around the neon board. The pause button is always there if you need a second to plan your escape route.</p>
+<p>Early on, resist the urge to grab every orb immediately. A calmer approach lets you confirm that the lane you are about to cross is free of your own tail. When your snake gets past thirty segments, try to make deliberate wide loops instead of tight zig-zags, because long straight runs give you more time to see trouble coming and pick the right moment to turn.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>What happens when the snake leaves the edge?</h3><p>Nothing bad — it reappears on the opposite side of the board. The entire perimeter wraps around in both directions.</p></div><div class="faq-item"><h3>Can the snake turn back on itself?</h3><p>No. Pressing the opposite direction to your current heading is ignored, so a direct reversal is impossible and you will not crash by accident.</p></div><div class="faq-item"><h3>Does speed keep increasing?</h3><p>Yes. Each pink orb speeds the snake up a little, down to a brisk minimum step time, and every orb also makes you longer.</p></div><div class="faq-item"><h3>What ends the game?</h3><p>Running your head into your own body ends the run. With walls gone, that is the only way to crash.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Wrap Snake is an original NeonByte Arcade game. The wrap-around grid logic, speed progression, glowing snake renderer, food placement and swipe controls were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or sound files are included, and the game is published under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Classic Arcade games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Cube Leap Classic Arcade Classic A hardcore single-screen platformer: hop a tiny cyan cube between sharp platforms, dodge spikes, grab gems and reach the portal. Medium">
+  <a class="nb-tile-link" href="/game/cube-leap-dash/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/cube-leap-dash.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Cube Leap</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Neon Snake Classic Arcade Classic Grow a glowing snake, eat the pink food and never bite your own tail. Easy to learn">
+  <a class="nb-tile-link" href="/game/neon-snake/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Neon Snake</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Sky Dodger Classic Arcade Classic Thread a tiny ship through falling magenta debris as the speed keeps climbing. Easy to learn">
+  <a class="nb-tile-link" href="/game/sky-dodger/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/sky-dodger.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Sky Dodger</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Flap Glide Classic Arcade Classic Tap to flap a small bird through glowing gaps between scrolling neon pipes. Medium">
+  <a class="nb-tile-link" href="/game/flap-glide/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/flap-glide.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Flap Glide</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Wrap Snake", "description": "Play Wrap Snake free: a neon snake with no walls where every pink orb makes you longer and faster. Swipe or use arrow keys to play on any device.", "url": "https://online-mini-games.github.io/game/wrap-snake/", "image": "https://online-mini-games.github.io/img/covers/wrap-snake.webp", "genre": "Classic Arcade", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens when the snake leaves the edge?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing bad — it reappears on the opposite side of the board. The entire perimeter wraps around in both directions."}}, {"@type": "Question", "name": "Can the snake turn back on itself?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pressing the opposite direction to your current heading is ignored, so a direct reversal is impossible and you will not crash by accident."}}, {"@type": "Question", "name": "Does speed keep increasing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each pink orb speeds the snake up a little, down to a brisk minimum step time, and every orb also makes you longer."}}, {"@type": "Question", "name": "What ends the game?", "acceptedAnswer": {"@type": "Answer", "text": "Running your head into your own body ends the run. With walls gone, that is the only way to crash."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Classic Arcade", "item": "https://online-mini-games.github.io/category/classic-arcade/"}, {"@type": "ListItem", "position": 3, "name": "Wrap Snake", "item": "https://online-mini-games.github.io/game/wrap-snake/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

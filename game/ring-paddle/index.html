@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Paddle — Free Circular Paddle Game | NeonByte Arcade</title>
+<meta name="description" content="Play Ring Paddle free: keep the ball bouncing around a glowing ring by sliding a curved paddle with your finger or mouse, popping pink targets.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/ring-paddle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Ring Paddle — Free Circular Paddle Game | NeonByte Arcade">
+<meta property="og:description" content="Play Ring Paddle free: keep the ball bouncing around a glowing ring by sliding a curved paddle with your finger or mouse, popping pink targets.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/ring-paddle/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/ring-paddle.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/ball-and-brick/">Ball &amp; Brick</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Ring Paddle</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Ball &amp; Brick · Medium · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Ring Paddle</h1>
+  <p class="nb-cabhead-lede">A circular twist on paddle-and-ball: glide an orange arc around a glowing ring, deflect the ball and pop the pink star targets.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Ring Paddle" data-nb-slug="ring-paddle">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/ring-paddle/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/ring-paddle/index.html" title="Play Ring Paddle online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Ring Paddle?</h2>
+<p>Ring Paddle takes the paddle-and-ball formula and bends it into a glowing circle. Instead of sliding along a flat bottom edge, your orange paddle is a curved arc that travels around the inside of a neon ring. A bright yellow ball bounces around the arena, deflected by the outer cyan ring and by your paddle. In the very centre sits a dark core ringed in hot pink — if the ball touches that core, you lose a life. Scattered around the inside of the ring are three pink star targets, each worth twenty points when the ball strikes them.</p>
+<p>The result is a game that feels somewhere between pinball, tennis and a hypnotic toy. There is no gravity pulling the ball down, so rallies can last a long time as the ball ricochets off the ring and you sweep the paddle around to meet it. The arena is drawn in deep violet with a bright cyan ring, an orange paddle with a golden highlight, a glowing yellow ball with a trail, and pulsing pink targets. The controls are entirely analogue: point where you want the paddle to be and it glides there.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Move your mouse or drag your finger around the centre of the ring; the paddle slides to match that angle instantly with a little smoothing so it feels fluid rather than twitchy. Keyboard players can press the left and right arrow keys (or A and D) to rotate the paddle in small steps. When the ball hits the paddle, it reflects outward, and the offset between the impact point and the centre of the arc adds a bit of spin that can steer the ball toward a target.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Move the pointer or finger around the ring</td><td>Slide the curved paddle to match that angle</td></tr><tr><td>← and → arrow keys (or A and D)</td><td>Nudge the paddle around the ring in fixed steps</td></tr><tr><td>Pause button</td><td>Freeze the ball, paddle and targets</td></tr><tr><td>Restart button</td><td>Reset lives and score and replay from the centre</td></tr></tbody>
+</table>
+<p>Popping a pink target adds twenty points and spawns a fresh target elsewhere on the ring, away from your paddle. Losing the ball into the central core costs one of three lives and puts the ball back into play; when the lives run out, the game shows your final score and targets popped. The header keeps your best score alongside Pause and Restart controls.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Stay between the ball and the core.</strong> Always try to keep your paddle on the same side of the ring as the incoming ball. That naturally pushes shots outward and away from the dangerous centre.</li>
+<li><strong>Sweep smoothly.</strong> Rather than chasing the ball with sudden jumps, glide the paddle in an arc. The ball's angle of reflection depends on where it meets your arc, so a gentle sweep gives more predictable rebounds.</li>
+<li><strong>Use the paddle's edges to angle shots.</strong> Hitting the ball near the end of the arc adds sideways spin, letting you nudge it toward a pink target on the opposite side of the ring.</li>
+<li><strong>Let the ring do the work.</strong> The outer cyan ring deflects the ball back inward on its own. Sometimes the best move is simply to wait near a target and catch the ball on its return.</li>
+<li><strong>Clear targets one at a time.</strong> Targets respawn in new locations as soon as they pop. Chase the one nearest your current position instead of swinging wildly across the ring.</li>
+<li><strong>Don't hug the core.</strong> Parking your paddle near the centre leaves the opposite arc open and invites the ball into the middle. Keep your paddle out near the ring where it belongs.</li>
+</ul>
+<p>Ring Paddle is simple to understand but wonderfully difficult to put down. Once you have tuned into the ball's rhythm, the arena becomes a hypnotic loop of sweeps, bounces and pink bursts. Try to pop ten targets without losing a life, then see how long a single rally can stretch. It is a perfect quick-break game that works just as well with a mouse, a thumb or the keyboard.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>How do I move the paddle?</h3><p>Drag your finger or move your mouse around the centre of the ring — the orange arc follows the direction of the pointer. The arrow keys nudge it in small angular steps.</p></div><div class="faq-item"><h3>What happens if the ball touches the centre?</h3><p>You lose one of your three lives. The dark pink core in the middle is the hazard, not a target.</p></div><div class="faq-item"><h3>What are the pink circles with stars?</h3><p>Targets worth twenty points each. When the ball touches one it pops and another target immediately appears somewhere else on the ring.</p></div><div class="faq-item"><h3>Does the ball speed up over time?</h3><p>Its speed is clamped between a calm minimum and a brisk maximum, so rally length depends on your paddle positioning rather than endless acceleration.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Ring Paddle is an original NeonByte Arcade game. The polar-coordinate paddle mechanics, ring collisions, target spawning, particle effects and pointer angle controls were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are used, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Ball &amp; Brick games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Paddle Pulse Ball &amp; Brick Bricks A neon paddle duel versus the CPU — first to seven points wins the match. Easy to learn">
+  <a class="nb-tile-link" href="/game/paddle-pulse/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Paddle Pulse</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Brick Buster Ball &amp; Brick Bricks Clear five rows of neon bricks with a bouncing ball and keep all three lives. Easy to learn">
+  <a class="nb-tile-link" href="/game/brick-buster/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Brick Buster</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Power Bricks Ball &amp; Brick Bricks A neon brick breaker with collectible power-ups: smash every brick, catch the falling W and M capsules and clear wave after wave. Easy to learn">
+  <a class="nb-tile-link" href="/game/power-bricks/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/power-bricks.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Power Bricks</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Pinball Pop Ball &amp; Brick Bricks A one-screen neon pinball machine: flip the left and right flippers, bounce the ball around three glowing bumpers and chase a bumper score. Easy to learn">
+  <a class="nb-tile-link" href="/game/pinball-pop/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/pinball-pop.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Pinball Pop</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Ring Paddle", "description": "Play Ring Paddle free: keep the ball bouncing around a glowing ring by sliding a curved paddle with your finger or mouse, popping pink targets.", "url": "https://online-mini-games.github.io/game/ring-paddle/", "image": "https://online-mini-games.github.io/img/covers/ring-paddle.webp", "genre": "Ball & Brick", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I move the paddle?", "acceptedAnswer": {"@type": "Answer", "text": "Drag your finger or move your mouse around the centre of the ring — the orange arc follows the direction of the pointer. The arrow keys nudge it in small angular steps."}}, {"@type": "Question", "name": "What happens if the ball touches the centre?", "acceptedAnswer": {"@type": "Answer", "text": "You lose one of your three lives. The dark pink core in the middle is the hazard, not a target."}}, {"@type": "Question", "name": "What are the pink circles with stars?", "acceptedAnswer": {"@type": "Answer", "text": "Targets worth twenty points each. When the ball touches one it pops and another target immediately appears somewhere else on the ring."}}, {"@type": "Question", "name": "Does the ball speed up over time?", "acceptedAnswer": {"@type": "Answer", "text": "Its speed is clamped between a calm minimum and a brisk maximum, so rally length depends on your paddle positioning rather than endless acceleration."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ball & Brick", "item": "https://online-mini-games.github.io/category/ball-and-brick/"}, {"@type": "ListItem", "position": 3, "name": "Ring Paddle", "item": "https://online-mini-games.github.io/game/ring-paddle/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

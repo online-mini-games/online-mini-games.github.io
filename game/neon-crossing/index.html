@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Crossing — Free Highway Hop Game | NeonByte Arcade</title>
+<meta name="description" content="Play Neon Crossing free: hop lane by lane across a seven-lane neon highway of speeding cars. Swipe or use arrow keys to reach the green kerb.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/neon-crossing/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Neon Crossing — Free Highway Hop Game | NeonByte Arcade">
+<meta property="og:description" content="Play Neon Crossing free: hop lane by lane across a seven-lane neon highway of speeding cars. Swipe or use arrow keys to reach the green kerb.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/neon-crossing/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/neon-crossing.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/classic-arcade/">Classic Arcade</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Neon Crossing</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Classic Arcade · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Neon Crossing</h1>
+  <p class="nb-cabhead-lede">A Frogger-style neon highway crossing: time your hops between seven lanes of speeding cars and reach the flag-topped kerb.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Neon Crossing" data-nb-slug="neon-crossing">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/neon-crossing/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/neon-crossing/index.html" title="Play Neon Crossing online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Neon Crossing?</h2>
+<p>Neon Crossing is a twitchy, brightly coloured highway-crossing game in the classic lane-hopping tradition. A little green frog-like character starts on the pavement at the bottom of a seven-lane neon road and needs to reach the flag-topped green kerb at the top. Between those two safe strips, traffic streams in both directions: pink sports cars, orange trucks, yellow hatchbacks, cyan racers, purple vans, green buses and fast pink bikes all moving at different speeds across a dark indigo roadway.</p>
+<p>Every lane is only one tile tall, so the whole game is about timing short hops between moving gaps. Vehicles wrap around the edges of the road, which means the traffic never thins out. Each crossing you complete adds a hundred points and makes the whole highway a little faster. Three lives give you room to learn the rhythm of the seven lanes, and the neon colour coding lets you read the speed of each lane almost instantly once you have played a couple of rounds.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Use the arrow keys or W A S D to hop one tile at a time, or swipe in any direction on a touch screen. You can hop forward, backward and sideways within the eleven-tile-wide road. Every hop lands immediately, so there is no momentum to fight; the challenge is purely reading when the gap in the next lane is big enough to slip through. Reaching the top kerb triggers the next round, resets you to the bottom pavement and speeds the traffic up slightly.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Arrow keys or W A S D</td><td>Hop one tile up, down, left or right</td></tr><tr><td>Swipe on the canvas</td><td>Hop one tile in the swipe direction on touch screens</td></tr><tr><td>Pause button</td><td>Freeze the highway and resume at will</td></tr><tr><td>Restart button</td><td>Reset lives, round and score</td></tr></tbody>
+</table>
+<p>Being clipped by a vehicle costs one of your three lives and returns you to the start, with a brief blinking grace period that protects you while you hop off the first lane. When all lives are gone, the game shows your final score and round. Your best crossing score is kept locally, and the Pause button freezes every vehicle mid-road whenever you need a second to plan.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Read one lane at a time.</strong> Don't try to plan the whole crossing at once. Move into a gap in the lane in front, pause in the dash line between lanes if needed, and study the next lane before hopping again.</li>
+<li><strong>Watch for fast lanes.</strong> The cyan and pink bike lanes move noticeably faster than the green bus lane. Cross those quickly and use the slower lanes as places to wait.</li>
+<li><strong>Use the safe strip at the start.</strong> The bottom pavement is completely safe. Think about the first two lanes while standing there rather than rushing straight into traffic.</li>
+<li><strong>Move sideways if stuck.</strong> If both lanes ahead are blocked, hop left or right along the current lane to find a fresh gap. Staying put is rarely the best option.</li>
+<li><strong>Look at vehicle width.</strong> Trucks and buses occupy two tiles, so their safe gaps close far faster than they appear. Give yourself extra room when stepping into a slow lane with long vehicles.</li>
+<li><strong>Respect the speed-up.</strong> Each new round is eight percent faster, and after several crossings the difference is real. Be a little more patient before hopping into fast lanes.</li>
+</ul>
+<p>With three lives and seven lanes, Neon Crossing is forgiving enough for a first try but remains tense at higher rounds. Aim to cross three times without losing a life, then push your luck further. The brightly coloured vehicles and dark neon road make a great quick-break challenge, and the instant restart means there is never any waiting around after a mishap.</p>
+<p>Remember that the first lane is the busiest, so step back onto the pavement whenever the traffic is too dense to read. A patient crossing is always worth more than a rushed one, and the speed-up between rounds is modest enough that careful play outlasts reckless play.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>How many lanes do I have to cross?</h3><p>Seven traffic lanes sit between the start pavement at the bottom and the green kerb at the top, and each lane has its own speed, direction and vehicles.</p></div><div class="faq-item"><h3>How many lives do I get?</h3><p>Three lives. Being hit by a vehicle costs one life and returns you to the start with a short flashing grace period.</p></div><div class="faq-item"><h3>Does the traffic get faster?</h3><p>Yes. Each time you reach the kerb the round counter rises and all vehicles move eight percent faster, up to a cap of double speed.</p></div><div class="faq-item"><h3>How is the score calculated?</h3><p>Each successful crossing is worth a hundred points, and your best score is saved in the browser between visits.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Neon Crossing is an original NeonByte Arcade game. The seven-lane traffic simulation, wrap-around cars, swipe and keyboard controls, life system and neon highway artwork were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are included, and the game is published under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Classic Arcade games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Cube Leap Classic Arcade Classic A hardcore single-screen platformer: hop a tiny cyan cube between sharp platforms, dodge spikes, grab gems and reach the portal. Medium">
+  <a class="nb-tile-link" href="/game/cube-leap-dash/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/cube-leap-dash.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Cube Leap</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Neon Snake Classic Arcade Classic Grow a glowing snake, eat the pink food and never bite your own tail. Easy to learn">
+  <a class="nb-tile-link" href="/game/neon-snake/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Neon Snake</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Sky Dodger Classic Arcade Classic Thread a tiny ship through falling magenta debris as the speed keeps climbing. Easy to learn">
+  <a class="nb-tile-link" href="/game/sky-dodger/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/sky-dodger.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Sky Dodger</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Flap Glide Classic Arcade Classic Tap to flap a small bird through glowing gaps between scrolling neon pipes. Medium">
+  <a class="nb-tile-link" href="/game/flap-glide/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/flap-glide.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Flap Glide</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Crossing", "description": "Play Neon Crossing free: hop lane by lane across a seven-lane neon highway of speeding cars. Swipe or use arrow keys to reach the green kerb.", "url": "https://online-mini-games.github.io/game/neon-crossing/", "image": "https://online-mini-games.github.io/img/covers/neon-crossing.webp", "genre": "Classic Arcade", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many lanes do I have to cross?", "acceptedAnswer": {"@type": "Answer", "text": "Seven traffic lanes sit between the start pavement at the bottom and the green kerb at the top, and each lane has its own speed, direction and vehicles."}}, {"@type": "Question", "name": "How many lives do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Three lives. Being hit by a vehicle costs one life and returns you to the start with a short flashing grace period."}}, {"@type": "Question", "name": "Does the traffic get faster?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each time you reach the kerb the round counter rises and all vehicles move eight percent faster, up to a cap of double speed."}}, {"@type": "Question", "name": "How is the score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each successful crossing is worth a hundred points, and your best score is saved in the browser between visits."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Classic Arcade", "item": "https://online-mini-games.github.io/category/classic-arcade/"}, {"@type": "ListItem", "position": 3, "name": "Neon Crossing", "item": "https://online-mini-games.github.io/game/neon-crossing/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

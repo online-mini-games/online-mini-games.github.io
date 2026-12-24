@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Brick Storm — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(170deg,#0F172A 0%,#312E81 55%,#701A75 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Brick Storm game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Brick Storm</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Brick Storm</h1>
+    <p>An upside-down brick breaker: the neon wall keeps descending while you bounce a ball up from your paddle to smash it before it reaches the red line.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_brick-storm_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var PADY=364, DANGER=330, ROWS=4, COLS=8, BW=68, BH=20, GAP=6, OX=15;
+var COLORS=['#FF3D9A','#FB923C','#FDE047','#4ADE80','#25F4E4','#A855F7'];
+var pad={x:270,w:100,h:13}, ball, bricks=[], lives=3, level=1, score=0, fallSpeed=5, running=false, last=0, over=false, launched=false, keys={l:false,r:false}, parts=[], TITLE, BLURB;
+function buildWall(){
+  bricks=[];
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    bricks.push({x:OX+c*(BW+GAP), y:44+r*(BH+GAP), w:BW, h:BH, alive:true, color:COLORS[(r+level-1)%COLORS.length]});
+  }
+  fallSpeed = 5 + level*1.8;
+}
+function resetBall(){
+  ball={x:pad.x+pad.w/2, y:PADY-8, vx:0, vy:0, r:7, stuck:true, trail:[]};
+  launched=false;
+}
+function resetRun(){
+  lives=3; level=1; score=0; over=false; setScore(0); pad.x=270; pad.w=100; parts=[];
+  buildWall(); resetBall();
+}
+function launch(){
+  if(!running || paused || over) return;
+  if(ball.stuck){ ball.stuck=false; ball.vx=(Math.random()<.5?-1:1)*170; ball.vy=-330; launched=true; }
+}
+function update(dt){
+  var mv=(keys.r?1:0)-(keys.l?1:0);
+  if(mv!==0) pad.x=Math.max(0, Math.min(W-pad.w, pad.x+mv*480*dt));
+  // bricks descend
+  for(var i=0;i<bricks.length;i++){
+    var br=bricks[i]; if(!br.alive) continue;
+    br.y += fallSpeed*dt;
+    if(br.y+br.h >= DANGER){ stormHit(); return; }
+  }
+  // ball
+  var b=ball;
+  if(b.stuck){ b.x=pad.x+pad.w/2; b.y=PADY-8; }
+  else {
+    b.trail.push({x:b.x,y:b.y}); if(b.trail.length>8) b.trail.shift();
+    for(var step=0;step<2;step++){
+      var sdt=dt/2;
+      b.x+=b.vx*sdt; b.y+=b.vy*sdt;
+      if(b.x<b.r){ b.x=b.r; b.vx=Math.abs(b.vx); }
+      if(b.x>W-b.r){ b.x=W-b.r; b.vx=-Math.abs(b.vx); }
+      if(b.y<b.r+28){ b.y=b.r+28; b.vy=Math.abs(b.vy); }
+      if(b.vy>0 && b.y+b.r>=PADY && b.y+b.r<=PADY+16 && b.x>=pad.x-b.r && b.x<=pad.x+pad.w+b.r){
+        var rel=Math.max(-1,Math.min(1,(b.x-(pad.x+pad.w/2))/(pad.w/2)));
+        var ang=rel*1.0;
+        var sp=Math.max(310, Math.min(470, Math.hypot(b.vx,b.vy)*1.012));
+        b.vx=Math.sin(ang)*sp; b.vy=-Math.cos(ang)*sp; b.y=PADY-b.r-0.5;
+      }
+      for(var k=0;k<bricks.length;k++){
+        var bk=bricks[k]; if(!bk.alive) continue;
+        if(b.x+b.r>bk.x && b.x-b.r<bk.x+bk.w && b.y+b.r>bk.y && b.y-b.r<bk.y+bk.h){
+          bk.alive=false; score+=10; setScore(score);
+          var ox=Math.min(b.x+b.r-bk.x, bk.x+bk.w-(b.x-b.r));
+          var oy=Math.min(b.y+b.r-bk.y, bk.y+bk.h-(b.y-b.r));
+          if(ox<oy) b.vx=-b.vx; else b.vy=-b.vy;
+          for(var q=0;q<6;q++) parts.push({x:b.x,y:b.y,vx:(Math.random()-0.5)*220,vy:(Math.random()-0.5)*220,life:0.35,c:bk.color});
+          break;
+        }
+      }
+    }
+    if(b.y-b.r>H+20){
+      lives--;
+      if(lives<=0){ die(); return; }
+      resetBall();
+    }
+  }
+  // clear wave
+  var aliveN=0; for(var z=0;z<bricks.length;z++) if(bricks[z].alive) aliveN++;
+  if(aliveN===0){ level++; score+=100; setScore(score); buildWall(); }
+  for(var p=parts.length-1;p>=0;p--){ var pt=parts[p]; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vy+=300*dt; pt.life-=dt; if(pt.life<=0) parts.splice(p,1); }
+}
+function stormHit(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='The wall got through!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+' · Level '+level+'. Smash the bricks before they cross the red line.';
+  $('startBtn').textContent='Play again';
+  overlayEl.classList.remove('hide');
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Out of balls!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+' · Level '+level+'.';
+  $('startBtn').textContent='Play again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0F172A'); g.addColorStop(.55,'#312E81'); g.addColorStop(1,'#701A75');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // danger line
+  ctx.save(); ctx.shadowColor='#EF4444'; ctx.shadowBlur=12; ctx.strokeStyle='#EF4444'; ctx.lineWidth=2; ctx.setLineDash([10,8]);
+  ctx.beginPath(); ctx.moveTo(0,DANGER); ctx.lineTo(W,DANGER); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  // bricks
+  for(var i=0;i<bricks.length;i++){
+    var br=bricks[i]; if(!br.alive) continue;
+    ctx.save(); ctx.shadowColor=br.color; ctx.shadowBlur=8;
+    ctx.fillStyle=br.color; roundR12(br.x, br.y, br.w, br.h, 5); ctx.fill(); ctx.restore();
+    ctx.fillStyle='rgba(255,255,255,.38)'; roundR12(br.x+5, br.y+3, br.w-10, 3, 2); ctx.fill();
+  }
+  // particles
+  for(var q=0;q<parts.length;q++){ var pt=parts[q]; ctx.globalAlpha=Math.max(0,pt.life*2.4); ctx.fillStyle=pt.c; ctx.fillRect(pt.x,pt.y,4,4); }
+  ctx.globalAlpha=1;
+  // paddle
+  ctx.save(); ctx.shadowColor='#25F4E4'; ctx.shadowBlur=16; ctx.fillStyle='#25F4E4'; roundR12(pad.x, PADY, pad.w, pad.h, 6); ctx.fill(); ctx.restore();
+  // ball
+  for(var t=0;t<ball.trail.length;t++){ ctx.globalAlpha=0.06+t*0.05; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(ball.trail[t].x, ball.trail[t].y, ball.r, 0, Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha=1;
+  ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=14; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  // status
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Level '+level+' · Lives '+lives+' · Fall '+fallSpeed.toFixed(1)+' px/s', 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.7)';
+  ctx.fillText(launched?'':'Tap / Space to launch', W-12, 18);
+}
+function roundR12(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(!running || paused) return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a'){ e.preventDefault(); keys.l=true; }
+  else if(k==='arrowright'||k==='d'){ e.preventDefault(); keys.r=true; }
+  else if(k===' '||k==='arrowup'||k==='w'){ e.preventDefault(); launch(); }
+});
+document.addEventListener('keyup', function(e){
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a') keys.l=false;
+  if(k==='arrowright'||k==='d') keys.r=false;
+});
+cv.addEventListener('pointermove', function(e){ if(!running||paused) return; var q=ptr(e); pad.x=Math.max(0, Math.min(W-pad.w, q.x-pad.w/2)); });
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); if(!running||paused) return; var q=ptr(e); pad.x=Math.max(0, Math.min(W-pad.w, q.x-pad.w/2)); launch(); });
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Brick Storm'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

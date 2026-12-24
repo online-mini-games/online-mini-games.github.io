@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Twin Lane — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(135deg,#0B1F5C 0%,#3B0A6B 55%,#831843 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Twin Lane game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Twin Lane</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Twin Lane</h1>
+    <p>Ride a glowing comet down a two-lane hyperway. Tap, click or press Space to hop between lanes and dodge the barriers ahead.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_twin-lane_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var L1=150, L2=262, PY=30, SLOT={1:{a:118,b:262,w:26,h:58}};
+var lane=0, obstacles=[], gems=[], dist=0, elapsed=0, spawnT=0, gemT=1.2, running=false, last=0, over=false, score=0, flash=0, TITLE, BLURB;
+function reset(){
+  lane=0; obstacles=[]; gems=[]; dist=0; elapsed=0; spawnT=1.1; gemT=1.4; score=0; over=false; flash=0; setScore(0);
+}
+function laneY(i){ return i===0?L1:L2; }
+function toggle(){
+  if(!running || over) return;
+  lane=1-lane; flash=0.18;
+  for(var i=0;i<8;i++) parts.push({x:110, y:laneY(lane), vx:-80-Math.random()*80, vy:(Math.random()-0.5)*160, life:0.4, c:'#FFE14A'});
+}
+var parts=[];
+function update(dt){
+  elapsed+=dt; var speed=Math.min(500, 250+elapsed*9);
+  dist+=speed*dt; flash=Math.max(0,flash-dt);
+  var sc=Math.floor(dist/12); if(sc!==score){ score=sc; setScore(score); }
+  spawnT-=dt;
+  if(spawnT<=0){
+    obstacles.push({x:660, lane:Math.floor(Math.random()*2), w:26, h:58});
+    spawnT=Math.max(0.55, 1.15-elapsed*0.014)*(0.85+Math.random()*0.4);
+  }
+  gemT-=dt;
+  if(gemT<=0){ gems.push({x:670, lane:Math.floor(Math.random()*2), w:22}); gemT=1.5+Math.random()*1.8; }
+  for(var i=obstacles.length-1;i>=0;i--){ obstacles[i].x-=speed*dt; if(obstacles[i].x<-50) obstacles.splice(i,1); }
+  for(var j=gems.length-1;j>=0;j--){
+    var g=gems[j]; g.x-=speed*dt;
+    if(g.x<-30){ gems.splice(j,1); continue; }
+    if(g.lane===lane && g.x < 112+16 && g.x+22 > 112-16){ gems.splice(j,1); score+=15; setScore(score); for(var k=0;k<10;k++) parts.push({x:g.x+11,y:laneY(g.lane),vx:-80-Math.random()*120,vy:(Math.random()-0.5)*220,life:0.5,c:'#FDE047'}); }
+  }
+  for(var m=0;m<obstacles.length;m++){
+    var o=obstacles[m];
+    if(o.lane===lane && o.x < 112+17 && o.x+o.w > 112-17) die();
+  }
+  for(var p=parts.length-1;p>=0;p--){ var q=parts[p]; q.x+=q.vx*dt; q.y+=q.vy*dt; q.life-=dt; if(q.life<=0) parts.splice(p,1); }
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Crashed!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+'. Tap or press Space to hop lanes and dodge.';
+  $('startBtn').textContent='Try again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#0B1F5C'); g.addColorStop(.55,'#3B0A6B'); g.addColorStop(1,'#831843');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // speed lines
+  var off=(-dist*1.2)%140;
+  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=2;
+  for(var s=off;s<W;s+=140){ ctx.beginPath(); ctx.moveTo(s,0); ctx.lineTo(s-60,H); ctx.stroke(); }
+  // lanes
+  var lanes=[L1,L2];
+  for(var i=0;i<2;i++){
+    var y=lanes[i], grad=ctx.createLinearGradient(0,y-62,0,y+62);
+    grad.addColorStop(0,'rgba(37,244,228,.06)'); grad.addColorStop(.5, i===0?'rgba(37,244,228,.2)':'rgba(255,61,154,.2)'); grad.addColorStop(1,'rgba(37,244,228,.06)');
+    ctx.fillStyle=grad; ctx.fillRect(0,y-62,W,124);
+    ctx.strokeStyle=i===0?'#25F4E4':'#FF3D9A'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(0,y-62); ctx.lineTo(W,y-62); ctx.moveTo(0,y+62); ctx.lineTo(W,y+62); ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=2; ctx.setLineDash([18,16]);
+  ctx.beginPath(); ctx.moveTo(0,(L1+L2)/2); ctx.lineTo(W,(L1+L2)/2); ctx.stroke(); ctx.setLineDash([]);
+  // obstacles
+  for(var o=0;o<obstacles.length;o++){
+    var ob=obstacles[o], oy=laneY(ob.lane);
+    ctx.save(); ctx.shadowColor='#FB923C'; ctx.shadowBlur=14;
+    ctx.fillStyle='#FB923C'; roundR4(ob.x, oy-ob.h/2, ob.w, ob.h, 6); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#7C2D12';
+    for(var st=0;st<4;st++){ ctx.save(); ctx.translate(ob.x+ob.w/2, oy-ob.h/2+8+st*14); ctx.rotate(-0.5); ctx.fillRect(-12,0,24,5); ctx.restore(); }
+  }
+  // gems
+  for(var gm=0;gm<gems.length;gm++){
+    var g2=gems[gm], gy=laneY(g2.lane);
+    var t=performance.now()/200;
+    ctx.save(); ctx.translate(g2.x+11, gy); ctx.rotate(t); ctx.shadowColor='#FDE047'; ctx.shadowBlur=16;
+    ctx.fillStyle='#FDE047'; diamond(0,0,11,11); ctx.fill(); ctx.restore();
+  }
+  // particles
+  for(var p=0;p<parts.length;p++){ var q=parts[p]; ctx.globalAlpha=Math.max(0,q.life*2.2); ctx.fillStyle=q.c; ctx.fillRect(q.x,q.y,4,4); }
+  ctx.globalAlpha=1;
+  // player comet
+  var py=laneY(lane);
+  ctx.save(); ctx.shadowColor='#25F4E4'; ctx.shadowBlur=22;
+  ctx.fillStyle='#25F4E4';
+  ctx.beginPath(); ctx.ellipse(110, py, 20, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(116, py, 6, 0, Math.PI*2); ctx.fill();
+  // tail
+  var tg=ctx.createLinearGradient(50,0,100,0); tg.addColorStop(0,'rgba(37,244,228,0)'); tg.addColorStop(1,'rgba(37,244,228,.6)');
+  ctx.fillStyle=tg; ctx.beginPath(); ctx.moveTo(50,py); ctx.lineTo(100,py-8); ctx.lineTo(100,py+8); ctx.closePath(); ctx.fill();
+  if(flash>0){ ctx.fillStyle='rgba(255,225,74,'+(flash*2)+')'; ctx.fillRect(0,py-62,W,124); }
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Tap / Space = switch lane', 12, 24);
+}
+function diamond(x,y,w,h){ ctx.beginPath(); ctx.moveTo(x,y-h); ctx.lineTo(x+w,y); ctx.lineTo(x,y+h); ctx.lineTo(x-w,y); ctx.closePath(); }
+function roundR4(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='w'||e.key==='s'){ e.preventDefault(); toggle(); }
+});
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); toggle(); });
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  reset(); overlayEl.querySelector('h1').textContent='Twin Lane'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+reset();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

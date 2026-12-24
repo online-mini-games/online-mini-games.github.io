@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Meteor Slicer — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:radial-gradient(circle at 50% 15%,#3B0A6B 0%,#0F172A 70%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Meteor Slicer game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Meteor Slicer</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Meteor Slicer</h1>
+    <p>Swipe or drag across falling meteors to slice them open and score. Avoid the bombs and never let a space rock slip past the bottom.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_meteor-slicer_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var things=[], halves=[], parts=[], trail=[], lives=3, score=0, spawnT=0.8, elapsed=0, combo=0, comboT=0, running=false, last=0, over=false, TITLE, BLURB;
+function resetRun(){
+  things=[]; halves=[]; parts=[]; trail=[]; lives=3; score=0; spawnT=0.8; elapsed=0; combo=0; comboT=0; over=false; setScore(0);
+}
+function spawnThing(){
+  var bomb=Math.random()<0.2 && elapsed>4;
+  var r=bomb?22:(22+Math.random()*10);
+  things.push({bomb:bomb, x:70+Math.random()*500, y:-40, vx:(Math.random()-0.5)*90, vy:(bomb?110:90)+Math.random()*70+elapsed*2.2, r:r, rot:Math.random()*6, vr:(Math.random()-0.5)*2, color: bomb?'#334155':['#FB923C','#F97316','#EF4444','#A855F7'][Math.floor(Math.random()*4)]});
+}
+function segDist(px,py,ax,ay,bx,by){
+  var dx=bx-ax, dy=by-ay, l2=dx*dx+dy*dy;
+  var t=l2? ((px-ax)*dx+(py-ay)*dy)/l2 : 0; t=Math.max(0,Math.min(1,t));
+  var cx=ax+dx*t, cy=ay+dy*t;
+  return Math.hypot(px-cx, py-cy);
+}
+function slice(thing){
+  var now=performance.now();
+  if(thing.bomb){
+    lives--;
+    for(var i=0;i<26;i++) parts.push({x:thing.x,y:thing.y,vx:(Math.random()-0.5)*420,vy:(Math.random()-0.5)*420,life:0.55,c:i%2?'#FF3D9A':'#FDE047'});
+    if(lives<=0){ die(); return; }
+    return;
+  }
+  combo = comboT>0 ? combo+1 : 1; comboT=0.55;
+  var pts=10 + (combo-1)*5;
+  score+=pts; setScore(score);
+  for(var h=0;h<2;h++){
+    var dir=h===0?1:-1;
+    halves.push({x:thing.x, y:thing.y, vx:thing.vx+dir*(70+Math.random()*50), vy:thing.vy-30-Math.random()*40, r:thing.r, side:dir, rot:thing.rot, vr:dir*(2+Math.random()*2), color:thing.color, life:0.85});
+  }
+  for(var p=0;p<14;p++) parts.push({x:thing.x,y:thing.y,vx:(Math.random()-0.5)*320,vy:(Math.random()-0.5)*320,life:0.4,c:thing.color});
+}
+function update(dt){
+  elapsed+=dt; comboT=Math.max(0,comboT-dt);
+  spawnT-=dt;
+  if(spawnT<=0){ spawnThing(); spawnT=Math.max(0.45, 1.05-elapsed*0.012)*(0.75+Math.random()*0.5); }
+  // trail fade
+  var now=performance.now();
+  while(trail.length && now-trail[0].t>220) trail.shift();
+  // things
+  for(var i=things.length-1;i>=0;i--){
+    var th=things[i];
+    th.x+=th.vx*dt; th.y+=th.vy*dt; th.rot+=th.vr*dt;
+    if(th.x<th.r){ th.x=th.r; th.vx=Math.abs(th.vx); }
+    if(th.x>W-th.r){ th.x=W-th.r; th.vx=-Math.abs(th.vx); }
+    // slice test against fresh trail segments
+    var sliced=false;
+    if(trail.length>=2){
+      for(var t=Math.max(0, trail.length-2); t<trail.length-1; t++){
+        var a=trail[t], b=trail[t+1];
+        if(now-b.t>120) continue;
+        if(segDist(th.x,th.y,a.x,a.y,b.x,b.y) < th.r+4){ sliced=true; break; }
+      }
+    }
+    if(sliced){ things.splice(i,1); slice(th); if(over) return; continue; }
+    if(th.y-th.r>H+20){
+      things.splice(i,1);
+      if(!th.bomb){
+        lives--;
+        if(lives<=0){ die(); return; }
+        for(var l=0;l<8;l++) parts.push({x:th.x,y:H-10,vx:(Math.random()-0.5)*160,vy:-Math.random()*160,life:0.4,c:'#FF3D9A'});
+      }
+    }
+  }
+  // halves
+  for(var h=halves.length-1;h>=0;h--){
+    var hf=halves[h];
+    hf.x+=hf.vx*dt; hf.y+=hf.vy*dt; hf.vy+=140*dt; hf.rot+=hf.vr*dt; hf.life-=dt;
+    if(hf.life<=0) halves.splice(h,1);
+  }
+  for(var p=parts.length-1;p>=0;p--){ var pt=parts[p]; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vy+=160*dt; pt.life-=dt; if(pt.life<=0) parts.splice(p,1); }
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Cosmic crash!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+'. Slice the meteors, skip the bombs.';
+  $('startBtn').textContent='Play again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createRadialGradient(320,100,30,320,220,450);
+  g.addColorStop(0,'#3B0A6B'); g.addColorStop(.6,'#14103A'); g.addColorStop(1,'#0F172A');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // backdrop stars + planet
+  for(var s=0;s<40;s++){ ctx.fillStyle='rgba(255,255,255,'+(0.2+0.4*Math.abs(Math.sin(s)))+')'; ctx.fillRect((s*97+13)%640, (s*53+29)%400, 2, 2); }
+  ctx.fillStyle='rgba(37,244,228,.12)'; ctx.beginPath(); ctx.arc(560,330,70,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(37,244,228,.25)'; ctx.beginPath(); ctx.arc(560,330,52,0,Math.PI*2); ctx.fill();
+  // halves
+  for(var h=0;h<halves.length;h++){
+    var hf=halves[h];
+    ctx.save(); ctx.globalAlpha=Math.min(1, hf.life*1.6); ctx.translate(hf.x, hf.y); ctx.rotate(hf.rot);
+    ctx.beginPath();
+    if(hf.side>0) ctx.arc(0,0,hf.r, -Math.PI/2, Math.PI/2); else ctx.arc(0,0,hf.r, Math.PI/2, Math.PI*1.5);
+    ctx.closePath(); ctx.fillStyle=hf.color; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.restore();
+  }
+  // things (meteors & bombs)
+  for(var i=0;i<things.length;i++){
+    var th=things[i];
+    ctx.save(); ctx.translate(th.x, th.y); ctx.rotate(th.rot);
+    ctx.shadowColor=th.bomb?'#EF4444':th.color; ctx.shadowBlur=16;
+    if(th.bomb){
+      ctx.fillStyle='#1E293B'; ctx.beginPath(); ctx.arc(0,0,th.r,0,Math.PI*2); ctx.fill();
+      ctx.shadowBlur=0; ctx.strokeStyle='#EF4444'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,th.r-3,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle='#EF4444'; ctx.font='800 '+Math.round(th.r)+'px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('X', 0, 1); ctx.textBaseline='alphabetic';
+    } else {
+      ctx.fillStyle=th.color; ctx.beginPath(); ctx.arc(0,0,th.r,0,Math.PI*2); ctx.fill();
+      ctx.shadowBlur=0; ctx.fillStyle='rgba(0,0,0,.18)';
+      ctx.beginPath(); ctx.arc(-th.r*0.3, -th.r*0.25, th.r*0.26, 0, Math.PI*2); ctx.arc(th.r*0.25, th.r*0.2, th.r*0.2, 0, Math.PI*2); ctx.arc(th.r*0.05, -th.r*0.5, th.r*0.14, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(-th.r*0.35, -th.r*0.4, th.r*0.18, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // particles
+  for(var q=0;q<parts.length;q++){ var pt=parts[q]; ctx.globalAlpha=Math.max(0,pt.life*2.4); ctx.fillStyle=pt.c; ctx.fillRect(pt.x,pt.y,4,4); }
+  ctx.globalAlpha=1;
+  // blade trail
+  if(trail.length>=2){
+    ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+    for(var t=1;t<trail.length;t++){
+      var a=trail[t-1], b=trail[t];
+      var age=(performance.now()-b.t)/220;
+      ctx.globalAlpha=Math.max(0, 1-age);
+      ctx.strokeStyle='rgba(37,244,228,.35)'; ctx.lineWidth=12; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      ctx.strokeStyle='#E0FFFF'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+    ctx.restore(); ctx.globalAlpha=1;
+  }
+  // status
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Lives '+lives+(combo>1?' · Combo x'+combo:''), 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.65)';
+  ctx.fillText('Swipe across meteors to slice · avoid bombs', W-12, 18);
+}
+function layout(){ draw(); }
+function addTrail(e){
+  if(!running || paused) return;
+  var q=ptr(e), now=performance.now();
+  if(trail.length && Math.hypot(q.x-trail[trail.length-1].x, q.y-trail[trail.length-1].y)<2) return;
+  trail.push({x:q.x, y:q.y, t:now});
+  if(trail.length>26) trail.shift();
+}
+cv.addEventListener('pointermove', addTrail);
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); addTrail(e); });
+cv.addEventListener('touchmove', function(e){ e.preventDefault(); if(e.touches[0]){ var t=e.touches[0]; var b=cv.getBoundingClientRect(); addTrail({clientX:t.clientX, clientY:t.clientY}); } }, {passive:false});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Meteor Slicer'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

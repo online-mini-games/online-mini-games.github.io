@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Neon Crossing — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(180deg,#1E1B4B 0%,#312E81 55%,#581C87 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Neon Crossing game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Neon Crossing</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Neon Crossing</h1>
+    <p>Hop lane by lane across a neon highway without becoming a hood ornament. Swipe or use the arrow keys to reach the far kerb.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_neon-crossing_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var COLS=11, ROWS=9, CELL=40, OX=100, OY=20;
+var lanes, player, lives=3, round=1, score=0, invuln=0, running=false, last=0, over=false, speedMul=1, hop=0, TITLE, BLURB;
+var LANE_CFG=[
+  {row:1, dir:-1, speed:1.5, cars:[{x:2,w:1.4},{x:6,w:1.4},{x:10,w:1.4}], color:'#FF3D9A'},
+  {row:2, dir:1, speed:2.1, cars:[{x:0,w:2.0},{x:6.5,w:2.0}], color:'#FB923C'},
+  {row:3, dir:-1, speed:1.1, cars:[{x:1,w:1.3},{x:5.5,w:1.3},{x:9.5,w:1.3}], color:'#FDE047'},
+  {row:4, dir:1, speed:2.9, cars:[{x:1,w:1.3},{x:7,w:1.3}], color:'#25F4E4'},
+  {row:5, dir:-1, speed:1.8, cars:[{x:0.5,w:1.6},{x:5,w:1.6},{x:10,w:1.6}], color:'#A855F7'},
+  {row:6, dir:1, speed:1.35, cars:[{x:2,w:2.0},{x:8,w:2.0}], color:'#4ADE80'},
+  {row:7, dir:-1, speed:3.2, cars:[{x:1,w:1.3},{x:7,w:1.3}], color:'#F472B6'}
+];
+function resetRun(){
+  lives=3; round=1; score=0; speedMul=1; over=false; setScore(0);
+  buildLanes(); resetPlayer(); invuln=1;
+}
+function buildLanes(){
+  lanes=LANE_CFG.map(function(c){ return {row:c.row, dir:c.dir, speed:c.speed, color:c.color, cars:c.cars.map(function(k){ return {x:k.x, w:k.w}; })}; });
+}
+function resetPlayer(){ player={r:8, c:5}; hop=0.2; }
+function movePlayer(dr,dc){
+  if(!running || paused || over) return;
+  var nr=player.r+dr, nc=player.c+dc;
+  if(nr<0||nr>=ROWS||nc<0||nc>=COLS) return;
+  player.r=nr; player.c=nc; hop=0.15;
+  if(nr===0){
+    round++; score+=100; setScore(score);
+    speedMul=Math.min(2.0, 1+round*0.08);
+    resetPlayer(); invuln=1.2;
+  }
+}
+function update(dt){
+  hop=Math.max(0,hop-dt); invuln=Math.max(0,invuln-dt);
+  for(var i=0;i<lanes.length;i++){
+    var L=lanes[i];
+    for(var j=0;j<L.cars.length;j++){
+      var c=L.cars[j];
+      c.x += L.dir * L.speed * speedMul * dt;
+      if(L.dir>0 && c.x > COLS+2) c.x -= COLS+4;
+      if(L.dir<0 && c.x < -2) c.x += COLS+4;
+    }
+  }
+  if(invuln>0) return;
+  for(var l=0;l<lanes.length;l++){
+    var ln=lanes[l];
+    if(ln.row!==player.r) continue;
+    for(var k=0;k<ln.cars.length;k++){
+      var car=ln.cars[k];
+      var carL=OX+car.x*CELL, carR=OX+(car.x+car.w)*CELL;
+      var pl=OX+player.c*CELL+8, pr=OX+(player.c+1)*CELL-8;
+      if(pr>carL && pl<carR){ hitCar(); return; }
+    }
+  }
+}
+function hitCar(){
+  lives--;
+  if(lives<=0){ die(); return; }
+  resetPlayer(); invuln=1.6;
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Flat as a pixel!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+' · Reached round '+round+'.';
+  $('startBtn').textContent='Cross again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1E1B4B'); g.addColorStop(.55,'#312E81'); g.addColorStop(1,'#581C87');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // goal rows (top 2 rows: kerb and goal)
+  for(var r=0;r<ROWS;r++){
+    var y=OY+r*CELL;
+    if(r===0){
+      ctx.fillStyle='#14532D'; ctx.fillRect(OX,y,COLS*CELL,CELL);
+      ctx.fillStyle='#22C55E'; ctx.fillRect(OX,y+CELL-4,COLS*CELL,4);
+      for(var f=0;f<COLS;f++){
+        if(f%2===0){ ctx.fillStyle='#4ADE80'; ctx.fillRect(OX+f*CELL+15,y+9,2,22); ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.moveTo(OX+f*CELL+17,y+9); ctx.lineTo(OX+f*CELL+31,y+15); ctx.lineTo(OX+f*CELL+17,y+21); ctx.closePath(); ctx.fill(); }
+      }
+    } else if(r===8){
+      ctx.fillStyle='#1E293B'; ctx.fillRect(OX,y,COLS*CELL,CELL);
+      ctx.fillStyle='#25F4E4'; ctx.fillRect(OX,y,COLS*CELL,3);
+    } else {
+      ctx.fillStyle = r%2===0 ? '#0F172A' : '#111C3A';
+      ctx.fillRect(OX,y,COLS*CELL,CELL);
+      ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=2; ctx.setLineDash([12,10]);
+      ctx.beginPath(); ctx.moveTo(OX,y+CELL/2); ctx.lineTo(OX+COLS*CELL,y+CELL/2); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  // side walls
+  ctx.fillStyle='rgba(255,255,255,.05)'; ctx.fillRect(0,OY,OX,ROWS*CELL); ctx.fillRect(OX+COLS*CELL,OY,W-OX-COLS*CELL,ROWS*CELL);
+  // cars
+  for(var i=0;i<lanes.length;i++){
+    var L=lanes[i];
+    for(var j=0;j<L.cars.length;j++){
+      var c=L.cars[j]; drawCar(OX+c.x*CELL, OY+L.row*CELL, c.w*CELL, CELL, L.color, L.dir);
+    }
+  }
+  // player
+  if(!(invuln>0 && Math.floor(invuln*10)%2===0)){
+    var px=OX+player.c*CELL, py=OY+player.r*CELL+ (hop>0?-3:0);
+    ctx.save(); ctx.shadowColor='#4ADE80'; ctx.shadowBlur=16;
+    ctx.fillStyle='#4ADE80'; roundR6(px+7, py+6, CELL-14, CELL-12, 8); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px+CELL/2-5, py+14, 4, 0, Math.PI*2); ctx.arc(px+CELL/2+5, py+14, 4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0F172A'; ctx.beginPath(); ctx.arc(px+CELL/2-5, py+14, 2, 0, Math.PI*2); ctx.arc(px+CELL/2+5, py+14, 2, 0, Math.PI*2); ctx.fill();
+  }
+  // top status
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Round '+round+' · Reach the green kerb', 12, 14);
+  ctx.textAlign='right';
+  var hearts=''; for(var h=0;h<lives;h++) hearts+='● ';
+  ctx.fillStyle='#FF3D9A'; ctx.fillText(hearts, W-12, 14);
+}
+function drawCar(x,y,w,h,color,dir){
+  ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=12;
+  ctx.fillStyle=color; roundR6(x+3, y+8, w-6, h-16, 7); ctx.fill(); ctx.restore();
+  ctx.fillStyle='rgba(15,23,42,.65)'; roundR6(x+10, y+12, w-20, h-24, 4); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  ctx.beginPath(); ctx.arc(dir>0?x+w-9:x+9, y+13, 2.5, 0, Math.PI*2); ctx.arc(dir>0?x+w-9:x+9, y+h-13, 2.5, 0, Math.PI*2); ctx.fill();
+}
+function roundR6(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(!running || paused) return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowup'||k==='w'){ e.preventDefault(); movePlayer(-1,0); }
+  else if(k==='arrowdown'||k==='s'){ e.preventDefault(); movePlayer(1,0); }
+  else if(k==='arrowleft'||k==='a'){ e.preventDefault(); movePlayer(0,-1); }
+  else if(k==='arrowright'||k==='d'){ e.preventDefault(); movePlayer(0,1); }
+});
+var sw={down:false,x:0,y:0};
+cv.addEventListener('pointerdown', function(e){ var q=ptr(e); sw.down=true; sw.x=q.x; sw.y=q.y; });
+cv.addEventListener('pointerup', function(e){
+  if(!sw.down) return; sw.down=false;
+  var q=ptr(e), dx=q.x-sw.x, dy=q.y-sw.y;
+  if(Math.abs(dx)<16 && Math.abs(dy)<16) return;
+  if(Math.abs(dx)>Math.abs(dy)) movePlayer(0, dx>0?1:-1);
+  else movePlayer(dy>0?1:-1, 0);
+});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Neon Crossing'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

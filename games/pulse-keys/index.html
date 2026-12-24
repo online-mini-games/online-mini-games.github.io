@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Pulse Keys — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:radial-gradient(circle at 50% 30%,#2A1B7A 0%,#0B0A2A 78%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Pulse Keys game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Pulse Keys</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Pulse Keys</h1>
+    <p>A four-lane neon rhythm tapper. Tap the lane or press D F J K (or the arrow keys) as each note crosses the glowing hit line.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_pulse-keys_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var LANES=4, LX=20, LW=150, HITY=332, SPEED=215;
+var LCOL=['#25F4E4','#FF3D9A','#FDE047','#4ADE80'], KEYS=['D','F','J','K'];
+var notes=[], pops=[], laneFlash=[0,0,0,0], beatT=0.6, beatIdx=0, score=0, combo=0, maxCombo=0, hits=0, misses=0, elapsed=0, running=false, last=0, over=false, pulse=0, TITLE, BLURB;
+function resetRun(){
+  notes=[]; pops=[]; laneFlash=[0,0,0,0]; beatT=0.6; beatIdx=0; score=0; combo=0; maxCombo=0; hits=0; misses=0; elapsed=0; over=false; pulse=0; setScore(0);
+}
+function laneX(i){ return LX+i*LW+LW/2; }
+function spawnNotes(){
+  var count = Math.random()<0.25 ? 2 : 1;
+  var used={};
+  for(var c=0;c<count;c++){
+    var ln=Math.floor(Math.random()*LANES);
+    if(used[ln]) continue; used[ln]=1;
+    notes.push({lane:ln, y:-24, hit:false});
+  }
+}
+function judge(lane){
+  laneFlash[lane]=0.16;
+  var best=null, bestDiff=999;
+  for(var i=0;i<notes.length;i++){
+    var n=notes[i]; if(n.hit || n.lane!==lane) continue;
+    var d=Math.abs(n.y-HITY);
+    if(d<=62 && d<bestDiff){ best=n; bestDiff=d; }
+  }
+  if(!best){ return; }
+  best.hit=true;
+  var txt, col, gain;
+  if(bestDiff<=22){ txt='PERFECT'; col='#FDE047'; gain=30; combo++; pulse=1; }
+  else if(bestDiff<=42){ txt='GREAT'; col='#4ADE80'; gain=20; combo++; pulse=0.7; }
+  else { txt='GOOD'; col='#25F4E4'; gain=10; combo++; }
+  hits++; if(combo>maxCombo) maxCombo=combo;
+  var bonus=Math.min(30, combo*2);
+  score+=gain+bonus; setScore(score);
+  pops.push({text:txt+' +'+(gain+bonus)+(combo>1?'  x'+combo:''), color:col, t:0.55, x:laneX(lane), y:HITY-70});
+}
+function update(dt){
+  elapsed+=dt; pulse=Math.max(0,pulse-dt*2.2);
+  for(var i=0;i<LANES;i++) laneFlash[i]=Math.max(0,laneFlash[i]-dt);
+  beatT-=dt;
+  if(beatT<=0){ spawnNotes(); beatT = Math.max(0.30, 0.44 - elapsed*0.002); beatIdx++; }
+  for(var n=notes.length-1;n>=0;n--){
+    var note=notes[n]; note.y += SPEED*dt;
+    if(!note.hit && note.y>HITY+62){
+      note.hit=true; misses++; combo=0;
+      pops.push({text:'MISS', color:'#F87171', t:0.45, x:laneX(note.lane), y:HITY-70});
+    }
+    if(note.y>H+30) notes.splice(n,1);
+  }
+  for(var p=pops.length-1;p>=0;p--){ var pp=pops[p]; pp.t-=dt; pp.y-=30*dt; if(pp.t<=0) pops.splice(p,1); }
+  var bmp=0.5+0.5*Math.sin(elapsed*6);
+  // background beat pulse uses pulse / bmp
+}
+function draw(){
+  var g=ctx.createRadialGradient(320,180,40,320,200,440);
+  g.addColorStop(0,'#2A1B7A'); g.addColorStop(.72,'#120E3A'); g.addColorStop(1,'#0B0A2A');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // lanes
+  for(var i=0;i<LANES;i++){
+    var x=LX+i*LW;
+    ctx.fillStyle='rgba(255,255,255,.045)'; roundR14(x+4, 26, LW-8, H-36, 14); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.09)'; ctx.fillRect(x+LW-1, 30, 2, H-44);
+    if(laneFlash[i]>0){ ctx.fillStyle='rgba(255,255,255,'+(laneFlash[i]*2.2)+')'; roundR14(x+4, 26, LW-8, H-36, 14); ctx.fill(); }
+    // lane bottom glow
+    ctx.save(); ctx.shadowColor=LCOL[i]; ctx.shadowBlur=14; ctx.fillStyle=LCOL[i];
+    roundR14(x+12, HITY-4, LW-24, 8, 4); ctx.fill(); ctx.restore();
+    // key hint
+    ctx.fillStyle='rgba(255,255,255,.5)'; ctx.font='800 13px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center';
+    ctx.fillText(KEYS[i], laneX(i), H-12);
+  }
+  // center hit ring pulse
+  var ring=0.5+0.5*Math.sin(elapsed*7);
+  ctx.strokeStyle='rgba(255,255,255,'+(0.15+ring*0.15)+')'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(LX, HITY); ctx.lineTo(LX+LANES*LW, HITY); ctx.stroke();
+  // notes
+  for(var n=0;n<notes.length;n++){
+    var nt=notes[n];
+    var nx=laneX(nt.lane), ny=nt.y;
+    if(nt.hit) continue;
+    ctx.save(); ctx.shadowColor=LCOL[nt.lane]; ctx.shadowBlur=16; ctx.fillStyle=LCOL[nt.lane];
+    roundR14(nx-50, ny-13, 100, 26, 13); ctx.fill(); ctx.restore();
+    ctx.fillStyle='rgba(255,255,255,.75)'; roundR14(nx-38, ny-7, 76, 5, 3); ctx.fill();
+  }
+  // hit bursts
+  for(var q=0;q<pops.length;q++){
+    var pp=pops[q];
+    ctx.globalAlpha=Math.min(1, pp.t*2.2);
+    ctx.fillStyle=pp.color; ctx.font='800 15px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center';
+    ctx.fillText(pp.text, pp.x, pp.y);
+  }
+  ctx.globalAlpha=1;
+  // status
+  ctx.fillStyle='rgba(255,255,255,.92)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Combo '+combo+' · Max '+maxCombo+' · Hits '+hits+' · Misses '+misses, 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.65)';
+  ctx.fillText('Tap a lane or press D F J K', W-12, 18);
+}
+function roundR14(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+var keyMap={d:0,f:1,j:2,k:3,arrowleft:0,arrowdown:1,arrowup:2,arrowright:3};
+document.addEventListener('keydown', function(e){
+  if(!running || paused || e.repeat) return;
+  var k=e.key.toLowerCase();
+  if(k in keyMap){ e.preventDefault(); judge(keyMap[k]); }
+});
+cv.addEventListener('pointerdown', function(e){
+  e.preventDefault();
+  if(!running || paused) return;
+  var q=ptr(e);
+  var ln=Math.floor((q.x-LX)/LW);
+  if(ln>=0 && ln<LANES) judge(ln);
+});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Pulse Keys'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

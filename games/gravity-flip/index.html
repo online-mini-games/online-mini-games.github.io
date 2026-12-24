@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Gravity Flip — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(180deg,#1E1B4B 0%,#6D28D9 55%,#F97316 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Gravity Flip game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Gravity Flip</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Gravity Flip</h1>
+    <p>A neon runner that flips between the floor and the ceiling. Tap or press Space to invert gravity and dodge the spikes ahead.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_gravity-flip_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var FLOOR=330, CEIL=70, PH=30;
+var p={x:120,y:FLOOR-PH,vy:0,grav:1}, obs=[], stars=[], parts=[], dist=0, elapsed=0, spawnT=1.0, starT=1.6, speed=270, score=0, starsGot=0, running=false, last=0, over=false, flipAnim=0, TITLE, BLURB;
+function reset(){
+  p={x:120,y:FLOOR-PH,vy:0,grav:1}; obs=[]; stars=[]; parts=[]; dist=0; elapsed=0; spawnT=1.0; starT=1.6; speed=270; score=0; starsGot=0; over=false; flipAnim=0; setScore(0);
+}
+function flip(){
+  if(!running || over) return;
+  p.grav=-p.grav; p.vy=120*p.grav; flipAnim=0.22;
+  for(var i=0;i<6;i++) parts.push({x:p.x+15,y:p.y+15,vx:-60-Math.random()*80,vy:(Math.random()-0.5)*180,life:0.4,c:p.grav>0?'#F97316':'#25F4E4'});
+}
+function update(dt){
+  elapsed+=dt; flipAnim=Math.max(0,flipAnim-dt);
+  speed=Math.min(520, 270+elapsed*8.5); dist+=speed*dt;
+  p.vy += 1750*p.grav*dt; p.y += p.vy*dt;
+  if(p.grav>0 && p.y+PH>=FLOOR){ p.y=FLOOR-PH; p.vy=0; }
+  if(p.grav<0 && p.y<=CEIL){ p.y=CEIL; p.vy=0; }
+  spawnT-=dt;
+  if(spawnT<=0){
+    var side=Math.floor(Math.random()*2);
+    obs.push({x:660, side:side, w:26, h:26});
+    spawnT=Math.max(0.65, 1.25-elapsed*0.018)*(0.8+Math.random()*0.5);
+  }
+  starT-=dt;
+  if(starT<=0){ stars.push({x:670, y:130+Math.random()*170}); starT=1.4+Math.random()*1.6; }
+  for(var i=obs.length-1;i>=0;i--){
+    var o=obs[i]; o.x-=speed*dt;
+    if(o.x<-50){ obs.splice(i,1); continue; }
+    var oy = o.side===0 ? FLOOR-o.h : CEIL;
+    if(p.x < o.x+o.w && p.x+PH > o.x && p.y < oy+o.h && p.y+PH > oy){ die(); return; }
+  }
+  for(var j=stars.length-1;j>=0;j--){
+    var s=stars[j]; s.x-=speed*dt;
+    if(s.x<-30){ stars.splice(j,1); continue; }
+    if(p.x < s.x+12 && p.x+PH > s.x && p.y < s.y+12 && p.y+PH > s.y){
+      stars.splice(j,1); starsGot++; score+=10; setScore(score);
+      for(var k=0;k<8;k++) parts.push({x:s.x+6,y:s.y+6,vx:-60-Math.random()*100,vy:(Math.random()-0.5)*180,life:0.45,c:'#FDE047'});
+    }
+  }
+  var sc=Math.floor(dist/12)+starsGot*10; if(sc!==score){ score=Math.floor(dist/12)+starsGot*10; setScore(score); }
+  else { /* score already includes stars */ }
+  for(var q=parts.length-1;q>=0;q--){ var pt=parts[q]; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.life-=dt; if(pt.life<=0) parts.splice(q,1); }
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Spiked!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+'. Tap or press Space to flip gravity.';
+  $('startBtn').textContent='Flip again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1E1B4B'); g.addColorStop(.5,'#6D28D9'); g.addColorStop(1,'#F97316');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // stars backdrop
+  var off=(dist*0.2)%120;
+  ctx.fillStyle='rgba(255,255,255,.5)';
+  for(var st=0;st<14;st++){ var sx=((st*97)-off*0.4+1200)%700-30, sy=20+((st*53)%120); ctx.globalAlpha=0.35+0.3*Math.sin(st+elapsed*2); ctx.fillRect(sx,sy,2,2); }
+  ctx.globalAlpha=1;
+  // ceiling & floor
+  ctx.fillStyle='#120B3A'; ctx.fillRect(0,0,W,CEIL); ctx.fillRect(0,FLOOR,W,H-FLOOR);
+  ctx.save(); ctx.shadowColor='#25F4E4'; ctx.shadowBlur=14; ctx.fillStyle='#25F4E4'; ctx.fillRect(0,CEIL-3,W,3); ctx.restore();
+  ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=14; ctx.fillStyle='#FF3D9A'; ctx.fillRect(0,FLOOR,W,3); ctx.restore();
+  // speed stripes
+  var stripe=(-dist)%100;
+  for(var x=stripe;x<W;x+=100){ ctx.fillStyle='rgba(255,255,255,.08)'; ctx.fillRect(x,CEIL+22,44,3); ctx.fillRect(x+30,FLOOR-20,44,3); }
+  // spikes
+  for(var i=0;i<obs.length;i++){
+    var o=obs[i], baseY = o.side===0 ? FLOOR : CEIL;
+    ctx.save(); ctx.shadowColor='#FB923C'; ctx.shadowBlur=14; ctx.fillStyle='#FB923C';
+    ctx.beginPath();
+    if(o.side===0){ ctx.moveTo(o.x, baseY); ctx.lineTo(o.x+o.w/2, baseY-o.h); ctx.lineTo(o.x+o.w, baseY); }
+    else { ctx.moveTo(o.x, baseY); ctx.lineTo(o.x+o.w/2, baseY+o.h); ctx.lineTo(o.x+o.w, baseY); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#7C2D12'; ctx.beginPath();
+    if(o.side===0){ ctx.moveTo(o.x+7, baseY-2); ctx.lineTo(o.x+o.w/2, baseY-o.h+7); ctx.lineTo(o.x+o.w-7, baseY-2); }
+    else { ctx.moveTo(o.x+7, baseY+2); ctx.lineTo(o.x+o.w/2, baseY+o.h-7); ctx.lineTo(o.x+o.w-7, baseY+2); }
+    ctx.closePath(); ctx.fill();
+  }
+  // stars
+  for(var s2=0;s2<stars.length;s2++){
+    var s=stars[s2], rot=performance.now()/300;
+    ctx.save(); ctx.translate(s.x+6,s.y+6); ctx.rotate(rot); ctx.shadowColor='#FDE047'; ctx.shadowBlur=14; ctx.fillStyle='#FDE047';
+    diamond2(0,0,9,9); ctx.fill(); ctx.restore();
+  }
+  // particles
+  for(var q=0;q<parts.length;q++){ var pt=parts[q]; ctx.globalAlpha=Math.max(0,pt.life*2.2); ctx.fillStyle=pt.c; ctx.fillRect(pt.x,pt.y,4,4); }
+  ctx.globalAlpha=1;
+  // player cube
+  ctx.save(); ctx.translate(p.x+15, p.y+15); ctx.rotate((p.grav>0?1:-1)*flipAnim*8);
+  ctx.shadowColor='#25F4E4'; ctx.shadowBlur=20; ctx.fillStyle='#25F4E4'; roundR5(-14,-14,28,28,7); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#0F172A'; ctx.beginPath(); ctx.arc(p.x+21,p.y+13,3,0,Math.PI*2); ctx.arc(p.x+9,p.y+13,3,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Tap / Space = flip gravity', 12, CEIL-14);
+}
+function diamond2(x,y,w,h){ ctx.beginPath(); ctx.moveTo(x,y-h); ctx.lineTo(x+w,y); ctx.lineTo(x,y+h); ctx.lineTo(x-w,y); ctx.closePath(); }
+function roundR5(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='w'||e.key==='s'){ e.preventDefault(); flip(); }
+});
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); flip(); });
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  reset(); overlayEl.querySelector('h1').textContent='Gravity Flip'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+reset();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

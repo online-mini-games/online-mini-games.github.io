@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Sky Scroll Shooter — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(180deg,#1E1B4B 0%,#7C3AED 55%,#FB923C 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Sky Scroll Shooter game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Sky Scroll Shooter</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Sky Scroll Shooter</h1>
+    <p>A sunset-sky scrolling shooter: steer your little plane with your finger or the arrow keys while twin cannons fire non-stop at incoming squadrons.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_sky-scroll-shooter_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var plane={x:320,y:345}, pbul=[], ebul=[], enemies=[], parts=[], clouds=[], lives=3, score=0, kills=0, spawnT=0.7, fireT=0.5, elapsed=0, invuln=0, running=false, last=0, over=false, keys={l:false,r:false}, TITLE, BLURB;
+function resetRun(){
+  plane={x:320,y:345}; pbul=[]; ebul=[]; enemies=[]; parts=[]; lives=3; score=0; kills=0; spawnT=0.7; fireT=0.5; elapsed=0; invuln=1; over=false; setScore(0);
+  clouds=[]; for(var i=0;i<7;i++) clouds.push({x:Math.random()*W, y:Math.random()*H, s:0.6+Math.random()*0.9, speed:26+Math.random()*30});
+}
+function spawnEnemy(){
+  var x=60+Math.random()*520;
+  var tough=elapsed>25 && Math.random()<0.25;
+  enemies.push({bx:x, x:x, y:-30, r:18, t:Math.random()*6, hp:tough?2:1, shootT:1+Math.random()*1.5, color:tough?'#FDE047':(Math.random()<.5?'#FF3D9A':'#4ADE80'), v:80+Math.random()*40});
+}
+function update(dt){
+  elapsed+=dt; invuln=Math.max(0,invuln-dt);
+  for(var c=0;c<clouds.length;c++){ var cl=clouds[c]; cl.y+=cl.speed*dt; if(cl.y>H+40){ cl.y=-40; cl.x=Math.random()*W; } }
+  var mv=(keys.r?1:0)-(keys.l?1:0);
+  plane.x=Math.max(26, Math.min(W-26, plane.x+mv*340*dt));
+  fireT-=dt; if(fireT<=0 && !over){ fireT=0.15; pbul.push({x:plane.x-9,y:plane.y-14,vx:0,vy:-560,r:3}); pbul.push({x:plane.x+9,y:plane.y-14,vx:0,vy:-560,r:3}); }
+  spawnT-=dt; if(spawnT<=0){ spawnEnemy(); spawnT=Math.max(0.35, 0.85-elapsed*0.01)*(0.8+Math.random()*0.5); }
+  for(var e=enemies.length-1;e>=0;e--){
+    var en=enemies[e]; en.t+=dt; en.x=en.bx+Math.sin(en.t*1.3)*44; en.y+=(en.v+Math.min(70,elapsed*0.9))*dt;
+    if(en.y>H+40){ enemies.splice(e,1); continue; }
+    en.shootT-=dt; if(en.shootT<=0 && en.y>10 && en.y<290){ en.shootT=1.4+Math.random()*1.7; ebul.push({x:en.x,y:en.y+14,vx:0,vy:200,r:4}); }
+  }
+  for(var b=pbul.length-1;b>=0;b--){
+    var pb=pbul[b]; pb.y+=pb.vy*dt;
+    if(pb.y<-10){ pbul.splice(b,1); continue; }
+    for(var k=enemies.length-1;k>=0;k--){
+      var en2=enemies[k];
+      if(Math.hypot(pb.x-en2.x, pb.y-en2.y) < en2.r+pb.r){
+        pbul.splice(b,1); en2.hp--;
+        for(var q=0;q<4;q++) parts.push({x:pb.x,y:pb.y,vx:(Math.random()-0.5)*140,vy:(Math.random()-0.5)*140,life:0.22,c:'#FDE047'});
+        if(en2.hp<=0){
+          enemies.splice(k,1); kills++; score+=10; setScore(score);
+          for(var q2=0;q2<12;q2++) parts.push({x:en2.x,y:en2.y,vx:(Math.random()-0.5)*260,vy:(Math.random()-0.5)*260,life:0.4,c:en2.color});
+        }
+        break;
+      }
+    }
+  }
+  for(var eb=ebul.length-1;eb>=0;eb--){
+    var bullet=ebul[eb]; bullet.y+=bullet.vy*dt;
+    if(bullet.y>H+10){ ebul.splice(eb,1); continue; }
+    if(invuln<=0 && Math.hypot(bullet.x-plane.x, bullet.y-plane.y)<18){ ebul.splice(eb,1); hitPlane(); }
+  }
+  if(invuln<=0){
+    for(var j=enemies.length-1;j>=0;j--){
+      var en3=enemies[j];
+      if(Math.hypot(en3.x-plane.x, en3.y-plane.y) < 18+16){ enemies.splice(j,1); hitPlane(); break; }
+    }
+  }
+  for(var p=parts.length-1;p>=0;p--){ var pt=parts[p]; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.life-=dt; if(pt.life<=0) parts.splice(p,1); }
+}
+function hitPlane(){
+  lives--;
+  for(var i=0;i<18;i++) parts.push({x:plane.x,y:plane.y,vx:(Math.random()-0.5)*300,vy:(Math.random()-0.5)*300,life:0.45,c:i%2?'#25F4E4':'#FDE047'});
+  if(lives<=0){ die(); return; }
+  invuln=1.8; ebul=[]; plane.x=320;
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Plane down!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+' · Squadrons cleared '+kills+'.';
+  $('startBtn').textContent='Fly again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1E1B4B'); g.addColorStop(.5,'#7C3AED'); g.addColorStop(1,'#FB923C');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // sun
+  ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=30; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(100,110,44,0,Math.PI*2); ctx.fill(); ctx.restore();
+  // clouds
+  for(var c=0;c<clouds.length;c++){
+    var cl=clouds[c];
+    ctx.fillStyle='rgba(255,255,255,'+(0.10+cl.s*0.08)+')';
+    ctx.beginPath(); ctx.ellipse(cl.x, cl.y, 46*cl.s, 16*cl.s, 0, 0, Math.PI*2); ctx.ellipse(cl.x+30*cl.s, cl.y-8*cl.s, 28*cl.s, 14*cl.s, 0, 0, Math.PI*2); ctx.fill();
+  }
+  // enemies
+  for(var e=0;e<enemies.length;e++){
+    var en=enemies[e];
+    ctx.save(); ctx.translate(en.x, en.y);
+    ctx.shadowColor=en.color; ctx.shadowBlur=12; ctx.fillStyle=en.color;
+    ctx.beginPath(); ctx.moveTo(0,16); ctx.lineTo(-16,-10); ctx.lineTo(-5,-4); ctx.lineTo(0,-14); ctx.lineTo(5,-4); ctx.lineTo(16,-10); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(en.x, en.y+2, 3.5, 0, Math.PI*2); ctx.fill();
+  }
+  // bullets
+  for(var b=0;b<ebul.length;b++){ var eb=ebul[b]; ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=10; ctx.fillStyle='#FF3D9A'; ctx.beginPath(); ctx.arc(eb.x,eb.y,eb.r,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+  for(var pb=0;pb<pbul.length;pb++){ var p=pbul[pb]; ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=10; ctx.fillStyle='#FDE047'; ctx.fillRect(p.x-2,p.y-10,4,14); ctx.restore(); }
+  // player plane
+  if(!(invuln>0 && Math.floor(invuln*12)%2===0)){
+    ctx.save(); ctx.translate(plane.x, plane.y);
+    ctx.shadowColor='#25F4E4'; ctx.shadowBlur=18; ctx.fillStyle='#25F4E4';
+    ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(18,10); ctx.lineTo(6,7); ctx.lineTo(0,14); ctx.lineTo(-6,7); ctx.lineTo(-18,10); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(plane.x, plane.y-4, 4, 0, Math.PI*2); ctx.fill();
+  }
+  // particles
+  for(var q=0;q<parts.length;q++){ var pt=parts[q]; ctx.globalAlpha=Math.max(0,pt.life*2.4); ctx.fillStyle=pt.c; ctx.fillRect(pt.x,pt.y,4,4); }
+  ctx.globalAlpha=1;
+  // status
+  ctx.fillStyle='rgba(255,255,255,.92)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Lives '+lives+' · Planes downed '+kills, 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.75)';
+  ctx.fillText('Slide to fly · wing cannons auto-fire', W-12, 18);
+}
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(!running || paused) return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a'){ e.preventDefault(); keys.l=true; }
+  if(k==='arrowright'||k==='d'){ e.preventDefault(); keys.r=true; }
+});
+document.addEventListener('keyup', function(e){
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a') keys.l=false;
+  if(k==='arrowright'||k==='d') keys.r=false;
+});
+function steer(e){ if(!running||paused) return; var q=ptr(e); plane.x=Math.max(26, Math.min(W-26, q.x)); }
+cv.addEventListener('pointermove', steer);
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); steer(e); });
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Sky Scroll Shooter'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

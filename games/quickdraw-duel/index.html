@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Quickdraw Duel — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(180deg,#1E1B4B 0%,#7C2D12 55%,#F97316 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Quickdraw Duel game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Quickdraw Duel</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Quickdraw Duel</h1>
+    <p>Wait for the signal, then tap or press Space as fast as you can. Draw before the CPU to win the round — first to five rounds wins the duel.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_quickdraw-duel_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var state='idle', stateT=0, drawAt=0, cpuTime=0, playerTime=0, roundMsg='', roundSub='', roundWinner='', pWins=0, cWins=0, score=0, elapsed=0, running=false, last=0, over=false, flash=0, TITLE, BLURB;
+function resetMatch(){
+  pWins=0; cWins=0; score=0; over=false; setScore(0); state='idle'; roundMsg=''; roundSub=''; roundWinner='';
+}
+function nextRound(){
+  state='wait'; stateT = 1.1 + Math.random()*2.2; drawAt=0; playerTime=0;
+  cpuTime = 185 + Math.random()*220 - Math.min(60, (pWins+cWins)*6);
+  roundMsg=''; roundSub=''; roundWinner='';
+}
+function input(){
+  if(!running || paused || over) return;
+  if(state==='wait'){
+    // fired too early
+    roundWinner='cpu'; cWins++;
+    roundMsg='Too early!'; roundSub='You flinched before the signal — CPU takes the round.';
+    state='result'; stateT=1.25; flash=0.3;
+    checkMatch();
+  } else if(state==='draw'){
+    playerTime = performance.now()-drawAt;
+    if(playerTime < cpuTime){
+      roundWinner='player'; pWins++;
+      var gain = 40 + Math.max(0, Math.round(320-playerTime));
+      score += gain; setScore(score);
+      roundMsg='You drew first!'; roundSub=Math.round(playerTime)+' ms vs CPU '+Math.round(cpuTime)+' ms · +'+gain+' points';
+    } else {
+      roundWinner='cpu'; cWins++;
+      roundMsg='CPU was faster'; roundSub=Math.round(playerTime)+' ms vs CPU '+Math.round(cpuTime)+' ms';
+    }
+    state='result'; stateT=1.25; flash=0.3;
+    checkMatch();
+  }
+}
+function checkMatch(){
+  if(pWins>=5){
+    score+=200; setScore(score); over=true; running=false;
+    overlayEl.querySelector('h1').textContent='Duel won!';
+    overlayEl.querySelector('p').textContent='You out-drew the CPU '+pWins+'–'+cWins+'. Final score: '+score+'.';
+    $('startBtn').textContent='Rematch';
+    overlayEl.classList.remove('hide');
+  } else if(cWins>=5){
+    over=true; running=false;
+    overlayEl.querySelector('h1').textContent='CPU wins the duel';
+    overlayEl.querySelector('p').textContent='Rounds '+pWins+'–'+cWins+'. Final score: '+score+'.';
+    $('startBtn').textContent='Rematch';
+    overlayEl.classList.remove('hide');
+  }
+}
+function update(dt){
+  elapsed+=dt; flash=Math.max(0,flash-dt);
+  if(state==='wait'){
+    stateT-=dt;
+    if(stateT<=0){ state='draw'; drawAt=performance.now(); flash=0.2; }
+  } else if(state==='draw'){
+    // CPU draws at cpuTime; if player hasn't pressed by then, CPU wins
+    if(performance.now()-drawAt > cpuTime+20){
+      roundWinner='cpu'; cWins++;
+      roundMsg='CPU drew first!'; roundSub='CPU '+Math.round(cpuTime)+' ms · you did not draw in time';
+      state='result'; stateT=1.25;
+      checkMatch();
+    }
+  } else if(state==='result'){
+    stateT-=dt;
+    if(stateT<=0 && !over){ nextRound(); }
+  }
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1E1B4B'); g.addColorStop(.5,'#7C2D12'); g.addColorStop(1,'#F97316');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // sun
+  ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=36; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(320,150,58,0,Math.PI*2); ctx.fill(); ctx.restore();
+  // ground
+  ctx.fillStyle='#2B1408'; ctx.fillRect(0,320,W,80);
+  ctx.fillStyle='rgba(0,0,0,.25)';
+  for(var i=0;i<10;i++) ctx.fillRect(i*70-10, 320+ (i%3)*10, 46, 10);
+  // duelists
+  drawDuelist(130, 320, '#25F4E4', pWins, 'YOU');
+  drawDuelist(510, 320, '#FF3D9A', cWins, 'CPU');
+  // center message
+  ctx.textAlign='center';
+  if(state==='wait'){
+    ctx.fillStyle='#FDE047'; ctx.font='800 46px "Trebuchet MS",Arial,sans-serif';
+    ctx.fillText('Wait…', 320, 250);
+    ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='700 14px "Trebuchet MS",Arial,sans-serif';
+    ctx.fillText('Do not tap yet', 320, 278);
+  } else if(state==='draw'){
+    ctx.fillStyle=flash>0?'#FFFFFF':'#EF4444'; ctx.font='900 78px "Trebuchet MS",Arial,sans-serif';
+    ctx.fillText('DRAW!', 320, 262);
+  } else if(state==='result'){
+    ctx.fillStyle= roundWinner==='player' ? '#86EFAC' : '#FCA5A5';
+    ctx.font='800 34px "Trebuchet MS",Arial,sans-serif';
+    ctx.fillText(roundMsg, 320, 244);
+    ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='700 14px "Trebuchet MS",Arial,sans-serif';
+    ctx.fillText(roundSub, 320, 272);
+  }
+  // round pips
+  for(var p=0;p<5;p++){
+    ctx.fillStyle = p<pWins ? '#25F4E4' : 'rgba(255,255,255,.2)';
+    ctx.beginPath(); ctx.arc(70+p*22, 40, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = p<cWins ? '#FF3D9A' : 'rgba(255,255,255,.2)';
+    ctx.beginPath(); ctx.arc(W-70-p*22, 40, 7, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.textAlign='left'; ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif';
+  ctx.fillText('Tap / Space to draw when it says DRAW!', 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.75)';
+  ctx.fillText('First to 5', W-12, 18);
+}
+function drawDuelist(x, y, color, wins, label){
+  ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=16; ctx.fillStyle=color;
+  // hat + coat silhouette
+  ctx.beginPath(); ctx.ellipse(x, y-96, 26, 7, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.rect(x-14, y-122, 28, 24); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y-86, 14, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x-20, y-72); ctx.lineTo(x+20, y-72); ctx.lineTo(x+28, y); ctx.lineTo(x-28, y); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#0F172A'; ctx.beginPath(); ctx.arc(x-5, y-88, 2.5, 0, Math.PI*2); ctx.arc(x+5, y-88, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle=color; ctx.font='800 14px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText(label+' · '+wins, x, y+22);
+}
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(e.key===' '||e.key==='Enter'){ e.preventDefault(); input(); }
+});
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); input(); });
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetMatch(); nextRound();
+  overlayEl.querySelector('h1').textContent='Quickdraw Duel'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetMatch();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

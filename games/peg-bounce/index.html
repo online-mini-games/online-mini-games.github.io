@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Peg Bounce — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(170deg,#1E1B4B 0%,#4C1D95 60%,#0F172A 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Peg Bounce game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Peg Bounce</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Peg Bounce</h1>
+    <p>Drop a glowing ball into a field of bouncy pegs and hope it lands in a big slot. Move with your finger or the arrow keys, then tap or press Space to drop.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_peg-bounce_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var SLOTN=9, SLOTW=64, SLOTX=32, SLOTY=336;
+var POINTS=[10,25,50,100,200,100,50,25,10], SLOTCOL=['#25F4E4','#4ADE80','#FDE047','#FB923C','#FF3D9A','#FB923C','#FDE047','#4ADE80','#25F4E4'];
+var pegs=[], ball=null, ready=true, dropX=320, score=0, dropped=0, slotFlash=[], parts=[], running=false, last=0, over=false, TITLE, BLURB;
+function buildPegs(){
+  pegs=[];
+  var rows=4;
+  for(var r=0;r<rows;r++){
+    var y=96+r*58, offset=(r%2===1)?40:0, n=(r%2===1)?8:7;
+    for(var i=0;i<n;i++) pegs.push({x:60+offset+i*76, y:y, r:6, flash:0});
+  }
+}
+function resetRun(){
+  buildPegs(); ball=null; ready=true; dropX=320; score=0; dropped=0; slotFlash=[]; parts=[]; over=false; setScore(0);
+  for(var i=0;i<SLOTN;i++) slotFlash.push(0);
+}
+function drop(){
+  if(!running || paused || !ready || over) return;
+  ball={x:dropX, y:52, vx:(Math.random()-0.5)*40, vy:20, r:9, trail:[]};
+  ready=false;
+}
+function update(dt){
+  for(var i=0;i<SLOTN;i++) slotFlash[i]=Math.max(0, slotFlash[i]-dt);
+  for(var p=0;p<pegs.length;p++) pegs[p].flash=Math.max(0, pegs[p].flash-dt);
+  if(ball){
+    var b=ball;
+    b.vy += 640*dt;
+    b.x += b.vx*dt; b.y += b.vy*dt;
+    b.trail.push({x:b.x,y:b.y}); if(b.trail.length>12) b.trail.shift();
+    if(b.x<b.r+12){ b.x=b.r+12; b.vx=Math.abs(b.vx)*0.8; }
+    if(b.x>W-b.r-12){ b.x=W-b.r-12; b.vx=-Math.abs(b.vx)*0.8; }
+    if(b.y<b.r+30 && b.vy<0){ b.y=b.r+30; b.vy=Math.abs(b.vy)*0.5; }
+    for(var j=0;j<pegs.length;j++){
+      var pg=pegs[j], dx=b.x-pg.x, dy=b.y-pg.y, dist=Math.hypot(dx,dy);
+      if(dist < pg.r+b.r){
+        var nx=dx/(dist||1), ny=dy/(dist||1);
+        b.x=pg.x+nx*(pg.r+b.r+0.5); b.y=pg.y+ny*(pg.r+b.r+0.5);
+        var dot=b.vx*nx+b.vy*ny;
+        if(dot<0){ b.vx-=2*dot*nx*0.78; b.vy-=2*dot*ny*0.78; }
+        b.vx += (Math.random()-0.5)*70;
+        pg.flash=0.2;
+        for(var k=0;k<2;k++) parts.push({x:pg.x,y:pg.y,vx:(Math.random()-0.5)*120,vy:(Math.random()-0.5)*120,life:0.25,c:'#FDE047'});
+      }
+    }
+    if(b.y+b.r >= SLOTY){
+      var idx=Math.floor((b.x-SLOTX)/SLOTW); idx=Math.max(0, Math.min(SLOTN-1, idx));
+      var pts=POINTS[idx];
+      score+=pts; setScore(score); dropped++;
+      slotFlash[idx]=0.5;
+      for(var q=0;q<16;q++) parts.push({x:b.x,y:SLOTY-4,vx:(Math.random()-0.5)*320,vy:-Math.random()*260,life:0.5,c:SLOTCOL[idx]});
+      ball=null; ready=true;
+      if(dropped%8===0){ score+=50; setScore(score); }
+    }
+  }
+  for(var z=parts.length-1;z>=0;z--){ var pt=parts[z]; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vy+=500*dt; pt.life-=dt; if(pt.life<=0) parts.splice(z,1); }
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1E1B4B'); g.addColorStop(.6,'#4C1D95'); g.addColorStop(1,'#0F172A');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // top bar
+  ctx.fillStyle='rgba(255,255,255,.07)'; ctx.fillRect(0,30,W,22);
+  // slots
+  for(var i=0;i<SLOTN;i++){
+    var sx=SLOTX+i*SLOTW, col=SLOTCOL[i];
+    ctx.fillStyle=slotFlash[i]>0?'#FFFFFF':'rgba(255,255,255,.08)';
+    roundR10(sx+2, SLOTY, SLOTW-4, H-SLOTY, 8); ctx.fill();
+    ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=slotFlash[i]>0?24:8;
+    ctx.fillStyle=col; roundR10(sx+4, SLOTY+4, SLOTW-8, 6, 3); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#FFFFFF'; ctx.font='800 14px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center';
+    ctx.fillText(String(POINTS[i]), sx+SLOTW/2, SLOTY+28);
+    if(dropped%8>=6 && i===4){ /* noop */ }
+  }
+  // pegs
+  for(var j=0;j<pegs.length;j++){
+    var pg=pegs[j];
+    ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=pg.flash>0?18:6;
+    ctx.fillStyle=pg.flash>0?'#FFFFFF':'#FDE047'; ctx.beginPath(); ctx.arc(pg.x, pg.y, pg.r+(pg.flash>0?1:0), 0, Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  // drop guide
+  if(ready){
+    ctx.strokeStyle='rgba(37,244,228,.5)'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(dropX, 32); ctx.lineTo(dropX, 56); ctx.stroke(); ctx.setLineDash([]);
+    // waiting ball
+    var bob=Math.sin(performance.now()/260)*3;
+    ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=18; ctx.fillStyle='#FF3D9A';
+    ctx.beginPath(); ctx.arc(dropX, 70+bob, 9, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(dropX-3, 67+bob, 3, 0, Math.PI*2); ctx.fill();
+  } else if(ball){
+    for(var t=0;t<ball.trail.length;t++){ ctx.globalAlpha=0.05+t*0.035; ctx.fillStyle='#FF3D9A'; ctx.beginPath(); ctx.arc(ball.trail[t].x, ball.trail[t].y, ball.r, 0, Math.PI*2); ctx.fill(); }
+    ctx.globalAlpha=1;
+    ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=18; ctx.fillStyle='#FF3D9A'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ball.x-3, ball.y-3, 3, 0, Math.PI*2); ctx.fill();
+  }
+  // particles
+  for(var q=0;q<parts.length;q++){ var pt=parts[q]; ctx.globalAlpha=Math.max(0,pt.life*2.2); ctx.fillStyle=pt.c; ctx.fillRect(pt.x,pt.y,4,4); }
+  ctx.globalAlpha=1;
+  // status
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Balls dropped '+dropped+' · Big slot = 200', 12, 18);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.7)';
+  ctx.fillText('Move to aim · Tap / Space to drop', W-12, 18);
+}
+function roundR10(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+cv.addEventListener('pointermove', function(e){ if(!running || paused) return; var q=ptr(e); dropX=Math.max(60, Math.min(W-60, q.x)); });
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); if(!running || paused) return; var q=ptr(e); dropX=Math.max(60, Math.min(W-60, q.x)); drop(); });
+document.addEventListener('keydown', function(e){
+  if(!running || paused) return;
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ e.preventDefault(); dropX=Math.max(60, dropX-26); }
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ e.preventDefault(); dropX=Math.min(W-60, dropX+26); }
+  if(e.key===' '||e.key==='ArrowDown'||e.key==='s'){ e.preventDefault(); drop(); }
+});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Peg Bounce'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Air Hockey — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:linear-gradient(160deg,#0F172A 0%,#1E3A8A 55%,#3B0764 100%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Air Hockey game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Air Hockey</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Air Hockey</h1>
+    <p>Drag your cyan mallet on the left half of the table and slam the puck past the pink CPU mallet. First to five goals takes the match.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_air-hockey_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var TOP=34, BOT=376, LEFT=18, RIGHT=622, GOALTOP=142, GOALBOT=268;
+var MR=22, PR=13;
+var player, cpu, puck, score=0, pg=0, cg=0, running=false, last=0, over=false, freezeT=0, flashL=0, flashR=0, keys={}, TITLE, BLURB;
+function resetPuck(dir){
+  puck={x:320, y:207, vx:(dir||1)*230, vy:(Math.random()-0.5)*230, r:PR, trail:[]};
+}
+function resetMatch(){
+  player={x:150, y:207, tx:150, ty:207, vx:0, vy:0};
+  cpu={x:500, y:207, vx:0, vy:0};
+  pg=0; cg=0; score=0; over=false; setScore(0); freezeT=0.6;
+  resetPuck(Math.random()<.5?-1:1);
+}
+function resetRun(){ resetMatch(); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function circleHit(m, mR, isPlayer){
+  var dx=puck.x-m.x, dy=puck.y-m.y, dist=Math.hypot(dx,dy)||1;
+  if(dist < mR+puck.r){
+    var nx=dx/dist, ny=dy/dist;
+    puck.x=m.x+nx*(mR+puck.r+0.5); puck.y=m.y+ny*(mR+puck.r+0.5);
+    var mvel=(isPlayer? (m.vx*nx+m.vy*ny) : 0);
+    var sp=Math.max(270, Math.hypot(puck.vx, puck.vy)*1.02);
+    puck.vx=nx*sp + (isPlayer? m.vx*0.35 : 0);
+    puck.vy=ny*sp + (isPlayer? m.vy*0.35 : 0);
+  }
+}
+function update(dt){
+  flashL=Math.max(0,flashL-dt); flashR=Math.max(0,flashR-dt);
+  // player mallet follows target
+  var px0=player.x, py0=player.y;
+  var dxp=player.tx-player.x, dyp=player.ty-player.y, dp=Math.hypot(dxp,dyp);
+  var maxStep=900*dt;
+  if(dp>maxStep){ player.x+=dxp/dp*maxStep; player.y+=dyp/dp*maxStep; } else { player.x=player.tx; player.y=player.ty; }
+  player.x=clamp(player.x, LEFT+MR, 310-MR); player.y=clamp(player.y, TOP+MR, BOT-MR);
+  player.vx=(player.x-px0)/Math.max(dt,0.001); player.vy=(player.y-py0)/Math.max(dt,0.001);
+  // keyboard nudge
+  var kvx=(keys.r?1:0)-(keys.l?1:0), kvy=(keys.d?1:0)-(keys.u?1:0);
+  if(kvx||kvy){ player.tx=clamp(player.tx+kvx*520*dt, LEFT+MR, 310-MR); player.ty=clamp(player.ty+kvy*520*dt, TOP+MR, BOT-MR); }
+  // cpu
+  var targetX=560, targetY=207;
+  if(puck.x>300 || (puck.vx>0 && puck.x>240)){
+    // aim to intercept slightly behind puck
+    targetX=clamp(puck.x+36, 336, RIGHT-MR-8); targetY=clamp(puck.y, TOP+MR, BOT-MR);
+  }
+  var cdx=targetX-cpu.x, cdy=targetY-cpu.y, cd=Math.hypot(cdx,cdy)||1;
+  var csp=Math.min(235, 180+Math.min(80, (pg+cg)*12));
+  var cstep=csp*dt;
+  if(cd>4){ cpu.x+=cdx/cd*Math.min(cstep, cd); cpu.y+=cdy/cd*Math.min(cstep, cd); }
+  cpu.x=clamp(cpu.x, 330+MR, RIGHT-MR); cpu.y=clamp(cpu.y, TOP+MR, BOT-MR);
+  // freeze after goal
+  if(freezeT>0){ freezeT-=dt; return; }
+  // puck
+  puck.x+=puck.vx*dt; puck.y+=puck.vy*dt;
+  puck.trail.push({x:puck.x,y:puck.y}); if(puck.trail.length>10) puck.trail.shift();
+  // top/bottom walls
+  if(puck.y<puck.r+TOP){ puck.y=puck.r+TOP; puck.vy=Math.abs(puck.vy)*0.97; }
+  if(puck.y>BOT-puck.r){ puck.y=BOT-puck.r; puck.vy=-Math.abs(puck.vy)*0.97; }
+  // left/right walls & goals
+  if(puck.x < LEFT+puck.r){
+    if(puck.y>GOALTOP && puck.y<GOALBOT && puck.x < LEFT-puck.r){ cg++; freezeT=0.9; flashL=0.6; checkMatch(); if(over) return; resetPuck(1); setScore(score); return; }
+    puck.x=LEFT+puck.r; puck.vx=Math.abs(puck.vx)*0.97;
+  }
+  if(puck.x > RIGHT-puck.r){
+    if(puck.y>GOALTOP && puck.y<GOALBOT && puck.x > RIGHT+puck.r){ pg++; score+=100; setScore(score); freezeT=0.9; flashR=0.6; checkMatch(); if(over) return; resetPuck(-1); return; }
+    puck.x=RIGHT-puck.r; puck.vx=-Math.abs(puck.vx)*0.97;
+  }
+  // mallet collisions
+  circleHit(player, MR, true);
+  circleHit(cpu, MR, false);
+  // slow friction
+  var sp=Math.hypot(puck.vx,puck.vy);
+  if(sp>10){ puck.vx*=Math.pow(0.992, dt*60); puck.vy*=Math.pow(0.992, dt*60); }
+  if(sp>620){ puck.vx*=620/sp; puck.vy*=620/sp; }
+  if(sp<160){ var k=160/(sp||1); puck.vx*=k; puck.vy*=k; }
+}
+function checkMatch(){
+  if(pg>=5){
+    score+=200; setScore(score); over=true; running=false;
+    overlayEl.querySelector('h1').textContent='Match won!';
+    overlayEl.querySelector('p').textContent='You beat the CPU '+pg+'–'+cg+'. Final score: '+score+'.';
+    $('startBtn').textContent='Play again';
+    overlayEl.classList.remove('hide');
+  } else if(cg>=5){
+    over=true; running=false;
+    overlayEl.querySelector('h1').textContent='CPU wins the match';
+    overlayEl.querySelector('p').textContent='Final scoreline '+pg+'–'+cg+'. Final score: '+score+'.';
+    $('startBtn').textContent='Play again';
+    overlayEl.classList.remove('hide');
+  }
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0F172A'); g.addColorStop(.55,'#1E3A8A'); g.addColorStop(1,'#3B0764');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // table
+  ctx.fillStyle='rgba(255,255,255,.06)'; roundR11(LEFT,TOP,RIGHT-LEFT,BOT-TOP,16); ctx.fill();
+  ctx.strokeStyle='#25F4E4'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(320,TOP); ctx.lineTo(320,BOT); ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(320,207,54,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(320,207,8,0,Math.PI*2); ctx.stroke();
+  // goals
+  ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=16; ctx.fillStyle=flashL>0?'#FFFFFF':'#FF3D9A';
+  ctx.fillRect(LEFT-6, GOALTOP, 8, GOALBOT-GOALTOP); ctx.restore();
+  ctx.save(); ctx.shadowColor='#25F4E4'; ctx.shadowBlur=16; ctx.fillStyle=flashR>0?'#FFFFFF':'#25F4E4';
+  ctx.fillRect(RIGHT-2, GOALTOP, 8, GOALBOT-GOALTOP); ctx.restore();
+  // puck trail
+  for(var t=0;t<puck.trail.length;t++){ ctx.globalAlpha=0.05+t*0.03; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(puck.trail[t].x, puck.trail[t].y, puck.r, 0, Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha=1;
+  // cpu mallet
+  ctx.save(); ctx.shadowColor='#FF3D9A'; ctx.shadowBlur=18; ctx.fillStyle='#FF3D9A'; ctx.beginPath(); ctx.arc(cpu.x, cpu.y, MR, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#FFD1E8'; ctx.beginPath(); ctx.arc(cpu.x, cpu.y, MR*0.55, 0, Math.PI*2); ctx.fill();
+  // player mallet
+  ctx.save(); ctx.shadowColor='#25F4E4'; ctx.shadowBlur=18; ctx.fillStyle='#25F4E4'; ctx.beginPath(); ctx.arc(player.x, player.y, MR, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#CFFAFE'; ctx.beginPath(); ctx.arc(player.x, player.y, MR*0.55, 0, Math.PI*2); ctx.fill();
+  // puck
+  ctx.save(); ctx.shadowColor='#FDE047'; ctx.shadowBlur=16; ctx.fillStyle='#FDE047'; ctx.beginPath(); ctx.arc(puck.x, puck.y, puck.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  // scoreboard
+  ctx.fillStyle='rgba(255,255,255,.92)'; ctx.font='800 14px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('YOU '+pg+' — '+cg+' CPU', 320, 22);
+  ctx.textAlign='left'; ctx.font='700 11px "Trebuchet MS",Arial,sans-serif'; ctx.fillStyle='rgba(255,255,255,.6)';
+  ctx.fillText('Drag on the left half to move', 12, 22);
+  ctx.textAlign='right'; ctx.fillText('First to 5', W-12, 22);
+}
+function roundR11(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+function moveTo(e){
+  if(!running || paused) return;
+  var q=ptr(e); player.tx=clamp(q.x, LEFT+MR, 310-MR); player.ty=clamp(q.y, TOP+MR, BOT-MR);
+}
+cv.addEventListener('pointermove', moveTo);
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); moveTo(e); });
+document.addEventListener('keydown', function(e){
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a'){ keys.l=true; e.preventDefault(); }
+  if(k==='arrowright'||k==='d'){ keys.r=true; e.preventDefault(); }
+  if(k==='arrowup'||k==='w'){ keys.u=true; e.preventDefault(); }
+  if(k==='arrowdown'||k==='s'){ keys.d=true; e.preventDefault(); }
+});
+document.addEventListener('keyup', function(e){
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a') keys.l=false;
+  if(k==='arrowright'||k==='d') keys.r=false;
+  if(k==='arrowup'||k==='w') keys.u=false;
+  if(k==='arrowdown'||k==='s') keys.d=false;
+});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetRun(); overlayEl.querySelector('h1').textContent='Air Hockey'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetRun();
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

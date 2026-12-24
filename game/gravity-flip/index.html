@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Flip — Free Gravity Runner Game | NeonByte Arcade</title>
+<meta name="description" content="Play Gravity Flip free: tap to flip gravity between the floor and the ceiling, dodge orange spikes, collect stars and chase a high score.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/gravity-flip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Gravity Flip — Free Gravity Runner Game | NeonByte Arcade">
+<meta property="og:description" content="Play Gravity Flip free: tap to flip gravity between the floor and the ceiling, dodge orange spikes, collect stars and chase a high score.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/gravity-flip/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/gravity-flip.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/classic-arcade/">Classic Arcade</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Gravity Flip</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Classic Arcade · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Gravity Flip</h1>
+  <p class="nb-cabhead-lede">A topsy-turvy neon runner: one tap inverts gravity so you sprint across the ceiling or the floor, dodging spikes on both surfaces.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Gravity Flip" data-nb-slug="gravity-flip">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/gravity-flip/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/gravity-flip/index.html" title="Play Gravity Flip online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Gravity Flip?</h2>
+<p>Gravity Flip is a neon runner with a signature move: instead of jumping, you invert gravity. A small glowing cyan cube races from left to right between a neon ceiling and an equally neon floor, and every tap flips which surface pulls it down. Orange triangles shaped like little spikes grow from both surfaces, so the only way to survive is to be on the opposite side when they arrive. Yellow stars float in the space between the two surfaces as an optional bonus.</p>
+<p>The visual design sells the gimmick instantly. The ceiling is outlined in cyan and the floor in hot pink, with a dusk gradient of violet and orange glowing behind them. Flipping fires a burst of sparks, twists the cube briefly, and — most importantly — changes the colour cue so you can tell at a glance which surface is currently "down". Speed climbs steadily during a run, turning the last thirty seconds into a twitchy back-and-forth between the two surfaces.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Tap anywhere on the canvas or press Space, the up arrow, the down arrow, W or S to flip gravity. The cube rockets up or down toward the opposite surface under a strong acceleration, and you can flip again even while it is mid-flight — a useful trick for cancelling a move if you change your mind. Every time you land on a surface the cube reorients itself, ready for the next flip.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Tap or click the canvas</td><td>Flip gravity and fall toward the opposite surface</td></tr><tr><td>Space, ↑, ↓, W or S</td><td>Same gravity flip from a keyboard</td></tr><tr><td>Pause button</td><td>Freeze the run and resume instantly</td></tr><tr><td>Restart button</td><td>Reset score and speed and start again</td></tr></tbody>
+</table>
+<p>Distance steadily adds to your score, and every yellow star collected adds ten bonus points on top. Touching any spike immediately ends the run and opens a result panel with your final score. The Pause button freezes the action wherever you are, and the Restart button starts a new run from the floor.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Flip by colour, not by position.</strong> Ceiling spikes are orange just like floor spikes. When you see a spike on the side you are travelling along, flip immediately to the other surface.</li>
+<li><strong>Don't flip too early.</strong> If you move to the other surface long before a spike arrives, a spike on that side could catch you instead. Wait until the incoming obstacle is close enough that the new lane is clearly safe.</li>
+<li><strong>Read the paired spikes.</strong> Sometimes a floor spike is followed quickly by a ceiling spike. Flip for the first and start looking for the return flip almost immediately.</li>
+<li><strong>Use mid-flight flips.</strong> You can flip again while still crossing the gap, which lets you bail out of a move that suddenly looks dangerous. The cube reverses direction smoothly.</li>
+<li><strong>Stars are optional.</strong> A star floating between the surfaces is only worth chasing if the lane around it is clear. Ten points is never worth a sudden spike.</li>
+<li><strong>Settle your eyes between the surfaces.</strong> Keep your gaze on the middle of the screen so you can see both floors at once; spotting the orange triangles early is the whole skill.</li>
+</ul>
+<p>Gravity Flip is easy to learn and asks nothing more than one well-timed tap. The fun comes from the rhythm of switching surfaces and the growing speed. Try to hit a double-figure star total in a single run, and see how long you can keep the cube dancing between the neon ceiling and floor before a spike clips it.</p>
+<p>If two spikes come one after another on opposite surfaces, flip for each one individually rather than trying to hold a single position across the pair. The short moment between them is enough to re-flip if you press the button twice in quick succession. As the speed rises, watch the ceiling as much as the floor; the orange triangles on the top edge are just as dangerous and far easier to overlook.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Which surface am I running on?</h3><p>The cube starts on the floor. Every tap or Space press swaps gravity so you run along the ceiling instead, and the next flip brings you back down.</p></div><div class="faq-item"><h3>What are the orange triangles?</h3><p>Spikes. They appear on both the floor and the ceiling — the side they sit on matches the surface they block, so flip to the other surface before reaching them.</p></div><div class="faq-item"><h3>What do the yellow stars do?</h3><p>Each star adds ten points to your distance score when the cube touches it, so it is worth flipping for stars whenever the route is safe.</p></div><div class="faq-item"><h3>Does the game get faster?</h3><p>Yes — the speed climbs steadily from 270 pixels per second up to a capped top speed over the course of a run.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Gravity Flip is an original NeonByte Arcade game. The inverted gravity physics, spike spawner, star collectibles, particle effects and single-button control were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or sound files are included, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Classic Arcade games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Cube Leap Classic Arcade Classic A hardcore single-screen platformer: hop a tiny cyan cube between sharp platforms, dodge spikes, grab gems and reach the portal. Medium">
+  <a class="nb-tile-link" href="/game/cube-leap-dash/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/cube-leap-dash.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Cube Leap</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Neon Snake Classic Arcade Classic Grow a glowing snake, eat the pink food and never bite your own tail. Easy to learn">
+  <a class="nb-tile-link" href="/game/neon-snake/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Neon Snake</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Sky Dodger Classic Arcade Classic Thread a tiny ship through falling magenta debris as the speed keeps climbing. Easy to learn">
+  <a class="nb-tile-link" href="/game/sky-dodger/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/sky-dodger.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Sky Dodger</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Flap Glide Classic Arcade Classic Tap to flap a small bird through glowing gaps between scrolling neon pipes. Medium">
+  <a class="nb-tile-link" href="/game/flap-glide/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/flap-glide.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Flap Glide</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gravity Flip", "description": "Play Gravity Flip free: tap to flip gravity between the floor and the ceiling, dodge orange spikes, collect stars and chase a high score.", "url": "https://online-mini-games.github.io/game/gravity-flip/", "image": "https://online-mini-games.github.io/img/covers/gravity-flip.webp", "genre": "Classic Arcade", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which surface am I running on?", "acceptedAnswer": {"@type": "Answer", "text": "The cube starts on the floor. Every tap or Space press swaps gravity so you run along the ceiling instead, and the next flip brings you back down."}}, {"@type": "Question", "name": "What are the orange triangles?", "acceptedAnswer": {"@type": "Answer", "text": "Spikes. They appear on both the floor and the ceiling — the side they sit on matches the surface they block, so flip to the other surface before reaching them."}}, {"@type": "Question", "name": "What do the yellow stars do?", "acceptedAnswer": {"@type": "Answer", "text": "Each star adds ten points to your distance score when the cube touches it, so it is worth flipping for stars whenever the route is safe."}}, {"@type": "Question", "name": "Does the game get faster?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the speed climbs steadily from 270 pixels per second up to a capped top speed over the course of a run."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Classic Arcade", "item": "https://online-mini-games.github.io/category/classic-arcade/"}, {"@type": "ListItem", "position": 3, "name": "Gravity Flip", "item": "https://online-mini-games.github.io/game/gravity-flip/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

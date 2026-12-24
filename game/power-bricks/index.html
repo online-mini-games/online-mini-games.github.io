@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Bricks — Free Power-Up Breakout | NeonByte Arcade</title>
+<meta name="description" content="Play Power Bricks free: a neon brick breaker with power-ups. Catch green W for a wider paddle or pink M to split the ball into three.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/power-bricks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Power Bricks — Free Power-Up Breakout | NeonByte Arcade">
+<meta property="og:description" content="Play Power Bricks free: a neon brick breaker with power-ups. Catch green W for a wider paddle or pink M to split the ball into three.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/power-bricks/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/power-bricks.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/ball-and-brick/">Ball &amp; Brick</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Power Bricks</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Ball &amp; Brick · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Power Bricks</h1>
+  <p class="nb-cabhead-lede">A neon brick breaker with collectible power-ups: smash every brick, catch the falling W and M capsules and clear wave after wave.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Power Bricks" data-nb-slug="power-bricks">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/power-bricks/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/power-bricks/index.html" title="Play Power Bricks online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Power Bricks?</h2>
+<p>Power Bricks is a vivid neon brick breaker that takes the classic paddle-and-ball arcade game and adds a pair of satisfying power-ups. A glowing cyan paddle sits at the bottom of the screen, a yellow ball bounces around a dark blue and violet playfield, and rows of luminous bricks in pink, orange, yellow, green and cyan wait to be smashed. Each brick destroyed is worth ten points, and every so often a destroyed brick drops a capsule that floats down toward your paddle.</p>
+<p>Two power-ups keep each run fresh. A green W capsule widens your paddle by half for twelve seconds, giving you a much bigger safety net. A pink M capsule splits your ball into three, turning one ball into a small storm of yellow projectiles that can carve through several bricks at once. Clear an entire wall and you earn a hundred-point bonus before the next level adds another row of bricks. The palette stays bright and readable throughout, with glowing highlights on the paddle and a soft trail behind every ball.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Move the paddle by moving your mouse or dragging a finger across the canvas; the paddle slides directly beneath the pointer. Keyboard players can use the left and right arrow keys or A and D. To start a rally, tap the canvas, click or press Space to launch the ball from the paddle. After that the ball bounces off the top and side walls, the paddle and the bricks; the angle it leaves the paddle depends on where it struck.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Move the pointer / drag on the canvas</td><td>Slide the paddle under the ball</td></tr><tr><td>← → or A D keys</td><td>Move the paddle with the keyboard</td></tr><tr><td>Tap, click or Space</td><td>Launch the ball from the paddle</td></tr><tr><td>Pause / Restart buttons</td><td>Freeze the game or start a fresh run</td></tr></tbody>
+</table>
+<p>When a brick breaks, watch for a falling capsule and try to catch it with the paddle. Losing all the balls on the screen costs one of your three lives and resets the ball onto the paddle for a fresh launch. Clearing every brick advances to a bigger wall with a hundred-point bonus. The score and best score sit in the header alongside Pause and Restart.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Aim with the paddle's edge.</strong> Hitting the ball near the edge of the paddle sends it off at a sharp angle, while a centre hit sends it almost straight up. Use this to target the bricks you want to clear next.</li>
+<li><strong>Break the corners first.</strong> Bricks near the top corners are the hardest to reach once the middle rows are gone. Angle the ball towards the edges early while the wall is still dense.</li>
+<li><strong>Catch every capsule.</strong> Both power-ups are strong, but the wider paddle is especially valuable on higher levels where the ball speeds up after long rallies. Keep an eye on where a capsule is falling.</li>
+<li><strong>Split the ball when the wall is full.</strong> Use an M capsule early in a wall so all three balls have plenty of bricks to bounce around. On a nearly empty wall the extra balls mostly add chaos.</li>
+<li><strong>Don't chase a single ball.</strong> When three balls are in play, position the paddle under the one that is most dangerous — usually the one falling fastest or closest to the floor.</li>
+<li><strong>Keep rallies going.</strong> The ball accelerates slightly with each paddle hit, so long rallies are exciting but demand quicker reflexes. Use the wider paddle window to re-centre yourself.</li>
+</ul>
+<p>Power Bricks is simple enough to play with one hand but rewards deliberate aiming and smart power-up timing. The first level is a gentle introduction; later walls grow to seven rows and the ball keeps you on your toes. See how many successive walls you can clear without losing a life, and use the split-ball capsule to turn a tight board into a satisfying cascade of neon shards.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>What does the green W capsule do?</h3><p>It widens the paddle by half for twelve seconds, making it much easier to return fast balls and catch more drops.</p></div><div class="faq-item"><h3>What does the pink M capsule do?</h3><p>It splits the ball into three — the original plus two angled copies — giving you three chances to clear bricks at once.</p></div><div class="faq-item"><h3>How many lives do I have?</h3><p>Three. A life is lost only when every ball on the screen has fallen below the paddle.</p></div><div class="faq-item"><h3>What happens when I clear the wall?</h3><p>You earn a hundred-point bonus and the next level starts with an extra row of bricks, up to seven rows.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Power Bricks is an original NeonByte Arcade game. The paddle and ball physics, brick grid, power-up drops, level generator and neon artwork were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are included, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Ball &amp; Brick games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Paddle Pulse Ball &amp; Brick Bricks A neon paddle duel versus the CPU — first to seven points wins the match. Easy to learn">
+  <a class="nb-tile-link" href="/game/paddle-pulse/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Paddle Pulse</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Brick Buster Ball &amp; Brick Bricks Clear five rows of neon bricks with a bouncing ball and keep all three lives. Easy to learn">
+  <a class="nb-tile-link" href="/game/brick-buster/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Brick Buster</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Pinball Pop Ball &amp; Brick Bricks A one-screen neon pinball machine: flip the left and right flippers, bounce the ball around three glowing bumpers and chase a bumper score. Easy to learn">
+  <a class="nb-tile-link" href="/game/pinball-pop/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/pinball-pop.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Pinball Pop</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Ring Paddle Ball &amp; Brick Bricks A circular twist on paddle-and-ball: glide an orange arc around a glowing ring, deflect the ball and pop the pink star targets. Medium">
+  <a class="nb-tile-link" href="/game/ring-paddle/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/ring-paddle.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Ring Paddle</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Power Bricks", "description": "Play Power Bricks free: a neon brick breaker with power-ups. Catch green W for a wider paddle or pink M to split the ball into three.", "url": "https://online-mini-games.github.io/game/power-bricks/", "image": "https://online-mini-games.github.io/img/covers/power-bricks.webp", "genre": "Ball & Brick", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the green W capsule do?", "acceptedAnswer": {"@type": "Answer", "text": "It widens the paddle by half for twelve seconds, making it much easier to return fast balls and catch more drops."}}, {"@type": "Question", "name": "What does the pink M capsule do?", "acceptedAnswer": {"@type": "Answer", "text": "It splits the ball into three — the original plus two angled copies — giving you three chances to clear bricks at once."}}, {"@type": "Question", "name": "How many lives do I have?", "acceptedAnswer": {"@type": "Answer", "text": "Three. A life is lost only when every ball on the screen has fallen below the paddle."}}, {"@type": "Question", "name": "What happens when I clear the wall?", "acceptedAnswer": {"@type": "Answer", "text": "You earn a hundred-point bonus and the next level starts with an extra row of bricks, up to seven rows."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ball & Brick", "item": "https://online-mini-games.github.io/category/ball-and-brick/"}, {"@type": "ListItem", "position": 3, "name": "Power Bricks", "item": "https://online-mini-games.github.io/game/power-bricks/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

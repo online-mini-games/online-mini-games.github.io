@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tank Guardian — Free Base Defence Game | NeonByte Arcade</title>
+<meta name="description" content="Play Tank Guardian free: steer a glowing tank that auto-aims at enemy raiders and protect the green core from waves of tanks. Drag or use WASD.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/tank-guardian/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Tank Guardian — Free Base Defence Game | NeonByte Arcade">
+<meta property="og:description" content="Play Tank Guardian free: steer a glowing tank that auto-aims at enemy raiders and protect the green core from waves of tanks. Drag or use WASD.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/tank-guardian/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/tank-guardian.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Tank Guardian</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Shoot &amp; Reflex · Medium · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Tank Guardian</h1>
+  <p class="nb-cabhead-lede">A top-down base defence arcade game: steer your cyan tank, let its auto-cannon pick off raiders and keep the green core alive.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Tank Guardian" data-nb-slug="tank-guardian">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/tank-guardian/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/tank-guardian/index.html" title="Play Tank Guardian online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Tank Guardian?</h2>
+<p>Tank Guardian is a top-down defence shooter with a neat twist: you steer, and the tank does the aiming. A glowing green hexagonal core sits near the bottom of a dark blue grid, protected by your cyan tank. From the top, left and right edges of the screen, orange, pink and purple raider tanks roll onto the field and march straight toward the core. Your tank automatically swings its turret toward the nearest threat and fires a rapid stream of yellow shells, while you concentrate on moving into good positions and intercepting raiders before they arrive.</p>
+<p>The game unfolds on a deep blue radar-style grid with a dotted green perimeter around the base. Raider tanks come in three colour-coded directions and each one fires glowing pink shells at the core as it approaches. The base health is shown as a green bar at the top left, turning yellow and then red as it drops. Your tank cannot be destroyed, so the whole challenge is keeping the core alive as the spawn rate climbs and raiders appear more frequently from every side.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Move your tank by dragging your finger or mouse across the screen — the tank slides toward the pointer within the lower half of the battlefield. Keyboard players can use WASD or the arrow keys. The turret rotates on its own to face whichever raider is closest, and the cannon fires as soon as a target is in sight. You do not need to press a fire button at all.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Drag pointer on the canvas</td><td>Move the cyan tank toward the pointer</td></tr><tr><td>W A S D or arrow keys</td><td>Steer the tank in any direction</td></tr><tr><td>Pause button</td><td>Freeze the battle and resume at will</td></tr><tr><td>Restart button</td><td>Reset the base health, kill counter and score</td></tr></tbody>
+</table>
+<p>Each raider takes three hits and awards ten points when destroyed. Enemy shells and raiders that reach the core reduce its health, shown as a percentage in the top-left corner; when it hits zero the base falls and the game ends with your final score and raiders-destroyed count. The header keeps your best score alongside the Pause and Restart buttons.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Intercept from the front.</strong> Because your tank only auto-targets the nearest raider, it is often better to move toward an incoming tank at the top of the screen than to wait back at the core.</li>
+<li><strong>Patrol the top middle.</strong> Raiders emerge from the top edge most often. Circling in the upper middle of the field lets your cannon reach new spawns quickly from either side.</li>
+<li><strong>Don't let tanks bunch up.</strong> If two raiders arrive close together, move toward them so the turret can finish one off and switch to the second before both start firing at the core.</li>
+<li><strong>Watch the base health bar.</strong> When it drops into the yellow, stop chasing distant raiders and protect the core directly. Every shell you prevent is worth eight percent of the base.</li>
+<li><strong>Use the edges.</strong> Raiders that come from the left and right enter slowly across the middle of the screen. Meet them halfway so they never reach firing range of the core.</li>
+<li><strong>Keep moving.</strong> A stationary tank wastes its auto-fire if raiders slip past on the other side of the base. Keep sliding between hotspots.</li>
+</ul>
+<p>Tank Guardian starts gently with a single raider every second and a half, then steadily ramps up the pressure. The fun comes from threading your cyan tank through the incoming shells while the auto-cannon rattles away. Try to rack up fifty raiders destroyed without letting the base fall below half health, and see how long you can keep the core glowing green.</p>
+<p>Raiders that are still crossing the open field are easiest to pick off because your turret has a clear line of sight. Prioritise those that are approaching from the sides before they bunch up with the top spawns. If the core takes heavy damage, it is fine to circle tightly around it for a few seconds while the auto-cannon clears the nearest tanks.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Do I have to aim and shoot?</h3><p>No. Your tank automatically rotates toward the closest raider and fires every fraction of a second. You only need to steer.</p></div><div class="faq-item"><h3>How does the base take damage?</h3><p>Enemy tanks march toward the green core and fire pink shells at it. Each shell costs eight percent of the base health, and a raider reaching the core costs twenty-five percent.</p></div><div class="faq-item"><h3>How many hits do raiders take?</h3><p>Each raider tank takes three hits from your yellow auto-cannon shells to destroy.</p></div><div class="faq-item"><h3>How is the score calculated?</h3><p>Every raider destroyed is worth ten points, and your best score is saved between visits.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Tank Guardian is an original NeonByte Arcade game. The top-down tank simulation, auto-aim targeting, raider spawning, base health system, projectiles and glow artwork were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are included, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Shoot &amp; Reflex games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Reflex Grid Shoot &amp; Reflex Reflex Tap the lit cell before its light fades — and get faster with every hit. Easy to learn">
+  <a class="nb-tile-link" href="/game/reflex-grid/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/reflex-grid.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Reflex Grid</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Asteroid Drift Shoot &amp; Reflex Reflex Rotate, thrust and fire in a vector-style asteroid field that splits as you shoot. Medium">
+  <a class="nb-tile-link" href="/game/asteroid-drift/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/asteroid-drift.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Asteroid Drift</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Neon Invaders Shoot &amp; Reflex Reflex Defend the line against a marching pixel formation that speeds up as you clear it. Medium">
+  <a class="nb-tile-link" href="/game/neon-invaders/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-invaders.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Neon Invaders</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Beat Tap Shoot &amp; Reflex Reflex Tap when the pink marker crosses the glowing target zone as it speeds up. Easy to learn">
+  <a class="nb-tile-link" href="/game/beat-tap/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/beat-tap.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Beat Tap</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tank Guardian", "description": "Play Tank Guardian free: steer a glowing tank that auto-aims at enemy raiders and protect the green core from waves of tanks. Drag or use WASD.", "url": "https://online-mini-games.github.io/game/tank-guardian/", "image": "https://online-mini-games.github.io/img/covers/tank-guardian.webp", "genre": "Shoot & Reflex", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to aim and shoot?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your tank automatically rotates toward the closest raider and fires every fraction of a second. You only need to steer."}}, {"@type": "Question", "name": "How does the base take damage?", "acceptedAnswer": {"@type": "Answer", "text": "Enemy tanks march toward the green core and fire pink shells at it. Each shell costs eight percent of the base health, and a raider reaching the core costs twenty-five percent."}}, {"@type": "Question", "name": "How many hits do raiders take?", "acceptedAnswer": {"@type": "Answer", "text": "Each raider tank takes three hits from your yellow auto-cannon shells to destroy."}}, {"@type": "Question", "name": "How is the score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Every raider destroyed is worth ten points, and your best score is saved between visits."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Shoot & Reflex", "item": "https://online-mini-games.github.io/category/shoot-and-reflex/"}, {"@type": "ListItem", "position": 3, "name": "Tank Guardian", "item": "https://online-mini-games.github.io/game/tank-guardian/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

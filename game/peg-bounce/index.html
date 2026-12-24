@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peg Bounce — Free Pachinko Peg Game | NeonByte Arcade</title>
+<meta name="description" content="Play Peg Bounce free: drop glowing balls through a field of bouncy pegs and land them in numbered slots. Aim with pointer or arrows.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/peg-bounce/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Peg Bounce — Free Pachinko Peg Game | NeonByte Arcade">
+<meta property="og:description" content="Play Peg Bounce free: drop glowing balls through a field of bouncy pegs and land them in numbered slots. Aim with pointer or arrows.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/peg-bounce/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/peg-bounce.webp">
+</head>
+<body class="page-game">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">11</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">11</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/category/ball-and-brick/">Ball &amp; Brick</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Peg Bounce</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Ball &amp; Brick · Easy to learn · Updated 24 December 2026</p>
+  <h1 class="nb-cabhead-title">Peg Bounce</h1>
+  <p class="nb-cabhead-lede">A neon pachinko toy: aim the drop line, send a pink ball clattering through glowing pegs and land it in the 200-point centre slot.</p>
+</header>
+
+<section class="game-stage nb-stage" aria-label="Play Peg Bounce" data-nb-slug="peg-bounce">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Free play · No download</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="/games/peg-bounce/index.html" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="/games/peg-bounce/index.html" title="Play Peg Bounce online" loading="eager" allowfullscreen></iframe>
+  </div>
+  <p class="nb-stage-hint">Tap or click inside the game to start. Use the buttons above to reload or open it full screen.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Peg Bounce?</h2>
+<p>Peg Bounce is a neon pachinko-style luck-and-skill game played on a single glowing board. At the top of the screen a small pink ball hovers over a drop line. Below it, four staggered rows of bright yellow pegs fill the playfield, and at the bottom sit nine numbered slots with values running 10, 25, 50, 100, 200, 100, 50, 25 and 10. Your job is simply to choose where to drop the ball and watch it clatter and ricochet its way down to a slot.</p>
+<p>The game looks and feels like a pocket arcade machine. The board glows in deep indigo and violet, the pegs are bright yellow circles that flash white when struck, and the slots are outlined in cyan, green, yellow, orange and pink, with the biggest prize in the centre. Every peg collision gives the ball a small random nudge, so even a perfectly aimed drop can end up anywhere — but the centre is wide and straight, and careful placement gives you a genuine chance at the jackpot.</p>
+</section>
+<section>
+<h2>How to Play &amp; Controls</h2>
+<p>Move your mouse or drag your finger left and right to slide the dashed drop guide along the top of the board; keyboard players can tap the arrow keys to nudge it in steps. When you are happy with the position, tap the canvas, click or press Space to release the ball. It falls under gravity, bounces off the pegs and walls, and lands in the slot below, lighting that slot white and adding its value to your score.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Move pointer or drag on the canvas</td><td>Slide the drop guide left or right</td></tr><tr><td>← → arrow keys (or A and D)</td><td>Move the drop guide in steps</td></tr><tr><td>Tap, click or Space / ↓</td><td>Drop the ball from the current position</td></tr><tr><td>Pause / Restart buttons</td><td>Freeze the board or reset the score and ball count</td></tr></tbody>
+</table>
+<p>A new waiting ball appears at the top after each drop, ready for you to aim again. Each ball dropped increments a counter, and every eighth ball adds a fifty-point bonus. There is no way to lose in Peg Bounce — it is a relaxing score-chaser — so the Pause button simply freezes the board and Restart resets everything from zero.</p>
+</section>
+<section>
+<h2>Strategy Tips</h2>
+<ul>
+<li><strong>Aim dead centre for the jackpot.</strong> The 200-point slot sits directly beneath the middle of the peg field. Dropping from the exact centre gives the ball the best chance of threading between pegs into the pink slot.</li>
+<li><strong>Learn the peg pattern.</strong> The pegs alternate between seven and eight per row. Dropping straight above a gap in the top row lets the ball fall deeper before its first bounce.</li>
+<li><strong>Don't fear a small angle.</strong> Slightly off-centre drops often bounce through the inner slots worth 50 or 100, which is a safer average than chasing the 200 every time.</li>
+<li><strong>Keep dropping.</strong> The bonus every eighth ball rewards persistence, and there is no cost to throwing another ball — so build your score steadily.</li>
+<li><strong>Watch the flash.</strong> When a peg flashes white you can see exactly where the ball changed direction, which helps you understand why a particular drop went sideways.</li>
+<li><strong>Use drag on touch screens.</strong> On a phone, slide your thumb along the top part of the board to fine-tune the guide before releasing the ball.</li>
+</ul>
+<p>Peg Bounce is designed as a calm, colourful break with a bit of gambling thrill. Scores climb quickly once you get a feel for the centre lane, and the little slot flash and particle burst make even a modest 25-point landing feel rewarding. See how many balls it takes you to land three centre jackpots, then beat your own best total.</p>
+<p>When you have a few spare seconds, try the left and right edges deliberately and observe where each ball ends up. Each edge launches the ball along the outer pegs where it tends to tumble into the 25 or 50 point slots, which can be a steady earner when the centre lane feels unlucky. Remember that every eighth ball gives a small bonus regardless of where it lands, so dropping steadily is always worthwhile.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>What are the slots worth?</h3><p>From left to right the nine slots pay 10, 25, 50, 100, 200, 100, 50, 25 and 10 points. The glowing pink centre slot is the jackpot.</p></div><div class="faq-item"><h3>Is there a bonus for landing in the middle?</h3><p>The centre slot pays 200 points directly, and every eighth ball thrown adds an extra fifty-point bonus to your score.</p></div><div class="faq-item"><h3>Can I control the ball after dropping it?</h3><p>No. Gravity and the bouncy pegs decide the rest, but tiny random nudges on each peg keep every drop a little different.</p></div><div class="faq-item"><h3>Why does my ball sometimes bounce back up?</h3><p>Pegs have lively restitution, so an unlucky hit can send the ball sideways or upward. Aiming slightly off-centre often produces a more predictable cascade.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Peg Bounce is an original NeonByte Arcade game. The peg collision physics, gravity simulation, slot scoring, drop guide and glowing board artwork were written from scratch in plain canvas JavaScript and CSS for this page. No external engines, images or audio files are included, and the game is released under the MIT licence.</p>
+  <p class="attribution-meta"><strong>License:</strong> MIT · <strong>Developer:</strong> NeonByte Arcade Studio · <strong>Source:</strong> Original single-file HTML5 arcade game written in-house for NeonByte Arcade in plain canvas JavaScript (no external engines, images or audio files). · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 24 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More games in this lane">
+  <h2 class="nb-hall-title">More Ball &amp; Brick games</h2>
+  <div class="nb-grid">
+    <article class="nb-tile " data-nb-card data-search="Paddle Pulse Ball &amp; Brick Bricks A neon paddle duel versus the CPU — first to seven points wins the match. Easy to learn">
+  <a class="nb-tile-link" href="/game/paddle-pulse/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Paddle Pulse</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Brick Buster Ball &amp; Brick Bricks Clear five rows of neon bricks with a bouncing ball and keep all three lives. Easy to learn">
+  <a class="nb-tile-link" href="/game/brick-buster/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Brick Buster</span>
+  </a>
+</article>
+<article class="nb-tile wide" data-nb-card data-search="Power Bricks Ball &amp; Brick Bricks A neon brick breaker with collectible power-ups: smash every brick, catch the falling W and M capsules and clear wave after wave. Easy to learn">
+  <a class="nb-tile-link" href="/game/power-bricks/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/power-bricks.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Power Bricks</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Pinball Pop Ball &amp; Brick Bricks A one-screen neon pinball machine: flip the left and right flippers, bounce the ball around three glowing bumpers and chase a bumper score. Easy to learn">
+  <a class="nb-tile-link" href="/game/pinball-pop/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/pinball-pop.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Pinball Pop</span>
+  </a>
+</article>
+
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Peg Bounce", "description": "Play Peg Bounce free: drop glowing balls through a field of bouncy pegs and land them in numbered slots. Aim with pointer or arrows.", "url": "https://online-mini-games.github.io/game/peg-bounce/", "image": "https://online-mini-games.github.io/img/covers/peg-bounce.webp", "genre": "Ball & Brick", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "NeonByte Arcade Studio"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the slots worth?", "acceptedAnswer": {"@type": "Answer", "text": "From left to right the nine slots pay 10, 25, 50, 100, 200, 100, 50, 25 and 10 points. The glowing pink centre slot is the jackpot."}}, {"@type": "Question", "name": "Is there a bonus for landing in the middle?", "acceptedAnswer": {"@type": "Answer", "text": "The centre slot pays 200 points directly, and every eighth ball thrown adds an extra fifty-point bonus to your score."}}, {"@type": "Question", "name": "Can I control the ball after dropping it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gravity and the bouncy pegs decide the rest, but tiny random nudges on each peg keep every drop a little different."}}, {"@type": "Question", "name": "Why does my ball sometimes bounce back up?", "acceptedAnswer": {"@type": "Answer", "text": "Pegs have lively restitution, so an unlucky hit can send the ball sideways or upward. Aiming slightly off-centre often produces a more predictable cascade."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ball & Brick", "item": "https://online-mini-games.github.io/category/ball-and-brick/"}, {"@type": "ListItem", "position": 3, "name": "Peg Bounce", "item": "https://online-mini-games.github.io/game/peg-bounce/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

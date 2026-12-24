@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Maze Muncher — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#nb-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;display:block;cursor:pointer}
+#nb-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.55),rgba(7,13,18,0))}
+.nb-tag{display:inline-block;padding:4px 8px;border:1px solid #25F4E4;border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.nb-tag b{display:block;font-size:.86rem;letter-spacing:.04em}
+.nb-push{flex:1}
+#nb-bar button{pointer-events:auto;border:1px solid #25F4E4;border-radius:4px;padding:6px 10px;font:inherit;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#nb-bar button:active{transform:translateY(1px)}
+@media (max-width:460px){#nb-bar{gap:4px;padding:6px 6px}.nb-tag{padding:2px 4px;font-size:.52rem;letter-spacing:.06em}.nb-tag b{font-size:.7rem}#nb-bar button{padding:3px 5px;font-size:.52rem;letter-spacing:.06em}}
+.nb-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.nb-start:active{transform:scale(.96)}
+#overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:70px 18px 24px;background:radial-gradient(circle at 50% 38%, rgba(14,34,48,.9), rgba(7,13,18,.95))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.55)}
+#overlay p{margin:0;max-width:470px;font-size:.88rem;line-height:1.5;color:#A6EEF5}
+#pauseOverlay{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(4,8,14,.72);color:#fff;text-align:center}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+#stage{background:radial-gradient(circle at 50% 30%,#241A6B 0%,#0D0A2E 70%)}
+</style>
+</head>
+<body>
+<div id="nb-shell">
+  <div id="stage">
+<canvas id="cv" aria-label="Maze Muncher game"></canvas>
+  </div>
+  <div id="nb-bar">
+    <span class="nb-tag">Maze Muncher</span>
+    <span class="nb-tag">Score <b id="score">0</b></span>
+    <span class="nb-tag">Best <b id="best">0</b></span>
+    <span class="nb-push"></span>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="overlay">
+    <h1>Maze Muncher</h1>
+    <p>Gobble every pellet in the neon maze while two glowing ghosts patrol the corridors. Swipe or use the arrow keys to turn the corner.</p>
+    <button type="button" id="startBtn" class="nb-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="nb-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var scoreEl=$('score'),bestEl=$('best'),overlayEl=$('overlay'),pauseOverlay=$('pauseOverlay'),pauseBtn=$('pauseBtn');
+var paused=false;
+var nbKey='gx_maze-muncher_best';
+function nbReadBest(){ try{ return Number(localStorage.getItem(nbKey)||0)||0; }catch(e){ return 0; } }
+function nbWriteBest(v){ try{ localStorage.setItem(nbKey,String(v)); }catch(e){} }
+function setScore(v){ scoreEl.textContent=v; var b=nbReadBest(); if(v>b){ nbWriteBest(v); b=v; } bestEl.textContent=b; }
+var nbPauseCb=null;
+function setPaused(v){ paused=!!v; pauseOverlay.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; if(nbPauseCb) nbPauseCb(paused); }
+pauseBtn.addEventListener('click',function(){ setPaused(!paused); });
+$('resumeBtn').addEventListener('click',function(){ setPaused(false); });
+$('restartBtn').addEventListener('click',function(){ setPaused(false); if(typeof restartGame==='function') restartGame(); });
+$('startBtn').addEventListener('click',function(){ overlayEl.classList.add('hide'); if(typeof startGame==='function') startGame(); });
+bestEl.textContent=nbReadBest();
+var cv=$('cv'), ctx=cv.getContext('2d');
+var siteCover = location.search.indexOf('cover=1')>=0;
+if(siteCover){ var __hud=document.getElementById('mm-hud')||document.getElementById('nb-bar')||document.getElementById('cm-dock'); if(__hud) __hud.style.display='none'; }
+function fit(){
+  var r=$('stage').getBoundingClientRect();
+  var topPad = siteCover ? 0 : 42;
+  var availH = Math.max(80, r.height - topPad);
+  var sc=Math.min(r.width/W, availH/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor(topPad+(availH-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(typeof layout==='function') layout();
+}
+window.addEventListener('resize',fit);
+function ptr(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)*W/b.width, y:(e.clientY-b.top)*H/b.height}; }
+function onDown(handler, el){ (el||cv).addEventListener('pointerdown', function(e){ e.preventDefault(); handler(ptr(e), e); }); }
+function onMove(handler, el){ (el||cv).addEventListener('pointermove', function(e){ handler(ptr(e), e); }); }
+function onUp(handler, el){ (el||cv).addEventListener('pointerup', function(e){ handler(ptr(e), e); }); }
+
+
+var MAZE=[
+  '#############',
+  '#...........#',
+  '#.##.###.##.#',
+  '#...........#',
+  '#.##.#.#.##.#',
+  '#...........#',
+  '#.##.###.##.#',
+  '#...........#',
+  '#############'
+];
+var ROWS=MAZE.length, COLS=MAZE[0].length, CS=40, OX=60, OY=20;
+var DR={U:-1,D:1,L:0,R:0}, DC={U:0,D:0,L:-1,R:1}, OPP={U:'D',D:'U',L:'R',R:'L'};
+var player, ghosts, pellets, pelletsLeft, lives=3, level=1, score=0, invuln=0, running=false, last=0, over=false, mouth=0, TITLE, BLURB;
+function resetLevel(full){
+  player={r:7,c:6,pr:7,pc:6,t:1,dir:'L',want:'L',speed:0.165};
+  ghosts=[
+    {r:1,c:1,pr:1,pc:1,t:1,dir:'R',speed:0.27,color:'#FF3D9A'},
+    {r:1,c:11,pr:1,pc:11,t:1,dir:'L',speed:0.27,color:'#25F4E4'}
+  ];
+  pellets={}; pelletsLeft=0;
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    if(MAZE[r][c]!=='.') continue;
+    if(r===7&&c===6) continue;
+    if((r===1&&c===1)||(r===1&&c===11)) continue;
+    pellets[r+','+c]=1; pelletsLeft++;
+  }
+  invuln=1.2;
+  if(full){ lives=3; level=1; score=0; setScore(0); }
+}
+function openCell(r,c){ return r>=0 && r<ROWS && c>=0 && c<COLS && MAZE[r][c]!=='#'; }
+function advancePlayer(){
+  var dirs=[player.want, player.dir];
+  for(var i=0;i<dirs.length;i++){
+    var d=dirs[i], nr=player.r+DR[d], nc=player.c+DC[d];
+    if(openCell(nr,nc)){
+      player.pr=player.r; player.pc=player.c; player.r=nr; player.c=nc; player.dir=d; player.t=0;
+      var key=nr+','+nc;
+      if(pellets[key]){ delete pellets[key]; pelletsLeft--; score+=10; setScore(score); if(pelletsLeft===0){ nextLevel(); } }
+      return;
+    }
+  }
+}
+function advanceGhost(g){
+  var opts=[];
+  for(var d in DR){
+    if(d===OPP[g.dir]) continue;
+    if(openCell(g.r+DR[d], g.c+DC[d])) opts.push(d);
+  }
+  if(!opts.length && openCell(g.r+DR[OPP[g.dir]], g.c+DC[OPP[g.dir]])) opts.push(OPP[g.dir]);
+  if(opts.length){
+    var nd=opts[Math.floor(Math.random()*opts.length)];
+    if(opts.indexOf(g.dir)>=0 && Math.random()<0.5) nd=g.dir;
+    g.pr=g.r; g.pc=g.c; g.r+=DR[nd]; g.c+=DC[nd]; g.dir=nd; g.t=0;
+  }
+}
+function nextLevel(){
+  level++; score+=100; setScore(score);
+  resetLevel(false);
+  for(var i=0;i<ghosts.length;i++) ghosts[i].speed=Math.max(0.17, ghosts[i].speed-0.02);
+}
+function posOf(m){ return { c: m.pc+(m.c-m.pc)*m.t, r: m.pr+(m.r-m.pr)*m.t }; }
+function update(dt){
+  invuln=Math.max(0,invuln-dt); mouth+=dt*8;
+  if(player.t<1){ player.t=Math.min(1, player.t+dt/player.speed); }
+  if(player.t>=1) advancePlayer();
+  for(var i=0;i<ghosts.length;i++){
+    var g=ghosts[i];
+    if(g.t<1) g.t=Math.min(1, g.t+dt/g.speed);
+    if(g.t>=1) advanceGhost(g);
+  }
+  if(invuln<=0){
+    var pp=posOf(player);
+    for(var j=0;j<ghosts.length;j++){
+      var gp=posOf(ghosts[j]);
+      if(Math.abs(pp.c-gp.c)<0.62 && Math.abs(pp.r-gp.r)<0.62){ hitGhost(); return; }
+    }
+  }
+}
+function hitGhost(){
+  lives--;
+  if(lives<=0){ die(); return; }
+  resetLevel(false); invuln=1.8;
+}
+function die(){
+  over=true; running=false;
+  overlayEl.querySelector('h1').textContent='Munched!';
+  overlayEl.querySelector('p').textContent='Final score: '+score+' · Reached level '+level+'.';
+  $('startBtn').textContent='Play again';
+  overlayEl.classList.remove('hide');
+}
+function draw(){
+  var bg=ctx.createRadialGradient(320,180,40,320,200,420);
+  bg.addColorStop(0,'#2A1B7A'); bg.addColorStop(1,'#0D0A2E');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  // maze walls
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    var x=OX+c*CS, y=OY+r*CS;
+    if(MAZE[r][c]==='#'){
+      ctx.fillStyle='#3B2FA8'; roundR2(x+2,y+2,CS-4,CS-4,8); ctx.fill();
+      ctx.fillStyle='#6C5CE7'; roundR2(x+5,y+4,CS-10,6,3); ctx.fill();
+    } else {
+      ctx.fillStyle='rgba(255,255,255,.035)'; roundR2(x+2,y+2,CS-4,CS-4,8); ctx.fill();
+    }
+  }
+  // pellets
+  var pulse=0.75+0.25*Math.sin(mouth);
+  for(var key in pellets){
+    var rc=key.split(','), pr=Number(rc[0]), pc=Number(rc[1]);
+    var px=OX+pc*CS+CS/2, py=OY+pr*CS+CS/2;
+    ctx.beginPath(); ctx.arc(px,py,4.5,0,Math.PI*2);
+    ctx.fillStyle='#FFE14A'; ctx.fill();
+    ctx.beginPath(); ctx.arc(px,py,8*pulse,0,Math.PI*2); ctx.fillStyle='rgba(255,225,74,.18)'; ctx.fill();
+  }
+  // ghosts
+  for(var i=0;i<ghosts.length;i++){
+    var g=ghosts[i], p=posOf(g);
+    var gx=OX+p.c*CS+CS/2, gy=OY+p.r*CS+CS/2;
+    ctx.save(); ctx.shadowColor=g.color; ctx.shadowBlur=14;
+    ctx.fillStyle=g.color; ctx.beginPath(); ctx.arc(gx,gy-2,13,Math.PI,0); ctx.lineTo(gx+13,gy+12); ctx.lineTo(gx+6,gy+7); ctx.lineTo(gx,gy+12); ctx.lineTo(gx-6,gy+7); ctx.lineTo(gx-13,gy+12); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(gx-5,gy-3,4,0,Math.PI*2); ctx.arc(gx+5,gy-3,4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0D0A2E'; ctx.beginPath(); ctx.arc(gx-5+(g.dir==='R'?1.5:g.dir==='L'?-1.5:0),gy-3,2,0,Math.PI*2); ctx.arc(gx+5+(g.dir==='R'?1.5:g.dir==='L'?-1.5:0),gy-3,2,0,Math.PI*2); ctx.fill();
+  }
+  // player
+  var pp=posOf(player), px2=OX+pp.c*CS+CS/2, py2=OY+pp.r*CS+CS/2;
+  var blink = invuln>0 && Math.floor(invuln*10)%2===0;
+  if(!blink){
+    var ang={R:0,L:Math.PI,U:-Math.PI/2,D:Math.PI/2}[player.dir];
+    var m=0.18+0.14*Math.abs(Math.sin(mouth));
+    ctx.save(); ctx.shadowColor='#FFE14A'; ctx.shadowBlur=16;
+    ctx.fillStyle='#FFE14A'; ctx.beginPath(); ctx.moveTo(px2,py2); ctx.arc(px2,py2,14, ang+m, ang+Math.PI*2-m); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#7C2D12'; ctx.beginPath(); ctx.arc(px2-Math.sin(ang)*4, py2-8, 2.5, 0, Math.PI*2); ctx.fill();
+  }
+  // top HUD line
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='700 12px "Trebuchet MS",Arial,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Level '+level+' · Pellets '+pelletsLeft, 12, 14);
+  ctx.textAlign='right';
+  var hearts=''; for(var h=0;h<lives;h++) hearts+='● ';
+  ctx.fillStyle='#FF3D9A'; ctx.fillText(hearts, W-12, 14);
+}
+function roundR2(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function layout(){ draw(); }
+document.addEventListener('keydown', function(e){
+  if(!running || paused) return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowup'||k==='w'){ e.preventDefault(); player.want='U'; }
+  else if(k==='arrowdown'||k==='s'){ e.preventDefault(); player.want='D'; }
+  else if(k==='arrowleft'||k==='a'){ e.preventDefault(); player.want='L'; }
+  else if(k==='arrowright'||k==='d'){ e.preventDefault(); player.want='R'; }
+});
+var sw={down:false,x:0,y:0};
+cv.addEventListener('pointerdown', function(e){ var q=ptr(e); sw.down=true; sw.x=q.x; sw.y=q.y; });
+cv.addEventListener('pointerup', function(e){
+  if(!sw.down) return; sw.down=false;
+  var q=ptr(e), dx=q.x-sw.x, dy=q.y-sw.y;
+  if(Math.abs(dx)<14 && Math.abs(dy)<14) return;
+  if(Math.abs(dx)>Math.abs(dy)) player.want = dx>0?'R':'L';
+  else player.want = dy>0?'D':'U';
+});
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(running && !paused) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+function startGame(){
+  resetLevel(true);
+  overlayEl.querySelector('h1').textContent='Maze Muncher'; overlayEl.querySelector('p').textContent=BLURB; $('startBtn').textContent='Start';
+  running=true;
+}
+function restartGame(){ overlayEl.classList.add('hide'); startGame(); }
+resetLevel(true);
+fit(); requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
