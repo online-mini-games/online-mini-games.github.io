@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://online-mini-games.github.io/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0B0F14">
+<meta name="theme-color" content="#111318">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <link rel="stylesheet" href="/css/site.css">
 <script>
@@ -55,148 +55,181 @@ gtag('consent', 'default', {
   </div>
 </div>
 
-<header class="nb-hud">
-  <a class="nb-hud-brand" href="/" aria-label="NeonByte Arcade home">
-    <img class="nb-hud-logo" src="/img/logo.svg" alt="" width="28" height="28">
-    <span class="nb-hud-name">NeonByte Arcade</span>
-  </a>
-  <span class="nb-hud-hot">HOT</span>
-  <span class="nb-hud-slot">CAB 01–10</span>
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">4</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">2</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">4</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
 </header>
-<nav class="nb-strip" aria-label="Arcade categories">
-  <a class="nb-strip-link" href="/#games">ALL</a>
-  <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
-<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
-<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
 
-  <a class="nb-strip-link" href="/about/">ABOUT</a>
-  <a class="nb-strip-link" href="/contact/">CONTACT</a>
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">4</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">2</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">4</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
 </nav>
-<aside class="nb-rail" aria-label="Arcade hall navigation">
-  <a class="nb-rail-brand" href="/">
-    <img class="nb-rail-logo" src="/img/logo.svg" alt="" width="40" height="40">
-    <span class="nb-rail-name">NeonByte Arcade</span>
-  </a>
-  <p class="nb-rail-label">ARCADE LANES</p>
-  <nav class="nb-rail-nav" aria-label="Main navigation">
-    <a class="nb-rail-link" href="/#games"><span class="nb-rail-num">00</span>ALL CABINETS</a>
-    <a class="nb-rail-link nb-strip-link" href="/category/classic-arcade/"><span class="nb-rail-num">01</span>Classic Arcade</a>
-<a class="nb-rail-link nb-strip-link" href="/category/ball-and-brick/"><span class="nb-rail-num">02</span>Ball &amp; Brick</a>
-<a class="nb-rail-link nb-strip-link" href="/category/shoot-and-reflex/"><span class="nb-rail-num">03</span>Shoot &amp; Reflex</a>
-
-    <a class="nb-rail-link" href="/about/"><span class="nb-rail-num">A1</span>ABOUT</a>
-    <a class="nb-rail-link" href="/contact/"><span class="nb-rail-num">A2</span>CONTACT</a>
-  </nav>
-  <p class="nb-rail-foot">FREE PLAY<br>ZERO DOWNLOAD</p>
-</aside>
 
 <main id="main" class="nb-main">
 <h1 class="nb-sr-only">Classic arcade thrills in one tiny browser tab</h1>
 
-<section id="games" class="nb-hall" aria-label="All arcade cabinets">
-  <div class="nb-cabinets">
-    <article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/paddle-pulse/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#01</span>
-      <span class="nb-cabinet-hot">HOT</span>
+<section class="nb-recent" aria-label="Your recent games">
+  <div class="nb-recent-head">
+    <h2 class="nb-recent-title">My games</h2>
+    <span class="nb-recent-note" data-nb-recent-note>Start here</span>
+  </div>
+  <div class="nb-recent-row" data-nb-recent>
+    <a class="nb-rtile nb-rtile-start" href="/#games">
+      <span class="nb-rtile-startmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
+      <span class="nb-rtile-name">My games</span>
+    </a>
+    <a class="nb-rtile" href="/game/brick-buster/">
+  <img class="nb-rtile-img" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+  <span class="nb-rtile-name">Brick Buster</span>
+</a>
+<a class="nb-rtile" href="/game/neon-snake/">
+  <img class="nb-rtile-img" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+  <span class="nb-rtile-name">Neon Snake</span>
+</a>
+
+  </div>
+</section>
+
+<article class="nb-feature">
+  <a class="nb-feature-link" href="/game/paddle-pulse/">
+    <img class="nb-feature-img" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="Paddle Pulse cover">
+    <span class="nb-feature-shade" aria-hidden="true"></span>
+    <span class="nb-feature-copy">
+      <span class="nb-feature-thumb"><img src="/img/covers/paddle-pulse.webp" width="64" height="48" alt=""></span>
+      <span class="nb-feature-text">
+        <span class="nb-feature-kicker">Featured · Bricks · Instant play</span>
+        <span class="nb-feature-title">Paddle Pulse</span>
+      </span>
+      <span class="nb-feature-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
     </span>
-    <span class="nb-cabinet-name">Paddle Pulse</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/brick-buster/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#02</span>
-      <span class="nb-cabinet-hot">HOT</span>
+
+
+<section class="nb-hall" id="games" aria-labelledby="nb-hall-title">
+  <div class="nb-hall-head">
+    <h2 class="nb-hall-title" id="nb-hall-title" data-nb-list-title>All games</h2>
+    <span class="nb-hall-count" data-nb-count aria-live="polite">10 games</span>
+  </div>
+  <div class="nb-grid" data-nb-grid>
+    <article class="nb-tile " data-nb-card data-search="Paddle Pulse Ball &amp; Brick Bricks A neon paddle duel versus the CPU — first to seven points wins the match. Easy to learn">
+  <a class="nb-tile-link" href="/game/paddle-pulse/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/paddle-pulse.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Brick Buster</span>
+    <span class="nb-tile-name">Paddle Pulse</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/neon-snake/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#03</span>
-      <span class="nb-cabinet-hot">HOT</span>
+<article class="nb-tile " data-nb-card data-search="Brick Buster Ball &amp; Brick Bricks Clear five rows of neon bricks with a bouncing ball and keep all three lives. Easy to learn">
+  <a class="nb-tile-link" href="/game/brick-buster/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/brick-buster.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Neon Snake</span>
+    <span class="nb-tile-name">Brick Buster</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/sky-dodger/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/sky-dodger.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#04</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile wide" data-nb-card data-search="Neon Snake Classic Arcade Classic Grow a glowing snake, eat the pink food and never bite your own tail. Easy to learn">
+  <a class="nb-tile-link" href="/game/neon-snake/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-snake.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Sky Dodger</span>
+    <span class="nb-tile-name">Neon Snake</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/reflex-grid/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/reflex-grid.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#05</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile " data-nb-card data-search="Sky Dodger Classic Arcade Classic Thread a tiny ship through falling magenta debris as the speed keeps climbing. Easy to learn">
+  <a class="nb-tile-link" href="/game/sky-dodger/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/sky-dodger.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Reflex Grid</span>
+    <span class="nb-tile-name">Sky Dodger</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/flap-glide/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/flap-glide.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#06</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile " data-nb-card data-search="Reflex Grid Shoot &amp; Reflex Reflex Tap the lit cell before its light fades — and get faster with every hit. Easy to learn">
+  <a class="nb-tile-link" href="/game/reflex-grid/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/reflex-grid.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Flap Glide</span>
+    <span class="nb-tile-name">Reflex Grid</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/asteroid-drift/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/asteroid-drift.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#07</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile " data-nb-card data-search="Flap Glide Classic Arcade Classic Tap to flap a small bird through glowing gaps between scrolling neon pipes. Medium">
+  <a class="nb-tile-link" href="/game/flap-glide/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/flap-glide.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Asteroid Drift</span>
+    <span class="nb-tile-name">Flap Glide</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/neon-invaders/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/neon-invaders.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#08</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile " data-nb-card data-search="Asteroid Drift Shoot &amp; Reflex Reflex Rotate, thrust and fire in a vector-style asteroid field that splits as you shoot. Medium">
+  <a class="nb-tile-link" href="/game/asteroid-drift/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/asteroid-drift.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Neon Invaders</span>
+    <span class="nb-tile-name">Asteroid Drift</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/jump-runner/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/jump-runner.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#09</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile wide" data-nb-card data-search="Neon Invaders Shoot &amp; Reflex Reflex Defend the line against a marching pixel formation that speeds up as you clear it. Medium">
+  <a class="nb-tile-link" href="/game/neon-invaders/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/neon-invaders.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Jump Runner</span>
+    <span class="nb-tile-name">Neon Invaders</span>
   </a>
 </article>
-<article class="nb-cabinet">
-  <a class="nb-cabinet-link" href="/game/beat-tap/">
-    <span class="nb-cabinet-media">
-      <img class="nb-cabinet-screen" src="/img/covers/beat-tap.webp" width="640" height="480" alt="" loading="eager" decoding="async">
-      <span class="nb-cabinet-no">#10</span>
-      <span class="nb-cabinet-hot"></span>
+<article class="nb-tile " data-nb-card data-search="Jump Runner Classic Arcade Classic Jump over cacti and duck under birds in a neon endless runner that keeps speeding up. Easy to learn">
+  <a class="nb-tile-link" href="/game/jump-runner/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/jump-runner.webp" width="640" height="480" alt="" loading="eager" decoding="async">
     </span>
-    <span class="nb-cabinet-name">Beat Tap</span>
+    <span class="nb-tile-name">Jump Runner</span>
+  </a>
+</article>
+<article class="nb-tile " data-nb-card data-search="Beat Tap Shoot &amp; Reflex Reflex Tap when the pink marker crosses the glowing target zone as it speeds up. Easy to learn">
+  <a class="nb-tile-link" href="/game/beat-tap/">
+    <span class="nb-tile-media">
+      <img class="nb-tile-img" src="/img/covers/beat-tap.webp" width="640" height="480" alt="" loading="eager" decoding="async">
+    </span>
+    <span class="nb-tile-name">Beat Tap</span>
   </a>
 </article>
 
   </div>
+  <p class="nb-empty" data-nb-empty hidden>No game matches that yet. Try “snake”, “brick” or “reflex”.</p>
 </section>
 
 <div class="ad-gap" aria-hidden="true"></div>
@@ -204,6 +237,7 @@ gtag('consent', 'default', {
   <span class="ad-label">Advertisement</span>
   <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
 </aside>
+<script type="application/json" id="nb-catalog">[{"slug":"paddle-pulse","name":"Paddle Pulse","cover":"/img/covers/paddle-pulse.webp","cat":"Ball & Brick"},{"slug":"brick-buster","name":"Brick Buster","cover":"/img/covers/brick-buster.webp","cat":"Ball & Brick"},{"slug":"neon-snake","name":"Neon Snake","cover":"/img/covers/neon-snake.webp","cat":"Classic Arcade"},{"slug":"sky-dodger","name":"Sky Dodger","cover":"/img/covers/sky-dodger.webp","cat":"Classic Arcade"},{"slug":"reflex-grid","name":"Reflex Grid","cover":"/img/covers/reflex-grid.webp","cat":"Shoot & Reflex"},{"slug":"flap-glide","name":"Flap Glide","cover":"/img/covers/flap-glide.webp","cat":"Classic Arcade"},{"slug":"asteroid-drift","name":"Asteroid Drift","cover":"/img/covers/asteroid-drift.webp","cat":"Shoot & Reflex"},{"slug":"neon-invaders","name":"Neon Invaders","cover":"/img/covers/neon-invaders.webp","cat":"Shoot & Reflex"},{"slug":"jump-runner","name":"Jump Runner","cover":"/img/covers/jump-runner.webp","cat":"Classic Arcade"},{"slug":"beat-tap","name":"Beat Tap","cover":"/img/covers/beat-tap.webp","cat":"Shoot & Reflex"}]</script>
 
 </main>
 <footer class="nb-footer">
