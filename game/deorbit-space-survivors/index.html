@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deorbit - Space Survivors — Free Space Roguelike</title>
+<meta name="description" content="Pilot a ship through space swarms in a fast 3D survivor roguelike: auto-fire weapons, XP upgrades, chests, minibosses and sector bosses.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/deorbit-space-survivors/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Deorbit - Space Survivors — Free Space Roguelike">
+<meta property="og:description" content="Pilot a ship through space swarms in a fast 3D survivor roguelike: auto-fire weapons, XP upgrades, chests, minibosses and sector bosses.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/deorbit-space-survivors/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/deorbit-space-survivors.webp">
+</head>
+<body class="page-game page-partner">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/#featured">Featured picks</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Deorbit - Space Survivors</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Playgama partner pick · Space Survival · Easy to pick up</p>
+  <h1 class="nb-cabhead-title">Deorbit - Space Survivors</h1>
+  <p class="nb-cabhead-lede">A 3D survivor-style space shooter: steer your ship, let auto-weapons fire, and draft upgrades between waves.</p>
+</header>
+
+<section class="game-stage nb-stage nb-partner-stage" aria-label="Play Deorbit - Space Survivors" data-nb-slug="deorbit-space-survivors" data-nb-partner="playgama">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Playgama partner game · Free to play</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="https://playgama.com/game/deorbit--space-survivors" target="_blank" rel="noopener">Open on Playgama <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="https://playgama.com/export/game/deorbit--space-survivors?clid=p_d7a9c07f-2e4a-47b2-b7d1-b69105ed49e3" title="Play Deorbit - Space Survivors online" loading="eager" allowfullscreen allow="fullscreen; autoplay; encrypted-media; gamepad; gyroscope; accelerometer; microphone; camera; screen-wake-lock; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="nb-stage-hint">This game is streamed from Playgama, our partner game network. Press &quot;Let&#x27;s Play!&quot; inside the frame to start; the game and any advertising inside the frame are delivered by Playgama under its own terms and privacy policy.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Deorbit - Space Survivors?</h2>
+<p>Deorbit - Space Survivors is a 3D survivor-style roguelike set in deep space. You steer one small ship through swarms of enemies that keep arriving from every side, and your weapons open fire on their own so your attention stays on movement.</p>
+<p>Defeated enemies drop XP orbs. Every level-up deals you a choice of three upgrade cards — damage, fire rate, drones and more — so each run builds into a different loadout. Chests opened with Iridium add bonus items, and the gold you keep after a run pays for permanent upgrades between attempts.</p>
+<p>There are six ships to unlock, plus drones and passive boosts to discover, spread across ten sectors and 100 waves. Minibosses guard the late waves and a sector boss waits at the end of each sector; beating it opens the next area to explore.</p>
+<p>What makes a run feel different every time is the card draft. A build that leans on drones plays like a slow-moving wall of fire, while a build that leans on speed and dash rewards threading between enemy swarms. Chests and minibosses appear on a predictable rhythm, so you always know when the next big fight is coming — the tension is in deciding whether your current setup is strong enough to survive it. Even when a run ends in a sector you have never reached, the gold you banked keeps the next ship just a little stronger.</p>
+</section>
+<section>
+<h2>How to Play Deorbit - Space Survivors &amp; Controls</h2>
+<p>Move with WASD or the arrow keys, or drag the touch joystick on a phone. Your ship fires automatically at enemies that come close, so steer toward XP orbs and away from incoming shots. Tap Dash to slip out of a cluster or cross a bullet pattern, and whenever the level-up cards appear, pause to read all three before picking one.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>W A S D / Arrow keys</td><td>Move your ship</td></tr><tr><td>Touch joystick (mobile)</td><td>Move your ship</td></tr><tr><td>Dash</td><td>Quick escape burst — on-screen button or its key</td></tr><tr><td>Automatic weapons</td><td>Your ship fires at nearby enemies on its own</td></tr><tr><td>Upgrade cards</td><td>Choose 1 of 3 whenever you level up</td></tr><tr><td>Chests</td><td>Open with Iridium for bonus items</td></tr></tbody>
+</table>
+<p>The sector boss is not a health bar to out-tank — it is a pattern to learn. Circle it at mid range, keep Dash ready for the sweeping attack, and let your auto-weapons chip away while you sweep up orbs in the gaps. A calm player beats a twitchy one in every sector.</p>
+</section>
+<section>
+<h2>Strategy Tips for Deorbit - Space Survivors</h2>
+<ul>
+<li><strong>Keep moving</strong>: standing still is the fastest way to get surrounded.</li>
+<li><strong>Grab XP when it is safe</strong>: orbs vanish if you die, so favour a gentle loop through the drop zone.</li>
+<li><strong>Diversify upgrades</strong>: one strong weapon plus drones and survivability beats stacking a single stat.</li>
+<li><strong>Hold Dash for emergencies</strong>: dodge sideways into a gap rather than straight back.</li>
+<li><strong>Buy permanent upgrades early</strong>: gold carries over, so spend it on the stats you miss most.</li>
+<li><strong>Learn the miniboss first</strong>: watch its tells for one wave before you commit to damage.</li>
+</ul>
+<p>Treat each run as research. The sector that felt impossible with a basic ship becomes routine once you have unlocked a second hull, a couple of drones and a few permanent upgrades.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Is Deorbit - Space Survivors free to play?</h3><p>Yes. It runs free in your browser with no download. Gold and unlocks are earned by playing, and progress is saved on your device.</p></div><div class="faq-item"><h3>Can I play on my phone?</h3><p>Yes. A touch joystick replaces the keyboard, and the upgrade cards are tap-friendly.</p></div><div class="faq-item"><h3>Do I have to aim?</h3><p>No. Your ship&#x27;s weapons fire automatically. Your job is to move, dodge attacks, collect XP and choose upgrades.</p></div><div class="faq-item"><h3>How long is a run?</h3><p>A full sector takes a few minutes, and even a failed run still pays gold toward permanent upgrades.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Deorbit - Space Survivors is developed by a Playgama partner studio and is embedded on NeonByte Arcade through the Playgama Partners network. The game, its artwork and any in-game advertising are served by Playgama and its studio; NeonByte Arcade does not host or modify the game files.</p>
+  <p class="attribution-meta"><strong>License:</strong> Playgama-Partner · <strong>Developer:</strong> Playgama partner studio · <strong>Source:</strong> Playgama Partners catalog — embedded iframe (not self-hosted) · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 25 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More Playgama partner picks">
+  <h2 class="nb-hall-title">More Playgama partner picks</h2>
+  <ul class="nb-feat-grid nb-feat-grid-related">
+    <li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/bike-stunt-game/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/bike-stunt-game.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Stunt Racing</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Bike Stunt Game</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/stickman-kombat-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/stickman-kombat-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Fighting</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Stickman Kombat 2D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/geometry-vibes-3d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/geometry-vibes-3d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Rhythm Arcade</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Geometry Vibes 3D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/tank-fury-boss-battle-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/tank-fury-boss-battle-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Tank Shooter</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Tank Fury: Boss Battle 2D</span>
+  </a>
+</li>
+
+  </ul>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Deorbit - Space Survivors", "description": "Pilot a ship through space swarms in a fast 3D survivor roguelike: auto-fire weapons, XP upgrades, chests, minibosses and sector bosses.", "url": "https://online-mini-games.github.io/game/deorbit-space-survivors/", "image": "https://online-mini-games.github.io/img/covers/deorbit-space-survivors.webp", "genre": "Space Survival", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "Playgama partner studio"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Deorbit - Space Survivors free to play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs free in your browser with no download. Gold and unlocks are earned by playing, and progress is saved on your device."}}, {"@type": "Question", "name": "Can I play on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A touch joystick replaces the keyboard, and the upgrade cards are tap-friendly."}}, {"@type": "Question", "name": "Do I have to aim?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your ship's weapons fire automatically. Your job is to move, dodge attacks, collect XP and choose upgrades."}}, {"@type": "Question", "name": "How long is a run?", "acceptedAnswer": {"@type": "Answer", "text": "A full sector takes a few minutes, and even a failed run still pays gold toward permanent upgrades."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Featured picks", "item": "https://online-mini-games.github.io/#featured"}, {"@type": "ListItem", "position": 3, "name": "Deorbit - Space Survivors", "item": "https://online-mini-games.github.io/game/deorbit-space-survivors/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

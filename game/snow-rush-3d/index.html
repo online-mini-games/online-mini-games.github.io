@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Rush 3D — Free Winter Sled Runner Game</title>
+<meta name="description" content="Ride a sled down endless icy tracks, dodge trees and snowmen, and race a friend in local two-player mode. Free online.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/snow-rush-3d/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Snow Rush 3D — Free Winter Sled Runner Game">
+<meta property="og:description" content="Ride a sled down endless icy tracks, dodge trees and snowmen, and race a friend in local two-player mode. Free online.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/snow-rush-3d/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/snow-rush-3d.webp">
+</head>
+<body class="page-game page-partner">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/#featured">Featured picks</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Snow Rush 3D</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Playgama partner pick · Sled Runner · Easy to learn</p>
+  <h1 class="nb-cabhead-title">Snow Rush 3D</h1>
+  <p class="nb-cabhead-lede">A fast 3D winter sled runner with single-player distance chasing and a split-screen two-player race.</p>
+</header>
+
+<section class="game-stage nb-stage nb-partner-stage nb-stage-wide" aria-label="Play Snow Rush 3D" data-nb-slug="snow-rush-3d" data-nb-partner="playgama">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Playgama partner game · Free to play</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="https://playgama.com/game/snow-rush-3d" target="_blank" rel="noopener">Open on Playgama <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="https://playgama.com/export/game/snow-rush-3d?clid=p_d7a9c07f-2e4a-47b2-b7d1-b69105ed49e3" title="Play Snow Rush 3D online" loading="eager" allowfullscreen allow="fullscreen; autoplay; encrypted-media; gamepad; gyroscope; accelerometer; microphone; camera; screen-wake-lock; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="nb-stage-hint">This game is streamed from Playgama, our partner game network. Press &quot;Let&#x27;s Play!&quot; inside the frame to start; the game and any advertising inside the frame are delivered by Playgama under its own terms and privacy policy.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Snow Rush 3D?</h2>
+<p>Snow Rush 3D is a winter endless runner on a sled. You ride down a snowy track that never ends, dodging trees, snowmen, barriers and other obstacles as the speed keeps climbing.</p>
+<p>Gifts collected along the way unlock new sleds. There are two ways to play: a single-player distance run, and a local two-player mode where a friend takes the second sled on the same device to see who travels further.</p>
+<p>The controls are deliberately tiny — left, right and jump — so the challenge comes from reading the track ahead at speed. Every run is short enough to try again straight away.</p>
+<p>Speed is the real antagonist: the track itself does not change much, but the faster you go, the less time you have to read what is coming. The two-player mode is the highlight — both sleds share one screen, so a friendly nudge at the right moment can send your rival into a tree. Gift unlocks give each run a small collectible goal, which means even a short attempt that ends early still feels like progress. Even the first few runs are a lesson in how far ahead you need to look at each new speed.</p>
+</section>
+<section>
+<h2>How to Play Snow Rush 3D &amp; Controls</h2>
+<p>Player one steers left and right with A and D and jumps with W or Space. In two-player mode, player two uses the Left and Right arrows to steer and the Up arrow to jump. On mobile only one-player mode is available: tap the left or right side of the screen to steer, and tap with two fingers to jump.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>A / D (Player 1)</td><td>Steer left and right</td></tr><tr><td>W / Space (Player 1)</td><td>Jump</td></tr><tr><td>Arrow keys (Player 2)</td><td>Left / right to steer, Up to jump</td></tr><tr><td>Mobile</td><td>Tap left or right to steer; tap with two fingers to jump (1 player only)</td></tr></tbody>
+</table>
+<p>Trees arrive in clusters, so the safest line is often the seam between two groups rather than the open-looking middle. Jumping clears the low barriers but trees still catch you, so steer first and jump second.</p>
+</section>
+<section>
+<h2>Strategy Tips for Snow Rush 3D</h2>
+<ul>
+<li><strong>Steer early</strong>: at speed, a small tap now is a big swerve later.</li>
+<li><strong>Do not jump trees</strong>: jump the barriers and steer around the trunks.</li>
+<li><strong>Two-player mode teaches you lines</strong>: watching a friend&#x27;s sled shows the safer gaps.</li>
+<li><strong>Collect gifts when they are on your line</strong>: they unlock sleds, so take the free ones.</li>
+<li><strong>Stay calm when it speeds up</strong>: the track widens in your head with practice.</li>
+<li><strong>Short runs, many tries</strong>: each attempt is a new chance at your best distance.</li>
+</ul>
+<p>Snow Rush 3D is the kind of game that turns one more try into twenty. Chase the gift unlocks, race a friend on one keyboard, and treat every crash as a map lesson.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Is Snow Rush 3D free?</h3><p>Yes, free to play in your browser with nothing to download.</p></div><div class="faq-item"><h3>Can two players play together?</h3><p>Yes. Local two-player mode puts both sleds on one screen: Player 1 uses A/D and W/Space, Player 2 uses the arrow keys.</p></div><div class="faq-item"><h3>Does it work on a phone?</h3><p>Yes, in single-player mode: tap left or right to steer and tap with two fingers to jump.</p></div><div class="faq-item"><h3>How do I unlock new sleds?</h3><p>Collect gifts along the run to unlock new sleds.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Snow Rush 3D is developed by a Playgama partner studio and is embedded on NeonByte Arcade through the Playgama Partners network. The game, its artwork and any in-game advertising are served by Playgama and its studio; NeonByte Arcade does not host or modify the game files.</p>
+  <p class="attribution-meta"><strong>License:</strong> Playgama-Partner · <strong>Developer:</strong> Playgama partner studio · <strong>Source:</strong> Playgama Partners catalog — embedded iframe (not self-hosted) · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 25 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More Playgama partner picks">
+  <h2 class="nb-hall-title">More Playgama partner picks</h2>
+  <ul class="nb-feat-grid nb-feat-grid-related">
+    <li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/bike-stunt-game/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/bike-stunt-game.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Stunt Racing</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Bike Stunt Game</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/deorbit-space-survivors/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/deorbit-space-survivors.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Space Survival</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Deorbit - Space Survivors</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/stickman-kombat-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/stickman-kombat-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Fighting</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Stickman Kombat 2D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/geometry-vibes-3d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/geometry-vibes-3d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Rhythm Arcade</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Geometry Vibes 3D</span>
+  </a>
+</li>
+
+  </ul>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Snow Rush 3D", "description": "Ride a sled down endless icy tracks, dodge trees and snowmen, and race a friend in local two-player mode. Free online.", "url": "https://online-mini-games.github.io/game/snow-rush-3d/", "image": "https://online-mini-games.github.io/img/covers/snow-rush-3d.webp", "genre": "Sled Runner", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "Playgama partner studio"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Snow Rush 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free to play in your browser with nothing to download."}}, {"@type": "Question", "name": "Can two players play together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Local two-player mode puts both sleds on one screen: Player 1 uses A/D and W/Space, Player 2 uses the arrow keys."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in single-player mode: tap left or right to steer and tap with two fingers to jump."}}, {"@type": "Question", "name": "How do I unlock new sleds?", "acceptedAnswer": {"@type": "Answer", "text": "Collect gifts along the run to unlock new sleds."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Featured picks", "item": "https://online-mini-games.github.io/#featured"}, {"@type": "ListItem", "position": 3, "name": "Snow Rush 3D", "item": "https://online-mini-games.github.io/game/snow-rush-3d/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

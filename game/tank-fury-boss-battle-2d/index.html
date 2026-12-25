@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tank Fury: Boss Battle 2D — Free Tank Shooter</title>
+<meta name="description" content="Command upgradable tanks, boost weapons and armour, and take down towering bosses in this 2D arcade tank shooter.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/tank-fury-boss-battle-2d/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Tank Fury: Boss Battle 2D — Free Tank Shooter">
+<meta property="og:description" content="Command upgradable tanks, boost weapons and armour, and take down towering bosses in this 2D arcade tank shooter.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/tank-fury-boss-battle-2d/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/tank-fury-boss-battle-2d.webp">
+</head>
+<body class="page-game page-partner">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/#featured">Featured picks</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Tank Fury: Boss Battle 2D</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Playgama partner pick · Tank Shooter · Boss patterns matter</p>
+  <h1 class="nb-cabhead-title">Tank Fury: Boss Battle 2D</h1>
+  <p class="nb-cabhead-lede">A side-on tank shooter where you upgrade your hull and gun, then grind down multi-phase boss machines.</p>
+</header>
+
+<section class="game-stage nb-stage nb-partner-stage nb-stage-wide" aria-label="Play Tank Fury: Boss Battle 2D" data-nb-slug="tank-fury-boss-battle-2d" data-nb-partner="playgama">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Playgama partner game · Free to play</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="https://playgama.com/game/tank-fury-boss-battle-2d" target="_blank" rel="noopener">Open on Playgama <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="https://playgama.com/export/game/tank-fury-boss-battle-2d?clid=p_d7a9c07f-2e4a-47b2-b7d1-b69105ed49e3" title="Play Tank Fury: Boss Battle 2D online" loading="eager" allowfullscreen allow="fullscreen; autoplay; encrypted-media; gamepad; gyroscope; accelerometer; microphone; camera; screen-wake-lock; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="nb-stage-hint">This game is streamed from Playgama, our partner game network. Press &quot;Let&#x27;s Play!&quot; inside the frame to start; the game and any advertising inside the frame are delivered by Playgama under its own terms and privacy policy.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Tank Fury: Boss Battle 2D?</h2>
+<p>Tank Fury: Boss Battle 2D is a side-scrolling arcade tank shooter built around one big opponent at a time. You drive a small tank across a 2D battlefield, dodge incoming shells and grind down a much larger boss machine.</p>
+<p>Between fights you upgrade your tank: guns, rate of fire, armour and special weapons. Bosses escalate in size and complexity, from heavy artillery platforms to flying gunships and layered machines whose weak points only open between attacks.</p>
+<p>Shots are physical: shells arc across the field, some explode on contact and others punch through light cover. The rhythm is dodge, punish, retreat, repeat — and the better you read a boss, the calmer the fight becomes.</p>
+<p>The tank roster matters as much as the upgrades: lighter machines dodge faster but hit softly, while heavy hulls trade speed for firepower and armour. Switching tanks between bosses is a good habit when you are stuck, because a boss that killed you with long-range artillery may be far easier with a shorter, more mobile gun. Coins are shared across the garage, so a little grinding on an easier boss is often the fastest route past a difficult one.</p>
+</section>
+<section>
+<h2>How to Play Tank Fury: Boss Battle 2D &amp; Controls</h2>
+<p>On a keyboard, A and D move your tank, W and S aim the turret up or down, and Space fires. On a phone, on-screen buttons do the same job. Upgrade your tank between battles, and watch each boss&#x27;s wind-up animation — every attack is telegraphed before it lands.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>A / D</td><td>Move your tank left and right</td></tr><tr><td>W / S</td><td>Aim the gun up or down</td></tr><tr><td>Space</td><td>Fire</td></tr><tr><td>On-screen buttons (mobile)</td><td>Move, aim and fire</td></tr><tr><td>Shop between fights</td><td>Upgrade weapons, defences and tanks</td></tr></tbody>
+</table>
+<p>Boss fights reward patience. Fire while you are safe, not while you are dodging; once you learn a boss&#x27;s pattern you will find a safe spot to stand in for each attack and a free window to return fire straight afterwards.</p>
+</section>
+<section>
+<h2>Strategy Tips for Tank Fury: Boss Battle 2D</h2>
+<ul>
+<li><strong>Read the wind-up</strong>: every boss attack has a tell — aim your turret during it, not before.</li>
+<li><strong>Upgrade fire rate early</strong>: more shots means shorter windows matter less.</li>
+<li><strong>Aim for weak points</strong>: armoured plates deflect shells, so shoot the glowing spots.</li>
+<li><strong>Keep moving after a shot</strong>: standing still invites the next volley.</li>
+<li><strong>Use the screen edges</strong>: a boss that fills the middle is easier to dodge from the side.</li>
+<li><strong>Bank coins first</strong>: one upgrade to your main gun carries you further than spreading money thin.</li>
+</ul>
+<p>Start with the default tank and put your first upgrades into the main gun and hull. Each boss is a pattern to memorise, not a damage race — once you know where to stand, the fight becomes a calm rhythm.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Is Tank Fury: Boss Battle 2D free?</h3><p>Yes, it is free to play in your browser with no download. Upgrades are bought with in-game currency.</p></div><div class="faq-item"><h3>Can I play on mobile?</h3><p>Yes. The game has on-screen controls for phones and tablets.</p></div><div class="faq-item"><h3>What does Space do?</h3><p>Fire. On desktop, A and D drive your tank and W and S angle the gun.</p></div><div class="faq-item"><h3>How do I beat a boss quickly?</h3><p>Learn its attack order, stay out of its fire while it winds up, and put every shot into the weak point during the recovery.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Tank Fury: Boss Battle 2D is developed by a Playgama partner studio and is embedded on NeonByte Arcade through the Playgama Partners network. The game, its artwork and any in-game advertising are served by Playgama and its studio; NeonByte Arcade does not host or modify the game files.</p>
+  <p class="attribution-meta"><strong>License:</strong> Playgama-Partner · <strong>Developer:</strong> Playgama partner studio · <strong>Source:</strong> Playgama Partners catalog — embedded iframe (not self-hosted) · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 25 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More Playgama partner picks">
+  <h2 class="nb-hall-title">More Playgama partner picks</h2>
+  <ul class="nb-feat-grid nb-feat-grid-related">
+    <li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/bike-stunt-game/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/bike-stunt-game.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Stunt Racing</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Bike Stunt Game</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/deorbit-space-survivors/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/deorbit-space-survivors.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Space Survival</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Deorbit - Space Survivors</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/stickman-kombat-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/stickman-kombat-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Fighting</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Stickman Kombat 2D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/geometry-vibes-3d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/geometry-vibes-3d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Rhythm Arcade</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Geometry Vibes 3D</span>
+  </a>
+</li>
+
+  </ul>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tank Fury: Boss Battle 2D", "description": "Command upgradable tanks, boost weapons and armour, and take down towering bosses in this 2D arcade tank shooter.", "url": "https://online-mini-games.github.io/game/tank-fury-boss-battle-2d/", "image": "https://online-mini-games.github.io/img/covers/tank-fury-boss-battle-2d.webp", "genre": "Tank Shooter", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "Playgama partner studio"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Tank Fury: Boss Battle 2D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free to play in your browser with no download. Upgrades are bought with in-game currency."}}, {"@type": "Question", "name": "Can I play on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game has on-screen controls for phones and tablets."}}, {"@type": "Question", "name": "What does Space do?", "acceptedAnswer": {"@type": "Answer", "text": "Fire. On desktop, A and D drive your tank and W and S angle the gun."}}, {"@type": "Question", "name": "How do I beat a boss quickly?", "acceptedAnswer": {"@type": "Answer", "text": "Learn its attack order, stay out of its fire while it winds up, and put every shot into the weak point during the recovery."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Featured picks", "item": "https://online-mini-games.github.io/#featured"}, {"@type": "ListItem", "position": 3, "name": "Tank Fury: Boss Battle 2D", "item": "https://online-mini-games.github.io/game/tank-fury-boss-battle-2d/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truck Slam — Free Monster Truck Battle Game</title>
+<meta name="description" content="Swing a spinning mace from a monster truck, smash rival trucks, collect cogs and upgrade your rig in single or two-player mode.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/truck-slam/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Truck Slam — Free Monster Truck Battle Game">
+<meta property="og:description" content="Swing a spinning mace from a monster truck, smash rival trucks, collect cogs and upgrade your rig in single or two-player mode.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/truck-slam/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/truck-slam.webp">
+</head>
+<body class="page-game page-partner">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/#featured">Featured picks</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Truck Slam</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Playgama partner pick · Monster Truck · Easy to learn</p>
+  <h1 class="nb-cabhead-title">Truck Slam</h1>
+  <p class="nb-cabhead-lede">A two-player monster-truck brawler: ram, jump and swing a spinning mace until one truck survives.</p>
+</header>
+
+<section class="game-stage nb-stage nb-partner-stage nb-stage-wide" aria-label="Play Truck Slam" data-nb-slug="truck-slam" data-nb-partner="playgama">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Playgama partner game · Free to play</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="https://playgama.com/game/truck-slam" target="_blank" rel="noopener">Open on Playgama <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="https://playgama.com/export/game/truck-slam?clid=p_d7a9c07f-2e4a-47b2-b7d1-b69105ed49e3" title="Play Truck Slam online" loading="eager" allowfullscreen allow="fullscreen; autoplay; encrypted-media; gamepad; gyroscope; accelerometer; microphone; camera; screen-wake-lock; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="nb-stage-hint">This game is streamed from Playgama, our partner game network. Press &quot;Let&#x27;s Play!&quot; inside the frame to start; the game and any advertising inside the frame are delivered by Playgama under its own terms and privacy policy.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Truck Slam?</h2>
+<p>Truck Slam is a monster-truck brawler with a twist: each truck swings a spinning mace. Two trucks, two maces, one survivor.</p>
+<p>In single-player you fight through a series of battles, collecting cogs and picking an upgrade after each win. Wheels, body and mace all improve, so the truck you drive into the next fight is meaner than the last.</p>
+<p>In two-player mode a friend takes the second truck on the same screen for a best-of-the-round duel. The physics are loose and funny: ramming, jumping and a well-timed mace swing can flip the other truck before it knows what happened.</p>
+<p>Each victory in single-player ends with an upgrade choice, so a long run becomes a story of its own: a truck that started with stock wheels and a battered mace turns into a monster with a huge weapon and a suspension that can jump over a rival. The arena physics are deliberately silly — trucks tip, bounce and flip — which means a well-timed jump often matters as much as the swing itself. In two-player mode the upgrades are shared context and the fights are short, so rematches come around faster than you expect. With a little practice the mace swings start landing where you mean them to, and the duels turn into proper contests.</p>
+</section>
+<section>
+<h2>How to Play Truck Slam &amp; Controls</h2>
+<p>Player one drives with A and D, jumps with Q, and swings the mace with S or Space. In two-player mode player two steers with the Left and Right arrows, jumps with the Up arrow and swings with the Down arrow or Enter. On mobile, on-screen buttons cover left, right, jump and swing.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>A / D (Player 1)</td><td>Drive left and right</td></tr><tr><td>Q (Player 1)</td><td>Jump</td></tr><tr><td>S / Space (Player 1)</td><td>Swing the mace</td></tr><tr><td>Arrow keys + Enter (Player 2)</td><td>Left / right to drive, Up to jump, Down or Enter to swing</td></tr><tr><td>On-screen buttons (mobile)</td><td>Left, right, jump and swing</td></tr></tbody>
+</table>
+<p>The mace is slow but hits hard, so do not swing it on cooldown. Close the distance, bait out the other truck&#x27;s swing, then hit them while the mace is winding back up. Jumping over a charging opponent and swinging down is the flashiest way to win a duel.</p>
+</section>
+<section>
+<h2>Strategy Tips for Truck Slam</h2>
+<ul>
+<li><strong>Bait the swing</strong>: wait for the enemy&#x27;s mace to miss, then counter.</li>
+<li><strong>Ram while they recover</strong>: a hit truck gets pushed and cannot swing immediately.</li>
+<li><strong>Upgrade the mace first</strong>: the weapon decides how many swings a fight lasts.</li>
+<li><strong>Jump the charge</strong>: a jump avoids a head-on ram and puts you on top of them.</li>
+<li><strong>Two-player</strong>: stay near the middle — the arena edge is where trucks get flipped.</li>
+<li><strong>Collect cogs every win</strong>: upgrades stack, so a long single-player run snowballs.</li>
+</ul>
+<p>Truck Slam is at its best in two-player mode with a friend on the same keyboard. It is loud, silly and quick, and the next round is always one button away.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Is Truck Slam free?</h3><p>Yes. It runs free in your browser with no download or sign-up.</p></div><div class="faq-item"><h3>Can two players play?</h3><p>Yes — local two-player mode gives each player a truck on the same screen.</p></div><div class="faq-item"><h3>What do cogs do?</h3><p>Cogs are the currency you collect from wins and spend on wheel, body and mace upgrades.</p></div><div class="faq-item"><h3>Does it work on a phone?</h3><p>Yes, with on-screen buttons for left, right, jump and swing.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Truck Slam is developed by a Playgama partner studio and is embedded on NeonByte Arcade through the Playgama Partners network. The game, its artwork and any in-game advertising are served by Playgama and its studio; NeonByte Arcade does not host or modify the game files.</p>
+  <p class="attribution-meta"><strong>License:</strong> Playgama-Partner · <strong>Developer:</strong> Playgama partner studio · <strong>Source:</strong> Playgama Partners catalog — embedded iframe (not self-hosted) · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 25 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More Playgama partner picks">
+  <h2 class="nb-hall-title">More Playgama partner picks</h2>
+  <ul class="nb-feat-grid nb-feat-grid-related">
+    <li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/bike-stunt-game/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/bike-stunt-game.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Stunt Racing</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Bike Stunt Game</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/deorbit-space-survivors/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/deorbit-space-survivors.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Space Survival</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Deorbit - Space Survivors</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/stickman-kombat-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/stickman-kombat-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Fighting</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Stickman Kombat 2D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/geometry-vibes-3d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/geometry-vibes-3d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Rhythm Arcade</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Geometry Vibes 3D</span>
+  </a>
+</li>
+
+  </ul>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Truck Slam", "description": "Swing a spinning mace from a monster truck, smash rival trucks, collect cogs and upgrade your rig in single or two-player mode.", "url": "https://online-mini-games.github.io/game/truck-slam/", "image": "https://online-mini-games.github.io/img/covers/truck-slam.webp", "genre": "Monster Truck", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "Playgama partner studio"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Truck Slam free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs free in your browser with no download or sign-up."}}, {"@type": "Question", "name": "Can two players play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — local two-player mode gives each player a truck on the same screen."}}, {"@type": "Question", "name": "What do cogs do?", "acceptedAnswer": {"@type": "Answer", "text": "Cogs are the currency you collect from wins and spend on wheel, body and mace upgrades."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with on-screen buttons for left, right, jump and swing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Featured picks", "item": "https://online-mini-games.github.io/#featured"}, {"@type": "ListItem", "position": 3, "name": "Truck Slam", "item": "https://online-mini-games.github.io/game/truck-slam/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowd Runner — Free One-Finger Runner Game</title>
+<meta name="description" content="Drag left and right to steer a jelly crowd through multiply gates, dodge saws and lasers, and climb the victory stairs.">
+<link rel="canonical" href="https://online-mini-games.github.io/game/crowd-runner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NeonByte Arcade">
+<meta property="og:title" content="Crowd Runner — Free One-Finger Runner Game">
+<meta property="og:description" content="Drag left and right to steer a jelly crowd through multiply gates, dodge saws and lasers, and climb the victory stairs.">
+<meta property="og:url" content="https://online-mini-games.github.io/game/crowd-runner/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function () {
+  if (window.location.hostname !== 'online-mini-games.github.io') { return; }
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKFNFZG9C8';
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-TKFNFZG9C8');
+})();
+</script>
+<meta property="og:image" content="https://online-mini-games.github.io/img/covers/crowd-runner.webp">
+</head>
+<body class="page-game page-partner">
+<a class="nb-skip" href="#main">Skip to main content</a>
+<div class="nb-consent" id="nb-consent" role="region" aria-label="Cookie choices" hidden>
+  <div class="nb-consent-in">
+    <p><strong>Your privacy choices.</strong> We store only what is needed to remember this choice. If you accept, we may also use optional analytics and advertising cookies, including Google AdSense cookies, to keep our free arcade cabinets running. Read the <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="nb-consent-btns">
+      <button type="button" class="nb-key" data-consent-choice="essential">ESSENTIAL ONLY</button>
+      <button type="button" class="nb-key nb-key-cyan" data-consent-choice="all">ACCEPT ALL</button>
+    </div>
+  </div>
+</div>
+
+<header class="nb-top">
+  <div class="nb-top-in">
+    <button type="button" class="nb-icobtn" data-nb-drawer-toggle aria-controls="nb-drawer" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="nb-brand" href="/" aria-label="NeonByte Arcade home">
+      <img class="nb-brand-logo" src="/img/logo.svg" alt="" width="28" height="28">
+      <span class="nb-brand-name">NeonByte<span class="nb-brand-sub">Arcade</span></span>
+    </a>
+    <div class="nb-top-actions">
+      <button type="button" class="nb-lanesbtn" data-nb-lanes-toggle aria-controls="nb-lanes" aria-expanded="false" aria-label="Browse categories">
+        <span class="nb-lanesbtn-label">Lanes</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="nb-icobtn" data-nb-search-toggle aria-controls="nb-search" aria-expanded="false" aria-label="Search games">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <form class="nb-search" id="nb-search" role="search" hidden data-nb-search-form>
+    <input class="nb-search-input" type="search" name="q" placeholder="Search arcade games" aria-label="Search games" autocomplete="off" spellcheck="false" data-nb-search>
+    <button type="button" class="nb-search-clear" data-nb-search-clear aria-label="Clear search">×</button>
+  </form>
+  <div class="nb-lanes" id="nb-lanes" hidden>
+    <nav class="nb-lanes-nav" aria-label="Quick categories">
+      <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+      <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+      <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+    </nav>
+  </div>
+</header>
+
+<nav id="nb-drawer" class="nb-drawer" aria-label="Site navigation" hidden>
+  <a class="nb-lane-link" href="/#games"><span class="nb-lane-num">00</span><span class="nb-lane-name">All games</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/category/classic-arcade/"><span class="nb-lane-num">01</span><span class="nb-lane-name">Classic Arcade</span><span class="nb-lane-count">15</span></a>
+<a class="nb-lane-link" href="/category/ball-and-brick/"><span class="nb-lane-num">02</span><span class="nb-lane-name">Ball &amp; Brick</span><span class="nb-lane-count">8</span></a>
+<a class="nb-lane-link" href="/category/shoot-and-reflex/"><span class="nb-lane-num">03</span><span class="nb-lane-name">Shoot &amp; Reflex</span><span class="nb-lane-count">15</span></a>
+
+  <a class="nb-lane-link" href="/about/"><span class="nb-lane-num">A1</span><span class="nb-lane-name">About</span><span class="nb-lane-count"></span></a>
+  <a class="nb-lane-link" href="/contact/"><span class="nb-lane-num">A2</span><span class="nb-lane-name">Contact</span><span class="nb-lane-count"></span></a>
+</nav>
+
+<main id="main" class="nb-main">
+<nav class="nb-crumbs" aria-label="Breadcrumb"><a class="nb-crumb" href="/">Home</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<a class="nb-crumb" href="/#featured">Featured picks</a><span class="nb-crumb-slash" aria-hidden="true">//</span>
+<span class="nb-crumb nb-crumb-now" aria-current="page">Crowd Runner</span>
+</nav>
+
+<header class="nb-cabhead">
+  <p class="nb-cabhead-code">Playgama partner pick · Crowd Runner · Easy to learn</p>
+  <h1 class="nb-cabhead-title">Crowd Runner</h1>
+  <p class="nb-cabhead-lede">A one-finger runner about growing a tiny crowd into an army and steering it past traps.</p>
+</header>
+
+<section class="game-stage nb-stage nb-partner-stage" aria-label="Play Crowd Runner" data-nb-slug="crowd-runner" data-nb-partner="playgama">
+  <div class="nb-stage-bar">
+    <span class="nb-stage-tag">Playgama partner game · Free to play</span>
+    <button type="button" class="nb-key" data-game-reload>Restart</button>
+    <a class="nb-key" href="https://playgama.com/game/crowd-runner" target="_blank" rel="noopener">Open on Playgama <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="game-frame">
+    <iframe src="https://playgama.com/export/game/crowd-runner?clid=p_d7a9c07f-2e4a-47b2-b7d1-b69105ed49e3" title="Play Crowd Runner online" loading="eager" allowfullscreen allow="fullscreen; autoplay; encrypted-media; gamepad; gyroscope; accelerometer; microphone; camera; screen-wake-lock; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="nb-stage-hint">This game is streamed from Playgama, our partner game network. Press &quot;Let&#x27;s Play!&quot; inside the frame to start; the game and any advertising inside the frame are delivered by Playgama under its own terms and privacy policy.</p>
+</section>
+
+<article id="game-article" class="nb-article">
+<section>
+<h2>What Is Crowd Runner?</h2>
+<p>Crowd Runner is a one-finger runner with a simple, satisfying loop: start with a handful of tiny jelly runners, steer them down a track, and choose gates that multiply or add to the crowd.</p>
+<p>The track is not a straight line. Sliding saws, swinging hammers, falling crushers, flame jets, sweeping lasers, boulders and TNT all take a bite out of your crowd. None of them can end a run on its own, but together they shrink the number you bring to the finish.</p>
+<p>At the end, your runners pile up the victory stairs: the more you have, the higher they climb and the bigger the coin payout. Boss levels turn the crowd into a charge — bring enough runners and the boss goes down.</p>
+<p>The upgrade tree is what keeps runs feeling productive even when you only make it halfway: a larger starting crowd, better coin multipliers and cheaper one-run boosts all stack up over time. Boss levels change the question from how many runners can you keep to whether you can carry enough through the entire track to bring the boss down. Those runs are where the multiplication gates pay off — arrive with a few hundred jelly runners and the victory staircase becomes a very satisfying slide.</p>
+</section>
+<section>
+<h2>How to Play Crowd Runner &amp; Controls</h2>
+<p>Hold and drag anywhere on the screen to steer the crowd left and right; there is nothing else to press. Read both gates before you commit: green gates add or multiply runners, red gates subtract or divide. Coins buy permanent upgrades and one-run boosts.</p>
+<table class="controls-table">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><td>Hold and drag anywhere</td><td>Steer the crowd left and right — there is nothing else to press</td></tr><tr><td>Green gates</td><td>Add or multiply your runners</td></tr><tr><td>Red gates</td><td>Subtract or divide your runners</td></tr><tr><td>Hazards</td><td>Saws, hammers, crushers, flames, lasers, boulders and TNT</td></tr><tr><td>Coins</td><td>Buy permanent upgrades and one-run boosts</td></tr></tbody>
+</table>
+<p>Whenever a green multiplication gate sits beside a red subtraction gate, the decision is not close. The tricky moments are when both paths are green: take the safer lane if your crowd is already large, and gamble on the multiply gate only when a big crowd can afford the losses ahead.</p>
+</section>
+<section>
+<h2>Strategy Tips for Crowd Runner</h2>
+<ul>
+<li><strong>Read gates early</strong>: you can see both choices a second before you reach them.</li>
+<li><strong>Protect a large crowd</strong>: after a x3 gate, steer wide of saws and hammers rather than chasing extra runners.</li>
+<li><strong>Take the green +20 early</strong>: flat additions matter most when your crowd is tiny.</li>
+<li><strong>Wait for the gap</strong>: hazards run on a rhythm — pause at the edge for one beat and slip through.</li>
+<li><strong>Boss levels</strong>: hoard runners before the final stretch, because the boss only checks your headcount.</li>
+<li><strong>Spend coins on coin gain and starting crowd first</strong>: both compound over every run.</li>
+</ul>
+<p>Crowd Runner is easy to pick up and surprisingly strategic once the track speeds up. Aim for one big crowd rather than a perfect line — the victory stairs only care how many jelly runners made it up with you.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="nb-faq"><div class="faq-item"><h3>Is Crowd Runner free to play?</h3><p>Yes. It runs free in your browser, and upgrades are bought with the coins you earn on each run.</p></div><div class="faq-item"><h3>How do I steer?</h3><p>Hold and drag anywhere on the screen. There are no separate jump or action buttons.</p></div><div class="faq-item"><h3>Do red gates end the run?</h3><p>No gate ends a run by itself, but they can leave you with too few runners to beat a boss or climb high.</p></div><div class="faq-item"><h3>Can I play on a phone?</h3><p>Yes — the whole game is designed for one-thumb touch play.</p></div></div>
+
+</section>
+<section>
+<h2>License &amp; Attribution</h2>
+<div class="nb-credit">
+  <p class="attribution">Crowd Runner is developed by a Playgama partner studio and is embedded on NeonByte Arcade through the Playgama Partners network. The game, its artwork and any in-game advertising are served by Playgama and its studio; NeonByte Arcade does not host or modify the game files.</p>
+  <p class="attribution-meta"><strong>License:</strong> Playgama-Partner · <strong>Developer:</strong> Playgama partner studio · <strong>Source:</strong> Playgama Partners catalog — embedded iframe (not self-hosted) · <strong>Released:</strong> 2026</p>
+  <p class="attribution-links">Read our <a href="/about/">editorial and licensing standards</a> or see our <a href="/dmca/">DMCA &amp; copyright policy</a>.</p>
+</div>
+
+</section>
+
+<p class="byline">Written and tested by the NeonByte Arcade editorial team. Last reviewed 25 December 2026.</p>
+
+</article>
+
+<div class="ad-gap" aria-hidden="true"></div>
+<aside class="ad-slot ad-slot--reserved" aria-label="Advertisement" data-ad-status="reserved">
+  <span class="ad-label">Advertisement</span>
+  <p class="ad-note">Ad space is reserved here. No advertising scripts are loaded while this site is under review.</p>
+</aside>
+
+<section class="nb-more" aria-label="More Playgama partner picks">
+  <h2 class="nb-hall-title">More Playgama partner picks</h2>
+  <ul class="nb-feat-grid nb-feat-grid-related">
+    <li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/bike-stunt-game/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/bike-stunt-game.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Stunt Racing</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Bike Stunt Game</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/deorbit-space-survivors/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/deorbit-space-survivors.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Space Survival</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Deorbit - Space Survivors</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/stickman-kombat-2d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/stickman-kombat-2d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Fighting</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Stickman Kombat 2D</span>
+  </a>
+</li>
+<li class="nb-feat-cell">
+  <a class="nb-feat-link" href="/game/geometry-vibes-3d/">
+    <span class="nb-feat-media">
+      <img class="nb-feat-img" src="/img/covers/geometry-vibes-3d.webp" width="640" height="360" alt="" loading="eager" decoding="async">
+      <span class="nb-feat-tag">Rhythm Arcade</span>
+      <span class="nb-feat-go" aria-hidden="true">▶</span>
+    </span>
+    <span class="nb-feat-name">Geometry Vibes 3D</span>
+  </a>
+</li>
+
+  </ul>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Crowd Runner", "description": "Drag left and right to steer a jelly crowd through multiply gates, dodge saws and lasers, and climb the victory stairs.", "url": "https://online-mini-games.github.io/game/crowd-runner/", "image": "https://online-mini-games.github.io/img/covers/crowd-runner.webp", "genre": "Crowd Runner", "gamePlatform": ["Web browser", "Mobile web browser"], "operatingSystem": "Any modern browser (HTML5)", "applicationCategory": "Game", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NeonByte Arcade", "url": "https://online-mini-games.github.io/"}, "author": {"@type": "Organization", "name": "Playgama partner studio"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Crowd Runner free to play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs free in your browser, and upgrades are bought with the coins you earn on each run."}}, {"@type": "Question", "name": "How do I steer?", "acceptedAnswer": {"@type": "Answer", "text": "Hold and drag anywhere on the screen. There are no separate jump or action buttons."}}, {"@type": "Question", "name": "Do red gates end the run?", "acceptedAnswer": {"@type": "Answer", "text": "No gate ends a run by itself, but they can leave you with too few runners to beat a boss or climb high."}}, {"@type": "Question", "name": "Can I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the whole game is designed for one-thumb touch play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://online-mini-games.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Featured picks", "item": "https://online-mini-games.github.io/#featured"}, {"@type": "ListItem", "position": 3, "name": "Crowd Runner", "item": "https://online-mini-games.github.io/game/crowd-runner/"}]}</script>
+
+</main>
+<footer class="nb-footer">
+  <div class="nb-footer-in">
+    <div class="nb-footer-about">
+      <p class="nb-footer-brand">NeonByte Arcade</p>
+      <p>NeonByte Arcade builds original, lightning-fast HTML5 arcade games — one screen, one clear goal, instant restart — with quick guides on every page and nothing to install.</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Lanes">
+      <p class="nb-footer-title">LANES</p>
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/#games">All cabinets</a></li>
+        <li><a href="/category/classic-arcade/">Classic Arcade</a></li>
+<li><a href="/category/ball-and-brick/">Ball &amp; Brick</a></li>
+<li><a href="/category/shoot-and-reflex/">Shoot &amp; Reflex</a></li>
+
+      </ul>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Legal">
+      <p class="nb-footer-title">SERVICE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/dmca/">DMCA &amp; Copyright</a></li>
+        <li><button type="button" class="nb-footer-btn" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="nb-footer-base">
+    <p>© 2026 NeonByte Arcade · Original HTML5 cabinets built in-house · <a href="/ads.txt">ads.txt</a></p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+
+</body>
+</html>
