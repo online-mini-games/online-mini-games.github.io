@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Light Cycles — playable game</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070D12;font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;color:#EAF6FF;-webkit-user-select:none;user-select:none;touch-action:none}
+#lc-shell{position:fixed;inset:0;overflow:hidden;background:#070D12}
+#lc-bar{position:absolute;top:0;left:0;right:0;height:38px;z-index:20;display:flex;align-items:center;gap:6px;padding:5px 8px;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,18,.85),rgba(7,13,18,0))}
+.lc-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid rgba(37,244,228,.55);border-radius:4px;background:rgba(7,13,18,.72);color:#25F4E4;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+.lc-tag b{font-size:.78rem;letter-spacing:.04em;color:#EAF6FF}
+.lc-name{max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+.lc-push{flex:1}
+#lc-bar button{pointer-events:auto;border:1px solid rgba(37,244,228,.55);border-radius:4px;padding:5px 7px;font:inherit;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,13,18,.72);color:#25F4E4;cursor:pointer;min-height:26px;line-height:1}
+#lc-bar button:active{transform:translateY(1px)}
+#muteBtn{padding:4px 6px;font-size:.82rem}
+#lc-stage{position:absolute;top:38px;left:0;right:0;bottom:52px;overflow:hidden}
+#lc-stage canvas{position:absolute;display:block}
+#lc-pad{position:absolute;bottom:0;left:0;right:0;height:52px;z-index:20;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px}
+#lc-pad button{border:1px solid rgba(37,244,228,.55);border-radius:5px;padding:7px 0;width:54px;font:inherit;font-size:.95rem;font-weight:700;background:rgba(7,13,18,.82);color:#25F4E4;cursor:pointer;min-height:40px}
+#lc-pad button:active{transform:translateY(1px);background:rgba(37,244,228,.18)}
+#overlay,#pauseOverlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:62px 18px 24px;background:radial-gradient(circle at 50% 38%,rgba(14,34,48,.95),rgba(7,13,18,.98))}
+#overlay.hide{display:none}
+#overlay h1{margin:0;font-size:clamp(1.6rem,5.4vw,2.3rem);line-height:1.02;letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 18px rgba(37,244,228,.65)}
+#overlay p{margin:0;max-width:470px;font-size:.86rem;line-height:1.5;color:#A6EEF5}
+.lc-start{border:0;border-radius:6px;padding:13px 30px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:#FF3D9A;color:#FFFFFF;box-shadow:0 0 22px rgba(255,61,154,.55)}
+.lc-start:active{transform:scale(.96)}
+#pauseOverlay{display:none;background:rgba(4,8,14,.78);color:#fff}
+#pauseOverlay.show{display:flex}
+#pauseOverlay strong{font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:#25F4E4}
+body.cover #lc-bar,body.cover #lc-pad{display:none}
+body.cover #lc-stage{top:0;bottom:0}
+@media (max-width:470px){.lc-name{display:none}.lc-tag{padding:3px 5px;font-size:.5rem;letter-spacing:.06em}.lc-tag b{font-size:.66rem}#lc-bar{gap:4px;padding:4px 6px}#lc-bar button{padding:4px 5px;font-size:.5rem;letter-spacing:.04em}#lc-pad{gap:4px}#lc-pad button{width:48px}}
+</style>
+</head>
+<body>
+<div id="lc-shell">
+  <div id="lc-stage"><canvas id="cv" aria-label="Light Cycles arena"></canvas></div>
+  <div id="lc-bar">
+    <span class="lc-tag lc-name">Light Cycles</span>
+    <span class="lc-tag">Score <b id="score">0</b></span>
+    <span class="lc-tag">Best <b id="best">0</b></span>
+    <span class="lc-tag">Rounds <b id="roundHud">0-0</b></span>
+    <span class="lc-push"></span>
+    <button type="button" id="muteBtn" aria-label="Toggle sound" aria-pressed="false">🔊</button>
+    <button type="button" id="pauseBtn">Pause</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="lc-pad">
+    <button type="button" id="cL" aria-label="Turn left">◀</button>
+    <button type="button" id="cU" aria-label="Turn up">▲</button>
+    <button type="button" id="cD" aria-label="Turn down">▼</button>
+    <button type="button" id="cR" aria-label="Turn right">▶</button>
+  </div>
+  <div id="overlay">
+    <h1>Light Cycles</h1>
+    <p>Your glowing bike never stops. Steer with the arrows or WASD, grab golden orbs and force the rival bike into a wall or a trail. First to three rounds wins the grid.</p>
+    <button type="button" id="startBtn" class="lc-start">Start</button>
+  </div>
+  <div id="pauseOverlay"><strong>Paused</strong><button type="button" id="resumeBtn" class="lc-start">Resume</button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var W=640,H=400;
+var $=function(id){return document.getElementById(id)};
+var cv=$('cv'), ctx=cv.getContext('2d');
+var stageEl=$('lc-stage'), scoreEl=$('score'), bestEl=$('best'), roundEl=$('roundHud');
+var overlayEl=$('overlay'), pauseOverlayEl=$('pauseOverlay'), pauseBtn=$('pauseBtn'), muteBtn=$('muteBtn');
+var cover = location.search.indexOf('cover=1')>=0;
+if(cover){ document.body.classList.add('cover'); }
+
+/* ---------- sound: NeonByte 8-bit square / saw ---------- */
+var muted=false; try{ muted = localStorage.getItem('sfx_muted')==='1'; }catch(e){}
+muteBtn.textContent = muted ? '🔇' : '🔊';
+muteBtn.setAttribute('aria-pressed', muted?'true':'false');
+var AC=window.AudioContext||window.webkitAudioContext, actx=null;
+function ensureAudio(){
+  if(muted) return null;
+  try{
+    if(!actx && AC){ actx=new AC(); }
+    if(actx){ if(actx.state==='suspended'){ var pr=actx.resume(); if(pr&&pr.catch) pr.catch(function(){}); } return actx; }
+  }catch(e){}
+  return null;
+}
+function tone(freq,dur,type,vol,delay,slide){
+  var a=ensureAudio(); if(!a) return;
+  try{
+    var t=a.currentTime+(delay||0);
+    var o=a.createOscillator(), g=a.createGain();
+    o.type=type||'square';
+    o.frequency.setValueAtTime(freq,t);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(20,slide), t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol||0.1), t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t+dur+0.04);
+  }catch(e){}
+}
+function noise(dur,vol){
+  var a=ensureAudio(); if(!a) return;
+  try{
+    var len=Math.floor(a.sampleRate*dur), buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-i/len); }
+    var src=a.createBufferSource(); src.buffer=buf;
+    var g=a.createGain(); g.gain.value=vol||0.08; src.connect(g); g.connect(a.destination); src.start();
+  }catch(e){}
+}
+var sfx={
+  tap:function(){ tone(660,0.04,'square',0.05); },
+  turn:function(){ tone(520,0.045,'square',0.05,0,620); },
+  orb:function(){ tone(880,0.08,'square',0.1,0); tone(1320,0.1,'square',0.08,0.05); },
+  crash:function(){ tone(220,0.25,'sawtooth',0.16,0,70); noise(0.22,0.14); },
+  win:function(){ [523,659,784,1047].forEach(function(f,i){ tone(f,0.14,'square',0.1,i*0.07); }); },
+  lose:function(){ tone(300,0.2,'sawtooth',0.12,0,120); tone(180,0.34,'square',0.1,0.16,80); }
+};
+muteBtn.addEventListener('click',function(){
+  muted=!muted;
+  try{ localStorage.setItem('sfx_muted', muted?'1':'0'); }catch(e){}
+  muteBtn.textContent = muted?'🔇':'🔊';
+  muteBtn.setAttribute('aria-pressed', muted?'true':'false');
+  if(!muted) sfx.tap();
+});
+['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev, function(){ ensureAudio(); }, {passive:true}); });
+
+function fit(){
+  var r=stageEl.getBoundingClientRect();
+  var sc=Math.min(r.width/W, r.height/H);
+  var w=Math.max(1,Math.floor(W*sc)), h=Math.max(1,Math.floor(H*sc));
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.style.left=Math.floor((r.width-w)/2)+'px'; cv.style.top=Math.floor((r.height-h)/2)+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',fit);
+
+/* ---------- arena ---------- */
+var COLS=40, ROWS=25, CELL=16; // 640x400
+var DXY=[[1,0],[-1,0],[0,1],[0,-1]]; // 0 right, 1 left, 2 down, 3 up
+var OPP=[1,0,3,2];
+var state='idle', paused=false, score=0, wins=0, losses=0, round=1, time=0;
+var occ=[], trailP=[], trailA=[], orbs=[], orbT=0;
+var P={x:5,y:12,dir:0,alive:true}, A={x:34,y:12,dir:1,alive:true};
+var pendingDir=0, tickT=0, tickEvery=0.085, bannerT=0, bannerMsg='', bannerSub='', particles=[], last=0, shake=0;
+var best=0; try{ best=Number(localStorage.getItem('gx_light-cycles_best')||0)||0; }catch(e){}
+bestEl.textContent=best;
+
+function setScore(v){ score=v; scoreEl.textContent=v; if(v>best){ best=v; try{ localStorage.setItem('gx_light-cycles_best',String(v)); }catch(e){} } bestEl.textContent=best; }
+function addScore(v){ setScore(score+v); }
+function setPaused(v){ paused=!!v; pauseOverlayEl.classList.toggle('show',paused); pauseBtn.textContent=paused?'Resume':'Pause'; }
+pauseBtn.addEventListener('click', function(){ sfx.tap(); setPaused(!paused); });
+$('resumeBtn').addEventListener('click', function(){ sfx.tap(); setPaused(false); });
+$('restartBtn').addEventListener('click', function(){ sfx.tap(); startGame(); });
+$('startBtn').addEventListener('click', function(){ sfx.tap(); startGame(); });
+
+function emptyOcc(){ var o=[]; for(var y=0;y<ROWS;y++){ var row=[]; for(var x=0;x<COLS;x++) row.push(0); o.push(row); } return o; }
+function resetRound(){
+  occ=emptyOcc(); trailP=[]; trailA=[]; orbs=[]; orbT=0.4;
+  P={x:5,y:12,dir:0,alive:true}; A={x:34,y:12,dir:1,alive:true};
+  pendingDir=0; tickT=0; tickEvery=0.085;
+  occ[P.y][P.x]=1; occ[A.y][A.x]=2;
+  trailP.push({x:P.x,y:P.y}); trailA.push({x:A.x,y:A.y});
+  state='play';
+}
+function startGame(){
+  score=0; setScore(0); wins=0; losses=0; round=1; roundEl.textContent='0-0';
+  particles=[]; bannerT=0;
+  overlayEl.classList.add('hide'); setPaused(false);
+  resetRound();
+}
+function safeCell(x,y){ return x>=0 && x<COLS && y>=0 && y<ROWS && occ[y][x]===0; }
+function floodSize(sx,sy,limit){
+  if(!safeCell(sx,sy)) return 0;
+  var seen={}, st=[[sx,sy]], n=0; seen[sy*COLS+sx]=1;
+  while(st.length && n<limit){
+    var cur=st.pop(); n++;
+    for(var d=0;d<4;d++){
+      var nx=cur[0]+DXY[d][0], ny=cur[1]+DXY[d][1], key=ny*COLS+nx;
+      if(nx<0||nx>=COLS||ny<0||ny>=ROWS) continue;
+      if(seen[key]||occ[ny][nx]) continue;
+      seen[key]=1; st.push([nx,ny]);
+    }
+  }
+  return n;
+}
+function aiChoose(){
+  var opts=[A.dir, (A.dir+2)%4, (A.dir+3)%4];
+  // prefer heading toward nearest orb
+  var tx=null, ty=null, bestD=1e9;
+  for(var i=0;i<orbs.length;i++){ var d=Math.abs(orbs[i].x-A.x)+Math.abs(orbs[i].y-A.y); if(d<bestD){ bestD=d; tx=orbs[i].x; ty=orbs[i].y; } }
+  var bestScore=-1e9, pick=A.dir;
+  for(var k=0;k<opts.length;k++){
+    var dir=opts[k];
+    var nx=A.x+DXY[dir][0], ny=A.y+DXY[dir][1];
+    if(!safeCell(nx,ny)) continue;
+    // avoid stepping into the player's next cell
+    var pnx=P.x+DXY[P.dir][0], pny=P.y+DXY[P.dir][1];
+    var pen=(nx===pnx && ny===pny) ? 1000 : 0;
+    var space=floodSize(nx,ny,120);
+    var toward=0;
+    if(tx!==null){ var before=Math.abs(A.x-tx)+Math.abs(A.y-ty); var after=Math.abs(nx-tx)+Math.abs(ny-ty); toward=(before-after)*3; }
+    var sc=space + toward - pen + Math.random()*2;
+    if(sc>bestScore){ bestScore=sc; pick=dir; }
+  }
+  return pick;
+}
+function spawnOrb(){
+  if(orbs.length>=3) return;
+  for(var tries=0;tries<40;tries++){
+    var x=Math.floor(Math.random()*COLS), y=Math.floor(Math.random()*ROWS);
+    if(!occ[y][x]){ orbs.push({x:x,y:y}); return; }
+  }
+}
+function tick(){
+  // player direction
+  if(pendingDir!==P.dir && pendingDir!==OPP[P.dir]) P.dir=pendingDir;
+  var adir=aiChoose(); A.dir=adir;
+  var pnx=P.x+DXY[P.dir][0], pny=P.y+DXY[P.dir][1];
+  var anx=A.x+DXY[A.dir][0], any=A.y+DXY[A.dir][1];
+  var pDead = !safeCell(pnx,pny);
+  var aDead = !safeCell(anx,any);
+  if(pnx===anx && pny===any){ pDead=true; aDead=true; }
+  if(pnx===A.x && pny===A.y && anx===P.x && any===P.y){ pDead=true; aDead=true; }
+  // move (if alive)
+  if(!pDead){ P.x=pnx; P.y=pny; occ[P.y][P.x]=1; trailP.push({x:P.x,y:P.y}); addScore(1); }
+  if(!aDead){ A.x=anx; A.y=any; occ[A.y][A.x]=2; trailA.push({x:A.x,y:A.y}); }
+  // orbs
+  for(var i=orbs.length-1;i>=0;i--){
+    if(!pDead && orbs[i].x===P.x && orbs[i].y===P.y){
+      orbs.splice(i,1); addScore(15); sfx.orb();
+      for(var b=0;b<8;b++) burst(P.x*CELL+8, P.y*CELL+8, '#FFE93D');
+    } else if(!aDead && orbs[i].x===A.x && orbs[i].y===A.y){
+      orbs.splice(i,1);
+    }
+  }
+  if(pDead || aDead) endRound(pDead, aDead);
+}
+function endRound(pDead, aDead){
+  state='clear'; bannerT=1.5;
+  if(aDead && !pDead){
+    wins++; roundEl.textContent=wins+'-'+losses;
+    bannerMsg='ROUND WON!'; bannerSub='+100';
+    addScore(100); sfx.win();
+    P.alive=true;
+    for(var i=0;i<20;i++) burst(A.x*CELL+8, A.y*CELL+8, '#FF3D9A');
+  } else if(pDead && !aDead){
+    losses++; roundEl.textContent=wins+'-'+losses;
+    bannerMsg='ROUND LOST'; bannerSub=wins+' - '+losses;
+    sfx.crash(); shake=0.4;
+    for(var j=0;j<20;j++) burst(P.x*CELL+8, P.y*CELL+8, '#25F4E4');
+  } else {
+    bannerMsg='DOUBLE CRASH'; bannerSub='Replay the round';
+    sfx.crash(); shake=0.4;
+  }
+  round++;
+}
+function matchOver(){
+  state='over';
+  var playerWon = wins>=3;
+  overlayEl.querySelector('h1').textContent = playerWon ? 'Grid Champion!' : 'Rival Takes the Grid';
+  overlayEl.querySelector('p').textContent = 'Final score '+score+' after '+(round-1)+' rounds ('+wins+' wins, '+losses+' losses). Press Play again for a fresh best-of-five.';
+  $('startBtn').textContent='Play again';
+  overlayEl.classList.remove('hide');
+  if(playerWon) sfx.win(); else sfx.lose();
+}
+function burst(x,y,color){
+  particles.push({x:x,y:y,vx:(Math.random()-0.5)*200,vy:(Math.random()-0.5)*200,life:0.55,max:0.55,c:color,s:2+Math.random()*2.4});
+}
+
+/* ---------- input ---------- */
+function setDir(d){
+  if(state!=='play'||paused) return;
+  if(d!==OPP[P.dir] && d!==P.dir){ pendingDir=d; sfx.turn(); }
+}
+window.addEventListener('keydown', function(e){
+  var k=e.key;
+  if(k==='ArrowLeft'||k==='a'||k==='A'){ setDir(1); e.preventDefault(); }
+  else if(k==='ArrowRight'||k==='d'||k==='D'){ setDir(0); e.preventDefault(); }
+  else if(k==='ArrowUp'||k==='w'||k==='W'){ setDir(3); e.preventDefault(); }
+  else if(k==='ArrowDown'||k==='s'||k==='S'){ setDir(2); e.preventDefault(); }
+});
+function bindDir(id, d){ $(id).addEventListener('click', function(){ sfx.tap(); setDir(d); }); }
+bindDir('cL', 1); bindDir('cR', 0); bindDir('cU', 3); bindDir('cD', 2);
+
+/* ---------- update ---------- */
+function update(dt){
+  time+=dt;
+  shake=Math.max(0, shake-dt);
+  if(state==='play'){
+    tickT+=dt;
+    if(tickT>=tickEvery){ tickT=0; tick(); }
+    orbT-=dt;
+    if(orbT<=0){ orbT=2.4; spawnOrb(); }
+    if(trailP.length>36 || trailA.length>36){ if(tickEvery>0.055) tickEvery-=0.0002; }
+  }
+  if(state==='clear'){
+    bannerT-=dt;
+    if(bannerT<=0){
+      if(wins>=3 || losses>=3){ matchOver(); }
+      else resetRound();
+    }
+  }
+  for(var i=particles.length-1;i>=0;i--){
+    var p=particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.96; p.vy*=0.96; p.life-=dt;
+    if(p.life<=0) particles.splice(i,1);
+  }
+}
+
+/* ---------- render ---------- */
+function draw(){
+  ctx.save();
+  if(shake>0) ctx.translate((Math.random()-0.5)*shake*10,(Math.random()-0.5)*shake*10);
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0B1B26'); g.addColorStop(0.5,'#070D12'); g.addColorStop(1,'#0C0A1F');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  if(shake===0){ ctx.fillStyle='rgba(37,244,228,.06)';
+    for(var gy=0;gy<ROWS;gy+=1) ctx.fillRect(0, gy*CELL, W, 1);
+    for(var gx=0;gx<COLS;gx+=1) ctx.fillRect(gx*CELL, 0, 1, H);
+  }
+  // arena border
+  ctx.strokeStyle='#25F4E4'; ctx.lineWidth=2.5; ctx.shadowColor='#25F4E4'; ctx.shadowBlur=12;
+  ctx.strokeRect(1.5,1.5,W-3,H-3); ctx.shadowBlur=0;
+  if(state==='idle'){ ctx.restore(); return; }
+  // trails
+  ctx.shadowBlur=8; ctx.shadowColor='#25F4E4'; ctx.fillStyle='#25F4E4';
+  for(var i=0;i<trailP.length;i++){ ctx.fillRect(trailP[i].x*CELL+2, trailP[i].y*CELL+2, CELL-4, CELL-4); }
+  ctx.shadowColor='#FF3D9A'; ctx.fillStyle='#FF3D9A';
+  for(var j=0;j<trailA.length;j++){ ctx.fillRect(trailA[j].x*CELL+2, trailA[j].y*CELL+2, CELL-4, CELL-4); }
+  ctx.shadowBlur=0;
+  // orbs
+  for(var k=0;k<orbs.length;k++){
+    var ox=orbs[k].x*CELL+CELL/2, oy=orbs[k].y*CELL+CELL/2, rr=5+Math.sin(time*6+k)*1.2;
+    ctx.save(); ctx.translate(ox,oy); ctx.rotate(time*2);
+    ctx.fillStyle='#FFE93D'; ctx.shadowColor='#FFE93D'; ctx.shadowBlur=14;
+    ctx.fillRect(-rr,-rr,rr*2,rr*2); ctx.restore(); ctx.shadowBlur=0;
+  }
+  // heads
+  function head(p, color){
+    var hx=p.x*CELL+CELL/2, hy=p.y*CELL+CELL/2;
+    ctx.save(); ctx.translate(hx,hy);
+    var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    ctx.rotate(Math.atan2(dirs[p.dir][1], dirs[p.dir][0]));
+    ctx.fillStyle='#FFFFFF'; ctx.shadowColor=color; ctx.shadowBlur=18;
+    ctx.beginPath(); ctx.moveTo(8,0); ctx.lineTo(-6,-6); ctx.lineTo(-6,6); ctx.closePath(); ctx.fill();
+    ctx.restore(); ctx.shadowBlur=0;
+  }
+  if(state==='play'||state==='clear'){ head(P,'#25F4E4'); head(A,'#FF3D9A'); }
+  // particles
+  for(var pi=0;pi<particles.length;pi++){
+    var pp=particles[pi]; ctx.globalAlpha=Math.max(0,pp.life/pp.max); ctx.fillStyle=pp.c;
+    ctx.beginPath(); ctx.arc(pp.x,pp.y,pp.s,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // legend
+  ctx.textAlign='left'; ctx.fillStyle='rgba(234,246,255,.55)'; ctx.font='bold 11px "Trebuchet MS",system-ui,sans-serif';
+  ctx.fillText('YOU', 14, 20); ctx.fillStyle='#25F4E4'; ctx.fillRect(44,11,12,10);
+  ctx.fillStyle='rgba(234,246,255,.55)'; ctx.fillText('RIVAL', 74, 20); ctx.fillStyle='#FF3D9A'; ctx.fillRect(118,11,12,10);
+  ctx.fillStyle='rgba(234,246,255,.55)'; ctx.fillText('ROUND '+(round-1)+'/5', 160, 20);
+  if(state==='clear'){
+    ctx.fillStyle='rgba(4,8,14,.55)'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center'; ctx.fillStyle='#25F4E4'; ctx.font='bold 34px "Trebuchet MS",system-ui,sans-serif';
+    ctx.fillText(bannerMsg, W/2, H/2-8);
+    ctx.fillStyle='#FFFFFF'; ctx.font='bold 20px "Trebuchet MS",system-ui,sans-serif';
+    ctx.fillText(bannerSub, W/2, H/2+28);
+  }
+  ctx.restore();
+}
+function frame(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(!paused && (state==='play' || state==='clear')) update(dt);
+  if(!paused) draw();
+  requestAnimationFrame(frame);
+}
+window.__dbg=function(){
+  return {state:state, score:score, paused:paused, wins:wins, losses:losses, round:round,
+    px:P.x, py:P.y, pdir:P.dir, ax:A.x, ay:A.y, adir:A.dir, pendingDir:pendingDir,
+    trailP:trailP.length, trailA:trailA.length, orbs:orbs.slice(), tickEvery:tickEvery,
+    cols:COLS, rows:ROWS, cell:CELL};
+};
+fit(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
